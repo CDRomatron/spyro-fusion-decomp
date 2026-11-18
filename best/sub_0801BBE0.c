@@ -1,73 +1,19 @@
-s32 sub_0801B8D8(u8 *arg0);
+/* identical to sub_08F71980 (matched), with its names changed by decompdecomp */
+s32 sub_0801B8D8(void *, s32);
+s32 sub_08F71998(void *, s32);
 
-void sub_0801BBE0(u8 *arg0, s32 arg1) {
-    s32 idx = sub_0801B8D8(arg0);
-    *(s32 *)(arg0 + 0x154 + idx * 4) = arg1;
+struct Tbl { u8 pad[0x100]; s32 x100; u8 pad2[0x50]; s32 a[16]; };
+
+s32 sub_0801BBE0(struct Tbl *t, s32 v)
+{
+    s32 i = sub_0801B8D8(t, v);
+    t->a[i] = v;
+    return i;
 }
 
-s32 sub_0801BBF8(u8 *arg0, u32 arg1) {
-    s32 i = 0;
-    s32 child;
-    s32 *slot;
-    while (i < *(s32 *)(arg0 + 0x100)) {
-        u32 key = *(u32 *)(arg0 + i * 16);
-        if (arg1 == key) {
-            return *(s32 *)(arg0 + i * 16 + 4);
-        }
-        if (arg1 < key) {
-            slot = (s32 *)(arg0 + i * 16 + 8);
-        } else {
-            slot = (s32 *)(arg0 + i * 16 + 0xC);
-        }
-        child = *slot;
-        if (child == 0) {
-            *slot = *(s32 *)(arg0 + 0x100);
-            return -1;
-        }
-        i = child;
-    }
-    return -1;
-}
-
-s32 sub_0801BBB4(u8 *arg0, s32 arg1) {
-    s32 *p;
-    s32 i = 0;
-    s32 r = 0;
-    if (*(s32 *)(arg0 + 0x154) != arg1) {
-        p = (s32 *)(arg0 + 0x154);
-        while (1) {
-            p++;
-            i++;
-            if (i > 0xF) {
-                break;
-            }
-            if (*p == arg1) {
-                r = i;
-                break;
-            }
-        }
-    }
-    return r;
-}
-
-s32 sub_0801BB78(u8 *arg0, s32 arg1) {
-    s32 *p;
-    s32 i = 0;
-    s32 r = 0;
-    if (*(s32 *)(arg0 + 0x154) != arg1) {
-        p = (s32 *)(arg0 + 0x154);
-        while (1) {
-            p++;
-            i++;
-            if (i > 0xF) {
-                break;
-            }
-            if (*p == arg1) {
-                r = i;
-                break;
-            }
-        }
-    }
-    *(s32 *)(arg0 + 0x154 + r * 4) = 0;
-    return r;
+s32 sub_08F719CC(struct Tbl *t, s32 v)
+{
+    s32 i = sub_08F71998(t, v);
+    t->a[i] = 0;
+    return i;
 }

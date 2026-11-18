@@ -1,22 +1,43 @@
-/* machine draft (m2c) for agbcc -O2 -mthumb-interwork, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct { u8 pad[0x15C]; u8 dead; } Ent15C;
+void sub_0801E280(u8 *arg0) {
+    Ent15C *zero = 0;
+    Ent15C **p = (Ent15C **)(arg0 + 0x268);
+    Ent15C **q = p;
+    if (p[0] && (p[0]->dead << 31)) p[0] = zero;
+    if (q[1] && (q[1]->dead << 31)) q[1] = zero;
+    if (q[2] && (q[2]->dead << 31)) q[2] = zero;
+}
 
-u32 sub_08000278(void *, s32);                      /* extern */
+typedef struct { u8 pad[0x14]; u8 *data; u8 pad2[0x2C - 0x18]; } Elem2C;
+typedef struct { u8 pad[4]; Elem2C *elems; } Bank;
+typedef struct { Bank *bank; u16 *map; } BankRef;
+typedef struct { u8 pad[8]; BankRef *ref; s32 idx; } Anim;
+u8 sub_0802B144(Anim *);
 
-s32 sub_0801E7A0(void **arg0) {
-    void *temp_r1;
+s32 sub_0801E634(u8 *p) {
+    s32 r = 0;
+    Anim **pa = (Anim **)(p + 0x1C0);
+    if (sub_0802B144(*pa)) {
+        Anim *a = *pa;
+        s32 idx = a->idx;
+        BankRef *ref = a->ref;
+        Bank *bank = ref->bank;
+        u32 off = ref->map[idx] * sizeof(Elem2C);
+        r = ((Elem2C *)((u8 *)bank->elems + off))->data[4] != 0;
+    }
+    return r;
+}
 
-    temp_r1 = *arg0;
-    return (sub_08000278(arg0 + M2C_FIELD(temp_r1, s16 *, 0xC8), M2C_FIELD((temp_r1 + 0xC8), s32 *, 4)) >> 7) & 1;
+extern s32 D_020071FC;
+s32 sub_0801E6D4(u8 *arg0) {
+    s32 r = 0;
+    if (*(s32 *)(arg0 + 0x1DC) > D_020071FC) r = 1;
+    return r;
+}
+
+typedef struct { s16 delta; s16 pad; u32 (*fn)(void *); } VEnt;
+typedef struct { u8 *vt; } VObj;
+u32 sub_0801E7A0(VObj *o) {
+    VEnt *e = (VEnt *)(o->vt + 0xC8);
+    return (e->fn((u8 *)o + e->delta) >> 7) & 1;
 }

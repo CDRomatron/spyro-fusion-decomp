@@ -1,40 +1,31 @@
-typedef struct SpyroArr
-{
-  s32 unk0;
-  void **unk4;
-  s32 unk8;
-  s32 unkC;
-} SpyroArr;
-typedef struct Elem
-{
-  u8 pad[0x10];
-  u8 flag;
-} Elem;
-typedef struct Vec3S
-{
-  s32 a;
-  s32 b;
-  s32 c;
-} Vec3S;
-void sub_0801B2F4(void *);
-void _0803C250(void *, void *, s32, s32, s32);
-void _0803C3D8(void *, void *, s32);
-void *sub_0800E40C(SpyroArr *arg0, s32 arg1);
-void sub_0800E3C4(SpyroArr *arg0);
-void sub_0800E39C(SpyroArr *arg0, void *arg1)
-{
-  s32 i;
-  s32 new_var;
-  for (i = 0; i < arg0->unkC; i++)
-  {
-    new_var = i;
-    i = ((Elem *) arg0->unk4[new_var])->flag;
-    if (i != 0)
-    {
-      sub_0801B2F4(arg1);
-    }
-  }
-
+void sub_0800E214(u8 *a, u8 v) {
+    u8 *p = (u8 *)a + (0xAE << 1);
+    s32 one = 1;
+    s32 low = (v & one) << 3;
+    *p = (*p & (one - 10)) | low;
 }
 
-Vec3S *sub_0800E380(u8 *arg0, Vec3S *arg1);
+void sub_0800E230(s32 *out, u8 *b) {
+    s32 x = *(s32 *)((u8 *)b + (0xBC << 1));
+    u8 *p = (u8 *)b + (0xB8 << 1);
+    u32 h = p[4] << 8;
+    s32 d0 = x - (h >> 1);
+    s32 y = *(s32 *)((u8 *)b + (0xB8 << 1) + 0xC);
+    u32 v = p[5] << 8;
+    s32 d1 = y - (v >> 1);
+    out[0] = d0;
+    out[1] = d1;
+    out[2] = h;
+    out[3] = v;
+}
+
+typedef struct { u8 pad[0x10]; u8 flag; } Elem39C;
+typedef struct { s32 unk0; Elem39C **unk4; s32 unk8; s32 unkC; } Arr39C;
+void sub_0800E39C(Arr39C *a, void *b) {
+    s32 i, nv;
+    for (i = 0; i < a->unkC; i++) {
+        nv = i;
+        i = ((Elem39C *)a->unk4[nv])->flag;
+        if (i) sub_0801B2F4(b);
+    }
+}

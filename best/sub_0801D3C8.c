@@ -1,35 +1,28 @@
-/* machine draft (m2c) for agbcc -O2 -mthumb-interwork, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct { s32 x, y, z; } Vec3i_D;
+typedef struct { s32 id; u8 pad[0x10]; u8 data[0x14]; } Entry28;
+u8 *sub_0801E6C8(void);
+void sub_0803027C(void *, void *, u8);
 
-M2C_UNK _0803027C(void *, void *, u8);              /* extern */
+s32 sub_0801D3B8(void) {
+    return (sub_0801E6C8()[8] >> 1) & 1;
+}
 
-void sub_0801D3C8(void *arg0, s32 arg1, u8 arg2) {
-    s32 *var_r1;
-    s32 *var_r2;
-    s32 temp_r3;
-
-    var_r2 = NULL;
-    var_r1 = M2C_FIELD(arg0, s32 **, 0x1F0);
-loop_2:
-    temp_r3 = *var_r1;
-    if (temp_r3 != 0x3E7) {
-        if (temp_r3 == arg1) {
-            var_r2 = var_r1;
-        } else {
-            var_r1 += 0x28;
-            goto loop_2;
+void sub_0801D3C8(u8 *o, s32 id, u8 a) {
+    Entry28 *e = NULL;
+    Entry28 *p = *(Entry28 **)(o + 0x1F0);
+    for (; p->id != 0x3E7; p++) {
+        if (p->id == id) {
+            e = p;
+            break;
         }
     }
-    _0803027C(arg0, var_r2 + 0x14, arg2);
+    sub_0803027C(o, e->data, a);
+}
+
+void sub_0801D390(u8 *o, Vec3i_D *v) {
+    *(Vec3i_D *)(o + 0x200) = *v;
+}
+
+void sub_0801D380(u8 *o, Vec3i_D *v) {
+    *(Vec3i_D *)(o + 0x20C) = *v;
 }

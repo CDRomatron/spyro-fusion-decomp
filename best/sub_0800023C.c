@@ -1,19 +1,8 @@
-/* machine draft (m2c) for agbcc -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-extern M2C_UNK (*_080002B8)();
-
-void sub_0800023C(void) {
-    _080002B8();
+u32 sub_08000222(void) {
+    u32 v = *(u32 *)0x02000000 * 0x41C64E6D + 0x3039;
+    *(u32 *)0x02000000 = v;
+    return v >> 17;
 }
+void sub_0800020C(void) { ((void (*)(void))0x030009C4)(); }
+void sub_08000208(void) { ((void (*)(void))0x03000968)(); }
+void sub_0800023C(void) { ((void (*)(void))0x03000D64)(); }

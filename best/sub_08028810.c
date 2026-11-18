@@ -1,28 +1,70 @@
-/* machine draft (m2c) for agbcc -O2 -mthumb-interwork, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+void sub_080289B4(void);
+void sub_080288B8(void) { sub_080289B4(); }
 
-void sub_08028810(void) {
-    M2C_FIELD((void *)0x02006FA8, s32 *, 0) = 8;
-    M2C_FIELD((void *)0x02006FA8, s32 *, 4) = 0x30;
-    M2C_FIELD((void *)0x02006FA8, s32 *, 8) = 0xE8;
-    M2C_FIELD((void *)0x02006FA8, s32 *, 0xC) = 0xA0;
-    M2C_FIELD((void *)0x02006F98, s32 *, 0) = 8;
-    M2C_FIELD((void *)0x02006F98, s32 *, 4) = 0x44;
-    M2C_FIELD((void *)0x02006F98, s32 *, 8) = 0xE8;
-    M2C_FIELD((void *)0x02006F98, s32 *, 0xC) = 0xA0;
-    M2C_FIELD((void *)0x02006F88, s32 *, 0) = 8;
-    M2C_FIELD((void *)0x02006F88, s32 *, 4) = 0x58;
-    M2C_FIELD((void *)0x02006F88, s32 *, 8) = 0xE8;
-    M2C_FIELD((void *)0x02006F88, s32 *, 0xC) = 0xA0;
+typedef struct { s16 delta; s16 pad; s32 fn; } VEnt;
+typedef struct { VEnt *vt; } VObj;
+extern VObj *D_02006F84;
+s32 sub_0800025C(s32, s32);
+void sub_08006CC0(s32);
+void sub_08000278(void *, s32);
+void sub_0800C484(void *);
+void sub_08011B48(void);
+void sub_08029150(void);
+void sub_0803113C(void);
+void sub_08028A88(void *);
+
+typedef struct {
+    u8 pad0[0x34];
+    s32 x34;
+    u8 pad38[8];
+    s32 done;
+    s32 x44;
+    u8 pad48[8];
+    s32 count;
+} Obj288;
+
+void sub_080288C0(Obj288 *o)
+{
+    if (o->done == 0) {
+        VObj *v;
+        VEnt *e;
+        if (++o->count == 180)
+            o->done = 1;
+        else
+            o->x44 = sub_0800025C(o->count, 45);
+        sub_08006CC0(o->x34);
+        v = D_02006F84;
+        e = (VEnt *)((u8 *)v->vt + 0x10);
+        sub_08000278((u8 *)v + e->delta, e->fn);
+        sub_0800C484(o);
+        sub_08011B48();
+        sub_08029150();
+        sub_0803113C();
+    } else {
+        sub_08028A88(o);
+    }
+}
+
+typedef struct { s32 a, b; } Pair;
+typedef struct { void *vt; u8 pad[0x44]; Pair pos; } Obj2891;
+extern u8 D_02004E88[];
+Pair *sub_08031410(void);
+void sub_08031418(void);
+void sub_08028DE0(Obj2891 *, s32);
+void sub_0802891C(Obj2891 *o, s32 a)
+{
+    o->vt = D_02004E88;
+    *sub_08031410() = o->pos;
+    sub_08031418();
+    sub_08028DE0(o, a);
+}
+
+typedef struct { s32 x, y, w, h; } Rect;
+extern Rect D_02006FA8, D_02006F98, D_02006F88;
+static inline void SetRect(Rect *r, s32 x, s32 y, s32 w, s32 h) { r->x = x; r->y = y; r->w = w; r->h = h; }
+void sub_08028810(void)
+{
+    SetRect(&D_02006FA8, 8, 0x30, 0xE8, 0xA0);
+    SetRect(&D_02006F98, 8, 0x44, 0xE8, 0xA0);
+    SetRect(&D_02006F88, 8, 0x58, 0xE8, 0xA0);
 }

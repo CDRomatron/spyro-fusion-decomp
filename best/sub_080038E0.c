@@ -37,6 +37,7 @@ void *sub_080038E0(void *arg0, s32 arg1, s32 arg2, u8 arg3)
   void *temp_r0;
   void *temp_r0_2;
   void *temp_r0_3;
+  int new_var;
   void *temp_r2;
   void *temp_r2_2;
   s32 a1;
@@ -72,7 +73,8 @@ void *sub_080038E0(void *arg0, s32 arg1, s32 arg2, u8 arg3)
   sp4 = temp_r6_2;
   *((s32 *) (((s8 *) arg0) + 0x178)) = temp_r6_2;
   *((s32 *) (((s8 *) arg0) + 0x17C)) = temp_r1;
-  *((s32 *) (((s8 *) arg0) + 0x1A4)) = 0x2D;
+  new_var = 0x2D;
+  *((s32 *) (((s8 *) arg0) + 0x1A4)) = new_var;
   temp_r0_2 = *((void **) (((s8 *) arg0) + 0x1C0));
   temp_r2 = *((void **) (((s8 *) temp_r0_2) + 0x30));
   sub_0800027C(temp_r0_2 + (*((s16 *) (((s8 *) temp_r2) + 0x38))), 0, *((s32 *) (((s8 *) temp_r2) + 0x3C)));
@@ -94,7 +96,7 @@ void *sub_080038E0(void *arg0, s32 arg1, s32 arg2, u8 arg3)
   *((s8 *) (((s8 *) arg0) + 0x1F6)) = 0;
   *((s8 *) (((s8 *) arg0) + 0x1F5)) = 0;
   *((s8 *) (((s8 *) arg0) + 0x1F4)) = 0;
-  *((s8 *) (((s8 *) arg0) - -0x1F3)) = 0;
+  *((s8 *) (((s8 *) arg0) - (-0x1F3))) = 0;
   *((s8 *) (((s8 *) arg0) + 0x1F2)) = 0;
   *((s8 *) (((s8 *) arg0) + 0x1F1)) = 0;
   sub_08004460(arg0);

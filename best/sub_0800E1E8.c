@@ -1,17 +1,31 @@
-/* machine draft (m2c) for agbcc -O2 -mthumb-interwork, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+void sub_0800E1E8(u8 *a, u8 v) {
+    u8 *p = (u8 *)a + (0xAE << 1);
+    s32 one = 1;
+    s32 low = (v & one) << 1;
+    s32 old = *p;
+    s32 mask = one - 4;
+    *p = (old & mask) | low;
+}
 
-void sub_0800E1E8(void *arg0, u8 arg1) {
-    M2C_FIELD(arg0, u8 *, 0x15C) = (u8) ((-3 & M2C_FIELD(arg0, u8 *, 0x15C)) | ((arg1 & 1) * 2));
+void sub_0800E1CC(u8 *a, u8 v) {
+    u8 *p = (u8 *)a + (0xAE << 1);
+    s32 one = 1;
+    s32 low = (v & one) << 2;
+    s32 old = *p;
+    s32 mask = one - 6;
+    *p = (old & mask) | low;
+}
+
+void sub_0800E194(u8 *a, u8 v) {
+    u8 *p = (u8 *)a + (0xAE << 1);
+    *p = (*p & 0x7F) | (((u32)v << 24) >> 17);
+}
+
+void sub_0800E178(u8 *a, u8 v) {
+    u8 *p = (u8 *)a + (0xAE << 1);
+    s32 one = 1;
+    s32 low = (v & one) << 6;
+    s32 old = *p;
+    s32 mask = one - 0x42;
+    *p = (old & mask) | low;
 }

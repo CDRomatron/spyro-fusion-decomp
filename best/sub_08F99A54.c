@@ -1,58 +1,47 @@
-/* machine draft (m2c) for agbcc -mthumb-interwork -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+/* identical to sub_0803A020 (matched), with its names changed by decompdecomp */
+#define U8AT(p, o) (*(u8 *)((u8 *)(p) + (o)))
+#define U16AT(p, o) (*(u16 *)((u8 *)(p) + (o)))
+#define S32AT(p, o) (*(s32 *)((u8 *)(p) + (o)))
 
-/* Warning: missing "bx $lr" in last block of sub_08F99A54 (_08F99AE8). */
+void D_08F99AE8(void *a, void *b, s32 c);
+void sub_0803A2EC(void *a);
+void sub_08F99F50(void *a);
+u8 sub_08F9A0CC(void *a, void *b, s32 c, s32 d);
 
-M2C_UNK sub_08F99F50(void *);                       /* extern */
-u8 sub_08F9A0CC(void *, void *, s32, s32);          /* extern */
+u8 sub_08F99A54(void *arg0, void *arg1)
+{
+    u8 r1;
+    s32 v;
 
-void *sub_08F99A54(void *arg0, void *arg1) {
-    u16 temp_r0;
-    u8 temp_r1;
-    u8 var_r0;
-
-    if (M2C_FIELD(arg1, u8 *, 0x13) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+    if (U8AT(arg1, 0x13) != 0) {
+        S32AT(arg0, 0x2C) = 0;
     }
-    if (M2C_FIELD(arg1, u8 *, 0x12) != 0) {
-        if ((s16) M2C_FIELD(arg0, u16 *, 0x24) != 0) {
-            temp_r0 = M2C_FIELD(arg0, u16 *, 0x24) - 1;
-            M2C_FIELD(arg0, u16 *, 0x24) = temp_r0;
-            if ((temp_r0 << 0x10) == 0) {
-                return arg0;
+    if (U8AT(arg1, 0x12) != 0) {
+        u16 old = U16AT(arg0, 0x24);
+        if (*(s16 *)((u8 *)arg0 + 0x24) != 0) {
+            u32 t = old - 1;
+            U16AT(arg0, 0x24) = t;
+            if ((t << 16) == 0) {
+                D_08F99AE8(arg0, arg1, 1);
             }
         }
-        if ((M2C_FIELD(arg1, u16 *, 0x10) != 0) && (M2C_FIELD(arg1, u8 *, 0x15) != 0)) {
-            return arg0;
+        if (U16AT(arg1, 0x10) != 0 && U8AT(arg1, 0x15) != 0) {
+            D_08F99AE8(arg0, arg1, 0);
         }
-        goto block_9;
     }
-block_9:
-    temp_r1 = M2C_FIELD(arg0, u8 *, 0x15);
-    if ((M2C_FIELD(arg0, s32 *, 0x2C) != 0) && (temp_r1 == 0)) {
-        if (M2C_FIELD(arg0, u8 *, 0x12) != 0) {
-            return arg0;
+    v = S32AT(arg0, 0x2C);
+    r1 = U8AT(arg0, 0x15);
+    if (v != 0 && r1 == 0) {
+        if (U8AT(arg0, 0x12) != 0) {
+            sub_0803A2EC(arg0);
+            U8AT(arg0, 0x15) = U8AT(arg0, 0x12) - 1;
         }
-        goto block_16;
-    }
-    M2C_FIELD(arg0, u8 *, 0x15) = (u8) (temp_r1 - 1);
-block_16:
-    sub_08F99F50(arg0);
-    if (M2C_FIELD(arg0, u8 *, 0) == 0) {
-        var_r0 = sub_08F9A0CC(arg0, arg1, M2C_FIELD(arg1, s32 *, 0), 0);
     } else {
-        var_r0 = 0;
+        U8AT(arg0, 0x15) = r1 - 1;
     }
-    return (void *) var_r0;
+    sub_08F99F50(arg0);
+    if (U8AT(arg0, 0) != 0) {
+        return 0;
+    }
+    return sub_08F9A0CC(arg0, arg1, S32AT(arg1, 0), 0);
 }

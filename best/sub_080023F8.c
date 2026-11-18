@@ -1,4 +1,3 @@
-
 typedef struct { s32 a; s32 b; s32 c; } Tri;
 s32 sub_08031578(s32);
 void sub_0803BC14(void *, void *, s32);

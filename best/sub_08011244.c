@@ -1,22 +1,39 @@
-/* machine draft (m2c) for agbcc -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+s32 sub_08011244(s32);
+void sub_08011258(s32 a) { sub_08011244(a); }
 
-s32 sub_08016A6C();                                 /* extern */
+s32 sub_08016A6C(s32);
+s32 sub_08011244(s32 a)
+{
+    return sub_08016A6C(a) != 1;
+}
 
-u32 sub_08011244(void) {
-    s32 temp_r1;
+s32 sub_08011524(u16);
+typedef struct { u16 id; u16 pad; u32 x; } Item8;
+typedef struct { u16 count; u16 pad; Item8 *items; } ItemList;
+s32 sub_08011214(u8 *p, s32 v)
+{
+    ItemList *l = *(ItemList **)(p + 0x18);
+    s32 n = 0;
+    s32 i;
+    for (i = 0; i < l->count; i++) {
+        s32 off = i * 8;
+        if (v == sub_08011524(*(u16 *)((u8 *)l->items + off)))
+            n++;
+    }
+    return n;
+}
 
-    temp_r1 = sub_08016A6C() ^ 1;
-    return (u32) ((0 - temp_r1) | temp_r1) >> 0x1F;
+typedef struct { s32 x, y; } Vec2i;
+void sub_080119D8(Vec2i *, s32, s32);
+static inline Vec2i ToTile(Vec2i *p)
+{
+    Vec2i r;
+    r.x = p->x >> 8;
+    r.y = p->y >> 8;
+    return r;
+}
+void sub_08011DF8(Vec2i *p, s32 a)
+{
+    Vec2i v = ToTile(p);
+    sub_080119D8(&v, 0, a);
 }

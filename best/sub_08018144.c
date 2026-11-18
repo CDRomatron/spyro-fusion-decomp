@@ -1,22 +1,51 @@
-/* machine draft (m2c) for agbcc -O2 -mthumb-interwork, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+void sub_08035C4C(u16);
+void sub_080181E0(s32 arg0) {
+    s32 m = 0xFFFFC000;
+    sub_08035C4C((u16)(arg0 | m));
+}
 
-M2C_UNK sub_08018530(s32);                          /* extern */
+extern struct Queue { s32 *buf; s32 head; s32 tail; s32 count; s32 size; } *D_02006D00[];
+s32 sub_08018194(s32 idx, s32 *out) {
+    struct Queue *q = D_02006D00[idx];
+    s32 n = q->count;
+    s32 h, v, sz, ret;
+    if (n == 0) {
+        ret = 0;
+    } else {
+        h = q->head;
+        v = q->buf[h];
+        sz = q->size;
+        q->head = (h + 1) & (sz - 1);
+        q->count = n - 1;
+        *out = v;
+        ret = 1;
+    }
+    return ret;
+}
 
+struct Obj30 { void *p; u8 pad[0x2C]; };
+extern struct Obj30 D_02006C18[];
+void sub_08036DA4(void *);
+void sub_08018530(struct Obj30 *);
+void sub_0801816C(void) {
+    struct Obj30 *p;
+    if (D_02006C18 != 0) {
+        p = D_02006C18 + 4;
+        if (p == D_02006C18)
+            return;
+        do {
+            p--;
+            if (p->p != 0)
+                sub_08036DA4(p->p);
+        } while (p != D_02006C18);
+    }
+}
 void sub_08018144(void) {
-    sub_08018530(0x02006C18);
-    sub_08018530(0x02006C48);
-    sub_08018530(0x02006C78);
-    sub_08018530(0x02006CA8);
+    u8 *p = (u8 *)D_02006C18;
+    sub_08018530((struct Obj30 *)p);
+    p += 0x30;
+    sub_08018530((struct Obj30 *)p);
+    sub_08018530((struct Obj30 *)(p + 0x30));
+    p += 0x60;
+    sub_08018530((struct Obj30 *)p);
 }

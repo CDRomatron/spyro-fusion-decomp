@@ -1,26 +1,32 @@
-s32 sub_0801A1F8(s8 *o) {
+static inline s32 Bit(s32 v, s32 k, s32 m) { return (v >> k) & m; }
+
+s32 sub_0801A1F8(u8 *o) {
     s32 n = 0;
+    s32 a = 1;
+    s32 b = 1;
+    u8 *f = o + 0x55;
     s32 *p = (s32 *)(o + 0x2C);
-    if (!((o[0x55] >> 1) & 1)) {
-        p[0] = 0;
-    } else if (!((o[0x56] >> 1) & 1)) {
-        p[0] = 1;
+    if (!Bit(*f, 1, a)) {
+        p[0] = n;
+    } else if (!Bit(o[0x56], 1, a)) {
+        p[0] = a;
     } else {
         p[0] = 2;
         n = 1;
     }
-    if (!((o[0x55] >> 2) & 1)) {
+    a++;
+    if (!Bit(*f, 2, b)) {
         p[1] = 0;
-    } else if (!((o[0x56] >> 2) & 1)) {
-        p[1] = 1;
+    } else if (!Bit(o[0x56], 2, b)) {
+        p[1] = b;
     } else {
-        p[1] = 2;
+        p[1] = a;
         n++;
     }
-    if (!((o[0x55] >> 3) & 1)) {
+    if (!Bit(*f, 3, b)) {
         p[2] = 0;
-    } else if (!((o[0x56] >> 3) & 1)) {
-        p[2] = 1;
+    } else if (!Bit(o[0x56], 3, b)) {
+        p[2] = b;
     } else {
         p[2] = 2;
         n++;

@@ -1,39 +1,37 @@
-u16 sub_0803B030(u16, u16 *);
-u16 sub_0803B2AC(u16, u8 *);
+extern s32 D_02006998;
+extern u16 sub_0803B030(u16, u16 *);
+extern u16 sub_0803B2AC(u16, u16 *, s32);
 
 s32 sub_0800A858(u8 *arg0) {
-    u16 buf[4];
-    u16 r7 = 0;
-    u16 r6 = 0;
-    u8 *r5 = arg0;
-    u16 r4;
+    u16 idx;
+    u8 *cur = arg0;
+    s32 count = 0;
+    u16 res = 0;
+    s32 next_count;
+    u16 buf[6];
+    u8 *next;
     s32 i;
-    u8 *r3;
-    u16 r8;
 
-    if (r7 < *(s32 *)0x02006998) {
-        for (;;) {
-            r4 = r6;
-            r7 = sub_0803B030(r4, buf);
-            i = 0;
-            r3 = r5 + 8;
-            r6++;
-            r8 = r6;
-            for (i = 0; i <= 3; i++) {
-                if (buf[i] != ((u16 *)r5)[i]) {
-                    r7 |= sub_0803B2AC(r4, r5);
-                    break;
-                }
-            }
-            r5 = r3;
-            r6 = r8;
-            if (r6 >= *(s32 *)0x02006998) {
-                break;
-            }
-            if (r7 != 0) {
-                break;
-            }
-        }
-    }
-    return r7 == 0 ? 1 : 0;
+    if ((s32)res >= D_02006998) goto end;
+loop:
+    idx = count;
+    res = sub_0803B030(idx, buf);
+    i = 0;
+    next = cur;
+    next += 8;
+    next_count = ++count;
+    goto test;
+inc:
+    i++;
+test:
+    if (i > 3) goto after;
+    if (buf[i] == ((u16 *)cur)[i]) goto inc;
+    res |= sub_0803B2AC(idx, (u16 *)cur, i);
+after:
+    cur = next;
+    count = next_count;
+    if (count >= D_02006998) goto end;
+    if (res == 0) goto loop;
+end:
+    return res == 0;
 }

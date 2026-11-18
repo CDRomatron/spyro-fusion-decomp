@@ -1,40 +1,56 @@
-/* machine draft (m2c) for agbcc -O2 -mthumb-interwork, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+void sub_08005F24(s32);
+void sub_08005ECC(void) {
+    sub_08005F24(0x02006924);
+}
 
-M2C_UNK _080304D0(void *, s32);                     /* extern */
-M2C_UNK sub_0800027C(void *, s32, s32);             /* extern */
-M2C_UNK sub_0801B634(void *);                       /* extern */
+typedef struct {
+    s16 pad[4];
+    s16 off;
+    s16 pad2;
+    u32 fn;
+} Info;
 
-void sub_08005BB8(void *arg0, s32 arg1) {
-    void **temp_r2;
-    void **temp_r2_2;
-    void *temp_r1;
-    void *temp_r1_2;
-
-    M2C_FIELD(arg0, s32 *, 0) = 0x02001D28;
-    temp_r2 = M2C_FIELD(arg0, void ***, 0x264);
-    if (temp_r2 != NULL) {
-        temp_r1 = *temp_r2;
-        sub_0800027C(temp_r2 + M2C_FIELD(temp_r1, s16 *, 8), 3, M2C_FIELD(temp_r1, s32 *, 0xC));
+void sub_08005BB8(u8 *o, s32 a1) {
+    void **p;
+    Info *v;
+    *(u32 *)o = 0x02001D28;
+    p = *(void ***)(o + (0x99 << 2));
+    if (p != 0) {
+        v = (Info *)*p;
+        ((void (*)(void *, s32))v->fn)((u8 *)p + v->off, 3);
     }
-    M2C_FIELD(arg0, void ***, 0x264) = NULL;
-    temp_r2_2 = M2C_FIELD(arg0, void ***, 0x260);
-    if (temp_r2_2 != NULL) {
-        temp_r1_2 = *temp_r2_2;
-        sub_0800027C(temp_r2_2 + M2C_FIELD(temp_r1_2, s16 *, 8), 3, M2C_FIELD(temp_r1_2, s32 *, 0xC));
+    *(u32 *)(o + (0x99 << 2)) = 0;
+    p = *(void ***)(o + (0x98 << 2));
+    if (p != 0) {
+        v = (Info *)*p;
+        ((void (*)(void *, s32))v->fn)((u8 *)p + v->off, 3);
     }
-    M2C_FIELD(arg0, void ***, 0x260) = NULL;
-    sub_0801B634(arg0);
-    _080304D0(arg0, arg1);
+    *(u32 *)(o + (0x98 << 2)) = 0;
+    sub_0801B634(o);
+    sub_080304D0(o, a1);
+}
+
+void sub_0802FC68(u8 *o);
+void sub_08005B64(u8 *o) {
+    void **p;
+    Info *v;
+    if (o[0x268]) {
+        p = *(void ***)(o + (0x98 << 2));
+        v = (Info *)*p;
+        ((void (*)(void *))*(u32 *)((u8 *)v + 0x1C))((u8 *)p + *(s16 *)((u8 *)v + 0x18));
+    }
+    if (o[0x269]) {
+        p = *(void ***)(o + (0x99 << 2));
+        v = (Info *)*p;
+        ((void (*)(void *))*(u32 *)((u8 *)v + 0x1C))((u8 *)p + *(s16 *)((u8 *)v + 0x18));
+    }
+    sub_0802FC68(o);
+}
+
+void sub_08005B4C(void **o) {
+    u8 *p;
+    s16 d;
+    p = (u8 *)*o;
+    d = *(s16 *)(p + (0x98 << 1));
+    ((void (*)(void *))*(u32 *)(p + (0x98 << 1) + 4))((u8 *)o + d);
 }

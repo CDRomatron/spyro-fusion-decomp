@@ -1,36 +1,47 @@
-typedef struct { u16 a; u16 b; u16 c; u16 idx; } Ent8;
+typedef struct { s32 x, y; } Vec2i;
+typedef struct { u16 type; u16 x; u16 y; u16 res; } Spawn8;
+typedef struct { s16 delta; s16 idx; void *fn; } VEntry;
+typedef struct { VEntry *vt; } Obj;
+typedef struct { u16 count; u16 pad; Spawn8 *spawns; u16 *offs; u8 *data; } Level;
 
-extern u8 *_0800E42C(u16, s32 *, s32);
-extern void sub_0800027C(u8 *, s32, s32);
-extern s32 _call_via_r2(void *, s32, s32);
-extern s32 sub_08011258(s32, s32);
-extern void sub_08012044(u8 *, u16);
+extern s32 D_02000E10;
+u8 sub_08011258(s32, u8 *);
+Obj *func_0800E42C(u16, Vec2i *, u8 *);
+void sub_08012044(Obj *, u16);
 
-void sub_08011260(u8 *o) {
-    s32 buf[2];
+void sub_08011260(Level *l)
+{
+    s32 id = 1;
     s32 i;
-    s32 id;
-    s32 t0;
-    s32 t1;
-    Ent8 *e;
-    u8 *r4;
-    u8 *obj;
-
-    id = 1;
-    *(s32 *)0x02000E10 = 0;
-    for (i = 0; i < *(u16 *)o; i++, id++) {
-        e = (Ent8 *)(*(u8 **)(o + 4) + i * 8);
-        r4 = *(u8 **)(o + 0xC) + *((u16 *)*(u8 **)(o + 8) + e->idx);
-        if ((_call_via_r2(sub_08011258, id, (s32)r4) << 24) != 0) {
-            t0 = e->b << 8;
-            t1 = e->c << 8;
-            buf[0] = t0;
-            buf[1] = t1;
-            obj = _0800E42C(e->a, buf, (s32)r4);
-            if (obj != NULL) {
-                sub_0800027C(obj + *(s16 *)(*(u8 **)obj + 0x40), id, *(s32 *)(*(u8 **)obj + 0x44));
-                sub_08012044(obj, e->a);
+    s32 x, y;
+    D_02000E10 = 0;
+    i = 0;
+    goto check;
+body:
+    {
+        Spawn8 *e = &l->spawns[i];
+        u8 *res = l->data + l->offs[e->res];
+        if (sub_08011258(id, res)) {
+            Vec2i pos;
+            Obj *o;
+            x = e->x;
+            x <<= 8;
+            y = e->y;
+            y <<= 8;
+            pos.x = x;
+            pos.y = y;
+            o = func_0800E42C(e->type, &pos, res);
+            if (o) {
+                VEntry *v = o->vt;
+                v += 8;
+                ((void (*)(void *, s32))v->fn)((u8 *)o + v->delta, id);
+                sub_08012044(o, e->type);
             }
         }
     }
+    id++;
+    i++;
+check:
+    if (i < l->count)
+        goto body;
 }

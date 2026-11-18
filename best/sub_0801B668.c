@@ -1,27 +1,56 @@
-/* machine draft (m2c) for agbcc -O2 -mthumb-interwork, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+struct VEntry { s16 delta; s16 idx; void (*fn)(); };
+struct List { struct VEntry *vt; };
+extern struct List D_02006F60;
+extern s32 D_02006F78;
+void sub_0801B5D0(struct List *);
+void sub_08036DFC(void (*)(void));
+void sub_0801B6C8(void);
+void sub_0801B4B8(struct List *, s32, s32);
+void sub_0801B4DC(struct List *, s32);
 
-M2C_UNK _08036DFC(M2C_UNK *);                       /* extern */
-M2C_UNK sub_0801B4B8(s32, s32, s32);                /* extern */
-M2C_UNK sub_0801B5D0(s32);                          /* extern */
-extern M2C_UNK sub_0801B6C8;
-
-void sub_0801B668(s32 arg0) {
-    if (*(s32 *)0x02006F78 == 0) {
-        sub_0801B5D0(0x02006F60);
-        *(s32 *)0x02006F78 = 1;
-        _08036DFC(&sub_0801B6C8);
+static inline struct List *GetList(void) {
+    if (D_02006F78 == 0) {
+        sub_0801B5D0(&D_02006F60);
+        D_02006F78 = 1;
+        sub_08036DFC(sub_0801B6C8);
     }
-    sub_0801B4B8(0x02006F60, arg0, 0);
+    return &D_02006F60;
+}
+
+void sub_0801B5F8(s32 a) {
+    struct VEntry *vt;
+    if (D_02006F78 == 0) {
+        sub_0801B5D0(&D_02006F60);
+        D_02006F78 = 1;
+        sub_08036DFC(sub_0801B6C8);
+    }
+    vt = D_02006F60.vt;
+    vt[5].fn((u8 *)&D_02006F60 + vt[5].delta, a);
+}
+
+void sub_0801B634(s32 a) {
+    if (D_02006F78 == 0) {
+        sub_0801B5D0(&D_02006F60);
+        D_02006F78 = 1;
+        sub_08036DFC(sub_0801B6C8);
+    }
+    sub_0801B4DC(&D_02006F60, a);
+}
+
+void sub_0801B668(s32 a) {
+    if (D_02006F78 == 0) {
+        sub_0801B5D0(&D_02006F60);
+        D_02006F78 = 1;
+        sub_08036DFC(sub_0801B6C8);
+    }
+    sub_0801B4B8(&D_02006F60, a, 0);
+}
+
+struct List *sub_0801B69C(void) {
+    if (D_02006F78 == 0) {
+        sub_0801B5D0(&D_02006F60);
+        D_02006F78 = 1;
+        sub_08036DFC(sub_0801B6C8);
+    }
+    return &D_02006F60;
 }

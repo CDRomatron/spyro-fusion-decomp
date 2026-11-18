@@ -1,33 +1,81 @@
-/* machine draft (m2c) for agbcc -O2 -mthumb-interwork, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct { s16 delta; s16 idx; s32 fn; } VtE;
+typedef struct { VtE e[3]; } Vt;
+void sub_08036DB4(void *);
+void *sub_08036DBC(s32);
 
-M2C_UNK sub_08000278(void *, s32);                  /* extern */
+void sub_0801B534(s32 dummy, u8 *node) {
+    u8 *next;
+    u8 *prev;
+    u8 *o;
+    Vt *v;
+    next = *(u8 **)(node + 8);
+    prev = *(u8 **)(node + 4);
+    *(u8 **)(next + 4) = prev;
+    *(u8 **)(*(u8 **)(node + 4) + 8) = *(u8 **)(node + 8);
+    if (node[0xC] != 0) {
+        o = *(u8 **)node;
+        sub_08036DB4(node);
+        if (o != NULL) {
+            v = *(Vt **)o;
+            ((void (*)(void *, s32))v->e[1].fn)((u8 *)o + v->e[1].delta, 3);
+        }
+    } else {
+        sub_08036DB4(node);
+    }
+}
 
-void sub_0801B494(void *arg0) {
-    void **temp_r0_2;
-    void *temp_r0;
-    void *temp_r2;
-    void *var_r4;
+void sub_0801B4DC(u8 *arg0, s32 key) {
+    u8 *n;
+    u8 *f;
+    u8 *o;
+    Vt *v;
+    f = NULL;
+    n = *(u8 **)(arg0 + 8);
+    while (n != arg0 + 4) {
+        if (*(s32 *)n == key) { f = n; break; }
+        n = *(u8 **)(n + 4);
+    }
+    if (f != NULL) {
+        *(u8 **)(*(u8 **)(f + 8) + 4) = *(u8 **)(f + 4);
+        *(u8 **)(*(u8 **)(f + 4) + 8) = *(u8 **)(f + 8);
+        if (f[0xC] != 0) {
+            o = *(u8 **)f;
+            sub_08036DB4(f);
+            if (o != NULL) {
+                v = *(Vt **)o;
+                ((void (*)(void *, s32))v->e[1].fn)((u8 *)o + v->e[1].delta, 3);
+            }
+        } else {
+            sub_08036DB4(f);
+        }
+    }
+}
 
-    var_r4 = M2C_FIELD(arg0, void **, 8);
-    temp_r0 = arg0 + 4;
-    if (var_r4 != temp_r0) {
+void sub_0801B4B8(u8 *arg0, s32 arg1, u8 arg2) {
+    u8 *n;
+    u8 *t;
+    n = sub_08036DBC(0x10);
+    *(s32 *)n = arg1;
+    *(u8 **)(n + 4) = arg0 + 4;
+    t = *(u8 **)(arg0 + 0xC);
+    *(u8 **)(n + 8) = t;
+    n[0xC] = arg2;
+    *(u8 **)(t + 4) = n;
+    *(u8 **)(arg0 + 0xC) = n;
+}
+
+void sub_0801B494(u8 *arg0) {
+    u8 *n;
+    u8 *o;
+    Vt *v;
+    n = *(u8 **)(arg0 + 8);
+    if (n != arg0 + 4) {
+        u8 *end = arg0 + 4;
         do {
-            temp_r0_2 = M2C_FIELD(var_r4, void ***, 0);
-            temp_r2 = *temp_r0_2;
-            sub_08000278(temp_r0_2 + M2C_FIELD(temp_r2, s16 *, 0x10), M2C_FIELD(temp_r2, s32 *, 0x14));
-            var_r4 = M2C_FIELD(var_r4, void **, 4);
-        } while (var_r4 != temp_r0);
+            o = *(u8 **)n;
+            v = *(Vt **)o;
+            ((void (*)(void *))v->e[2].fn)((u8 *)o + v->e[2].delta);
+            n = *(u8 **)(n + 4);
+        } while (n != end);
     }
 }

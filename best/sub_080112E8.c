@@ -1,34 +1,20 @@
-/* machine draft (m2c) for agbcc -O2 -mthumb-interwork, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+void *sub_08036DBC(s32);
+void *sub_0800E418(void *, s32);
+void *sub_0801241C(void *, s32);
 
-s32 _08036DBC(s32);                                 /* extern */
-s32 sub_0800E418(s32, s32);                         /* extern */
-s32 sub_0801241C(s32, s32);                         /* extern */
-
-void *sub_080112E8(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = sub_0800E418(_08036DBC(0x10), 0x80);
-    M2C_FIELD(arg0, s32 *, 8) = sub_0801241C(_08036DBC(0x14), 0x78);
-    M2C_FIELD(arg0, s32 *, 0xC) = sub_0801241C(_08036DBC(0x14), 0x32);
-    M2C_FIELD(arg0, s32 *, 0x10) = sub_0801241C(_08036DBC(0x14), 0x14);
-    M2C_FIELD(arg0, s32 *, 0x14) = sub_0801241C(_08036DBC(0x14), 0x50);
-    M2C_FIELD(arg0, s32 *, 0x18) = sub_0801241C(_08036DBC(0x14), 0x50);
-    M2C_FIELD(arg0, s32 *, 0x1C) = sub_0801241C(_08036DBC(0x14), 0x78);
-    M2C_FIELD(arg0, s32 *, 0x20) = sub_0801241C(_08036DBC(0x14), 0xC8);
-    M2C_FIELD(arg0, s32 *, 0x24) = sub_0801241C(_08036DBC(0x14), 0x3C);
-    M2C_FIELD(arg0, s32 *, 0x28) = sub_0801241C(_08036DBC(0x14), 1);
-    M2C_FIELD(arg0, s32 *, 0x2C) = sub_0801241C(_08036DBC(0x14), 0x19);
-    M2C_FIELD(arg0, s32 *, 4) = sub_0801241C(_08036DBC(0x14), 2);
-    M2C_FIELD(arg0, s32 *, 0x30) = sub_0801241C(_08036DBC(0x14), 0x32);
-    return arg0;
+void **sub_080112E8(void **o) {
+    o[0] = sub_0800E418(sub_08036DBC(0x10), 0x80);
+    o[2] = sub_0801241C(sub_08036DBC(0x14), 0x78);
+    o[3] = sub_0801241C(sub_08036DBC(0x14), 0x32);
+    o[4] = sub_0801241C(sub_08036DBC(0x14), 0x14);
+    o[5] = sub_0801241C(sub_08036DBC(0x14), 0x50);
+    o[6] = sub_0801241C(sub_08036DBC(0x14), 0x50);
+    o[7] = sub_0801241C(sub_08036DBC(0x14), 0x78);
+    o[8] = sub_0801241C(sub_08036DBC(0x14), 0xC8);
+    o[9] = sub_0801241C(sub_08036DBC(0x14), 0x3C);
+    o[10] = sub_0801241C(sub_08036DBC(0x14), 1);
+    o[11] = sub_0801241C(sub_08036DBC(0x14), 0x19);
+    o[1] = sub_0801241C(sub_08036DBC(0x14), 2);
+    o[12] = sub_0801241C(sub_08036DBC(0x14), 0x32);
+    return o;
 }
