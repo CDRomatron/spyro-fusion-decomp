@@ -2,14 +2,7 @@ struct VEntry { s16 delta; s16 idx; void (*fn)(); };
 struct VObj { struct VEntry *vt; };
 struct LNode { struct VObj *obj; struct LNode *next; struct LNode *prev; };
 struct List { void *vt; struct LNode head; };
-extern u8 D_02006965[];
-extern struct List D_030024D0;
-extern s32 D_030024E8;
-void sub_08F715B8(struct List *);
-void sub_08F75D70(void *);
-void _call_via_r1_08F6D458(void *, void (*)());
-void _call_via_r2_08F6D45C(void *, s32, void (*)());
-
+extern void _call_via_r1_08F6D458(void *, void (*)());
 void sub_08F716DC(struct List *l) {
     struct LNode *n;
     for (n = l->head.next; n != &l->head; n = n->next) {
@@ -19,45 +12,39 @@ void sub_08F716DC(struct List *l) {
     }
 }
 
-void sub_08F71700(struct List *l, s32 a) {
-    struct LNode *n;
-    for (n = l->head.next; n != &l->head; n = n->next) {
-        struct VObj *o = n->obj;
-        struct VEntry *vt = o->vt;
-        _call_via_r2_08F6D45C((u8 *)o + vt[5].delta, a, vt[5].fn);
-    }
+void sub_0800DB0C(s32 *, s32 *);
+s32 sub_0802F31C(s32, s32 *, void *, s32);
+void sub_0800CFB4(void *, void *);
+void sub_0801F920(u8 *arg0, s32 *arg1) {
+    s32 v[8];
+    u8 *p;
+    s32 a = arg1[0], b = arg1[1], c = arg1[2], d = arg1[3];
+    v[4] = a; v[5] = b; v[6] = c; v[7] = d;
+    sub_0800DB0C(v, &v[4]);
+    p = arg0 + 0x14;
+    *(s32 *)(arg0 + 0xA4) = sub_0802F31C(5, v, p, 0);
+    sub_0800CFB4(arg0, p);
 }
 
-struct List *sub_08F717BC(void) {
-    if (D_030024E8 == 0) {
-        sub_08F715B8(&D_030024D0);
-        D_030024E8 = 1;
-        sub_08F75D70(D_02006965);
-    }
-    return &D_030024D0;
+extern void sub_0801B210(s32);
+extern void sub_0801B590(void *, s32);
+void sub_08019894(u8 *o, s32 a) {
+    *(s32 *)o = 0x020035B0;
+    sub_0801B210(*(s32 *)(o + 0x1C));
+    sub_0801B590(o, a);
 }
 
-struct TNode { u32 key; s32 val; s32 left; s32 right; };
-struct Tree { struct TNode nodes[16]; s32 count; };
-
-s32 sub_08F718B4(struct Tree *t, u32 key) {
-    s32 i = 0;
-    while (i < t->count) {
-        if (key == t->nodes[i].key)
-            return t->nodes[i].val;
-        if (key < t->nodes[i].key) {
-            if (t->nodes[i].left == 0) {
-                t->nodes[i].left = t->count;
-                break;
-            }
-            i = t->nodes[i].left;
-        } else {
-            if (t->nodes[i].right == 0) {
-                t->nodes[i].right = t->count;
-                break;
-            }
-            i = t->nodes[i].right;
-        }
-    }
-    return -1;
+extern void sub_0801B494(void);
+extern void sub_0800027C(void *, s32, s32);
+extern u8 D_02006C04[];
+void sub_08019870(u8 *o) {
+    u8 *vt;
+    void *dst;
+    s32 arg2, arg3;
+    sub_0801B494();
+    vt = *(u8 **)o;
+    dst = o + *(s16 *)(vt + 0x30);
+    arg2 = (s32)(D_02006C04 + 0xC);
+    arg3 = *(s32 *)(vt + 0x34);
+    sub_0800027C(dst, arg2, arg3);
 }

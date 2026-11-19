@@ -1,25 +1,32 @@
-/* machine draft (m2c) for agbcc -O2 -mthumb-interwork, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+extern s32 sub_0800025C(s32, s32);
+void sub_0801B128(void *arg0, s32 arg1, s32 *arg2) {
+    s32 v = sub_0800025C(0xA8, *(s32 *)((u8 *)arg0 + 0x34));
+    s32 prod = v * arg1;
+    u32 t = v + 0x48;
+    s32 div = (s32)(t + (t >> 0x1F)) >> 1;
+    arg2[0] = (prod + div) << 8;
+    arg2[1] = 0x5E00;
+}
 
-s32 sub_0800025C(s32, s32);                         /* extern */
+struct VEntry2 { s16 delta; s16 idx; s32 fn; };
+struct VObj2 { struct VEntry2 *vt; };
+struct PtrList2 { s32 f0; struct VObj2 **items; s32 cap; s32 count; };
+extern void sub_08000278(void *, s32);
+void sub_0801B364(struct PtrList2 *a) {
+    s32 i;
+    for (i = 0; i < a->count; i++) {
+        struct VObj2 *o = a->items[i];
+        struct VEntry2 *vt = o->vt;
+        sub_08000278((u8 *)o + vt[2].delta, vt[2].fn);
+    }
+}
 
-void sub_0801B128(void *arg0, s32 arg1, void *arg2) {
-    s32 temp_r0;
-    u32 temp_r0_2;
-
-    temp_r0 = sub_0800025C(0xA8, M2C_FIELD(arg0, s32 *, 0x34));
-    temp_r0_2 = temp_r0 + 0x48;
-    M2C_FIELD(arg2, s32 *, 0) = (s32) (((temp_r0 * arg1) + ((s32) (temp_r0_2 + (temp_r0_2 >> 0x1F)) >> 1)) << 8);
-    M2C_FIELD(arg2, s32 *, 4) = 0x5E00;
+extern u8 D_02003758[];
+extern s32 sub_08036DAC(s32);
+void *sub_0801B3BC(u8 *a, s32 n) {
+    *(u32 *)a = (u32)D_02003758;
+    *(s32 *)(a + 8) = n;
+    *(s32 *)(a + 0xC) = 0;
+    *(s32 *)(a + 4) = sub_08036DAC(n * 4);
+    return a;
 }

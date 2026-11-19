@@ -1,45 +1,34 @@
-/* machine draft (m2c) for agbcc -O2 -mthumb-interwork, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-s32 _08036DBC(s32);                                 /* extern */
-M2C_UNK sub_0800027C(void *, s32, s32);             /* extern */
-M2C_UNK sub_08012028(void *, s32);                  /* extern */
-void *sub_08021300(s32, s32, s32, s32);             /* extern */
-
-void sub_080041B8(void *arg0) {
-    s8 sp0;
-    s8 sp4;
-    s32 sp8;
-    s32 spC;
-    s32 sp10;
-    s32 temp_r0;
-    void *temp_r0_2;
-    void *temp_r0_3;
-    void *temp_r2;
-
-    spC = M2C_FIELD(arg0, s32 *, 0x178);
-    sp10 = M2C_FIELD((arg0 + 0x178), s32 *, 4);
-    sp10 += 0x1E00;
-    temp_r0 = _08036DBC(0x1E4);
-    sp0 = 0;
-    sp4 = 0;
-    sp8 = 0;
-    temp_r0_2 = sub_08021300(temp_r0, 0x080DD138, spC, sp10);
-    if (temp_r0_2 != NULL) {
-        temp_r0_3 = M2C_FIELD(temp_r0_2, void **, 0x1C0);
-        temp_r2 = M2C_FIELD(temp_r0_3, void **, 0x30);
-        sub_0800027C(temp_r0_3 + M2C_FIELD(temp_r2, s16 *, 0x38), 0, M2C_FIELD(temp_r2, s32 *, 0x3C));
-        sub_08012028(temp_r0_2, 2);
+typedef struct { u8 b; } __attribute__((packed)) Byte1;
+typedef struct { s32 x, y; } Vec2s;
+extern u8 D_080DD138[];
+void *sub_08036DBC(s32);
+void *sub_08021300(u8 *, u8 *, Vec2s, Byte1, Byte1, s32);
+void sub_08012028(void *, s32);
+typedef struct { u8 pad[0x38]; s16 delta; s16 idx; void (*fn)(void *, s32); } VT41;
+void sub_080041B8(u8 *o) {
+    Vec2s pos;
+    Vec2s *pp = &pos;
+    Byte1 z;
+    u8 *q;
+    s32 a, b, y2;
+    void *alloc;
+    void *r;
+    void *p;
+    VT41 *v;
+    q = o + 0x178;
+    a = *(s32 *)(q + 4);
+    b = *(s32 *)q;
+    pp->x = b;
+    z.b = 0;
+    pp->y = a;
+    y2 = pp->y;
+    pp->y = y2 + 0x1E00;
+    alloc = sub_08036DBC(0x1E4);
+    r = sub_08021300(alloc, D_080DD138, pos, z, z, 0);
+    if (r != NULL) {
+        p = *(void **)((u8 *)r + 0x1C0);
+        v = *(VT41 **)((u8 *)p + 0x30);
+        v->fn((u8 *)p + v->delta, 0);
+        sub_08012028(r, 2);
     }
 }

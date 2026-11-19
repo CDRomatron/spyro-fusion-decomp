@@ -1,33 +1,58 @@
-/* machine draft (m2c) for agbcc -O2 -mthumb-interwork, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+extern void *D_030028FC;
+extern u8 D_03002900[];
+extern void sub_08F75A60(void);
+void sub_08F758AC(void) {
+    D_030028FC = (void *)&D_03002900;
+    sub_08F75A60();
+}
 
-M2C_UNK _08029B0C(s32, s32, s32);                   /* extern */
-u8 sub_0801D0CC(void *);                            /* extern */
-s32 sub_08029C8C();                                 /* extern */
+extern s32 sub_08000278(void *, s32);
+void sub_08020C18(u8 *o) {
+    s32 v1, v2;
+    u8 *p, *p2;
+    void **vt;
+    v1 = *(s32 *)(o + 0x178);
+    v2 = *(s32 *)(o + 0x17C);
+    p = *(u8 **)(o + 0x258);
+    *(s32 *)(p + 0x178) = v1;
+    *(s32 *)(p + 0x17C) = v2;
+    p2 = *(u8 **)(o + 0x258);
+    vt = *(void **)p2;
+    sub_08000278(p2 + *(s16 *)((u8 *)vt + 0x10), *(s32 *)((u8 *)vt + 0x14));
+}
 
-u8 sub_08020B78(void *arg0, void *arg1) {
-    u8 var_r4;
+extern void sub_0802B3F4(void *);
+extern void sub_0802FC68(void *);
+extern s32 sub_0801D3AC(void *);
+void sub_08020BBC(u8 *o) {
+    u8 *p;
+    void **vt;
+    if (o[0x291]) sub_0802B3F4(o + 0x260);
+    p = *(u8 **)(o + 0x258);
+    vt = *(void **)p;
+    sub_08000278(p + *(s16 *)((u8 *)vt + 0x18), *(s32 *)((u8 *)vt + 0x1C));
+    if (sub_0801D3AC(o) > 1) {
+        p = *(u8 **)(o + 0x25C);
+        vt = *(void **)p;
+        sub_08000278(p + *(s16 *)((u8 *)vt + 0x18), *(s32 *)((u8 *)vt + 0x1C));
+    }
+    sub_0802FC68(o);
+}
 
-    var_r4 = 0;
-    if (M2C_FIELD(arg1, s32 *, 4) == 0x48) {
-        if (M2C_FIELD(arg0, u8 *, 0x291) == 0) {
-            M2C_FIELD(arg0, u8 *, 0x291) = 1U;
-            var_r4 = 1;
-            _08029B0C(sub_08029C8C(), 0x080E88AC, 0x100);
+extern void sub_08029B0C(s32, s32, s32);
+extern u8 sub_0801D0CC(void *);
+extern s32 sub_08029C8C(void);
+extern u8 D_080E88AC[];
+u8 sub_08020B78(u8 *o, u8 *p) {
+    u8 r = 0;
+    if (*(s32 *)(p + 4) == 0x48) {
+        if (o[0x291] == 0) {
+            o[0x291] = 1;
+            r = 1;
+            sub_08029B0C(sub_08029C8C(), (s32)&D_080E88AC, 0x100);
         }
     } else {
-        var_r4 = sub_0801D0CC(arg0);
+        r = sub_0801D0CC(o);
     }
-    return var_r4;
+    return r;
 }

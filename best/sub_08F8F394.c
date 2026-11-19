@@ -21,6 +21,8 @@ extern void sub_08F8F4C8(void *);
 void *sub_08F8F394(struct F394_Obj *o, struct F394_Arg1 *a) {
     s32 j, i;
     s32 *src;
+    s32 v1, v0, size;
+    void **slot;
     sub_08F9ADFC();
     o->unk0 = 0x030007AC;
     sub_08F8F128(0x03001A50, 0);
@@ -38,13 +40,21 @@ l1body:
     i++;
 l1cond:
     if (i <= 3) goto l1body;
-    o->unk34 = D_0200E570[0];
-    o->unk38 = D_0200E570[1];
+    v1 = D_0200E570[1];
+    v0 = D_0200E570[0];
+    o->unk34 = v0;
+    o->unk38 = v1;
     sub_08F8ED40(0x06000000, a->f0);
-    src = &a->arr[0];
-    for (j = 0; j < o->count; j++) {
-        o->items[j] = sub_08F8E02C(D_08F98180(0xC), j, *src++, 0, j + 0x1C);
-    }
+    src = a->arr;
+    j = 0;
+    goto l2cond;
+l2body:
+    slot = &o->items[j];
+    size = D_08F98180(0xC);
+    *slot = sub_08F8E02C(size, j, *src++, 0, j + 0x1C);
+    j++;
+l2cond:
+    if (j < o->count) goto l2body;
     sub_08F97294();
     sub_08F93B38(0x030024B0, a->f4, 0, 0x10);
     sub_08F8F4C8(o);

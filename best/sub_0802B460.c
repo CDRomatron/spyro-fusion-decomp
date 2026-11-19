@@ -1,32 +1,36 @@
-/* machine draft (m2c) for agbcc -mthumb-interwork -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+/* sub_0802B898 */
+extern s32 sub_0802512C(s32);
+extern s32 sub_08025140(s32);
+extern s32 D_02006F84;
+void sub_0802B898(s32 *o) {
+    s32 *p = &D_02006F84;
+    s32 *q = &D_02006F84;
+    s32 a = o[0] - sub_08025140(*p);
+    s32 b = o[1] - sub_0802512C(*q);
+    o[0] = a >> 8;
+    o[1] = b >> 8;
+}
 
-void sub_0802B460(void *arg0, s32 arg1, void *arg2) {
-    s32 temp_r2;
-    s32 temp_r3;
-
-    M2C_FIELD(arg0, s32 *, 0) = 0x020050F8;
-    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg2, s32 *, 0);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) M2C_FIELD(arg2, s32 *, 4);
-    temp_r3 = M2C_FIELD((void *)0x02006F7C, s32 *, 0);
-    M2C_FIELD(arg0, s32 *, 0xC) = temp_r3;
-    temp_r2 = M2C_FIELD((void *)0x02006F7C, s32 *, 4);
-    M2C_FIELD(arg0, s32 *, 0x10) = temp_r2;
-    M2C_FIELD(arg0, s32 *, 0x14) = temp_r3;
-    M2C_FIELD(arg0, s32 *, 0x18) = temp_r2;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x20) = arg1;
-    M2C_FIELD(arg0, s8 *, 0x24) = 0;
-    M2C_FIELD((arg0 + 0x24), s8 *, 1) = 0;
+/* sub_0802B460 */
+extern u32 D_020050F8;
+extern u32 D_02006F7C;
+void sub_0802B460(u8 *o, s32 v, s32 *src) {
+    s32 a, b;
+    u8 *p;
+    *(u32 *)(o + 0) = (u32)&D_020050F8;
+    a = src[0];
+    b = src[1];
+    *(u32 *)(o + 4) = a;
+    *(u32 *)(o + 8) = b;
+    a = *(s32 *)&D_02006F7C;
+    *(u32 *)(o + 0xC) = a;
+    b = *(s32 *)((u8 *)&D_02006F7C + 4);
+    *(u32 *)(o + 0x10) = b;
+    *(u32 *)(o + 0x14) = a;
+    *(u32 *)(o + 0x18) = b;
+    *(u32 *)(o + 0x1C) = 0;
+    *(u32 *)(o + 0x20) = v;
+    p = o + 0x24;
+    *p++ = 0;
+    *p = 0;
 }

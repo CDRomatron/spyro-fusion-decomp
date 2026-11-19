@@ -1,35 +1,28 @@
-/* machine draft (m2c) for agbcc -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-void sub_080091D8(void *arg0) {
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 var_r0;
-
-    temp_r0 = M2C_FIELD(arg0, s32 *, 4);
-    switch (temp_r0) {                              /* irregular */
-    case 1:
-        var_r0 = M2C_FIELD(arg0, s32 *, 0x10) + 1;
-block_7:
-        M2C_FIELD(arg0, s32 *, 0x10) = var_r0;
-        return;
-    case 2:
-        temp_r0_2 = M2C_FIELD(arg0, s32 *, 0x10);
-        if (temp_r0_2 > 0) {
-            var_r0 = temp_r0_2 - 1;
-            goto block_7;
-        }
-        break;
+/* ---- sub_080091D8 ---- */
+void sub_080091D8(u8 *o) {
+    s32 *v = (s32 *)(o + 0x10);
+    switch (*(s32 *)(o + 4)) {
+    case 0: break;
+    case 1: *v += 1; break;
+    case 2: if (*v > 0) *v -= 1; break;
     }
+}
+
+/* ---- sub_08008F80 ---- */
+s32 sub_0800025C(s32, s32);
+u16 sub_08008F80(u16 c) {
+    s32 lo, hi, mid, s, v, g, t, r, q;
+    lo = c & 0x1F;
+    mid = (c & 0x3E0) >> 5;
+    hi = (c & 0x7F00) >> 10;
+    s = lo + mid + hi;
+    v = sub_0800025C(s, 3);
+    g = (v + (s32)((u32)v >> 31)) >> 1;
+    t = v < 0 ? v + 3 : v;
+    r = v + (t >> 2);
+    t = g < 0 ? g + 3 : g;
+    q = g + (t >> 2);
+    if (r > 31) r = 31;
+    if (q > 31) q = 31;
+    return (u16)((q << 5) | r);
 }

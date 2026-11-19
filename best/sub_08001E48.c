@@ -1,74 +1,39 @@
-/* machine draft (m2c) for agbcc -O2 -mthumb-interwork, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct { s32 bits; u32 *data; } BitSet;
 
-void sub_08001E48(void *arg0, s32 *arg1) {
-    s32 *var_r1;
-    s32 *var_r3;
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_r0_3;
-    s32 temp_r2;
-    s32 temp_r2_2;
-    s32 temp_r5;
-    s32 var_r2;
-    s32 var_r4;
-
-    var_r1 = arg1;
-    var_r2 = M2C_FIELD(arg0, s32 *, 0);
-    if (var_r2 < 0) {
-        var_r2 += 0x1F;
-    }
-    temp_r5 = var_r2 >> 5;
-    temp_r2 = temp_r5 + 1;
-    if (temp_r2 > 0) {
-        var_r3 = M2C_FIELD(arg0, s32 **, 4);
-        var_r4 = temp_r2;
-        temp_r2_2 = (0 - var_r4) & 3;
-        if (temp_r2_2 != 0) {
-            if (temp_r2_2 < 3) {
-                if (temp_r2_2 < 2) {
-                    temp_r0 = *var_r3;
-                    var_r3 += 4;
-                    *var_r1 = temp_r0;
-                    var_r1 += 4;
-                    var_r4 = temp_r5;
-                }
-                temp_r0_2 = *var_r3;
-                var_r3 += 4;
-                *var_r1 = temp_r0_2;
-                var_r1 += 4;
-                var_r4 -= 1;
-            }
-            temp_r0_3 = *var_r3;
-            var_r3 += 4;
-            *var_r1 = temp_r0_3;
-            var_r1 += 4;
-            var_r4 -= 1;
-            if (var_r4 != 0) {
-                goto loop_9;
-            }
-        } else {
-            do {
-loop_9:
-                M2C_FIELD(var_r1, s32 *, 0) = M2C_FIELD(var_r3, s32 *, 0);
-                M2C_FIELD(var_r1, s32 *, 4) = (s32) M2C_FIELD(var_r3, s32 *, 4);
-                M2C_FIELD(var_r1, s32 *, 8) = (s32) M2C_FIELD(var_r3, s32 *, 8);
-                M2C_FIELD(var_r1, s32 *, 0xC) = (s32) M2C_FIELD(var_r3, s32 *, 0xC);
-                var_r3 += 0x10;
-                var_r1 += 0x10;
-                var_r4 -= 4;
-            } while (var_r4 != 0);
+void sub_08001E48(BitSet *b, u32 *dst) {
+    s32 bits = b->bits;
+    s32 w;
+    s32 n;
+    s32 r;
+    u32 *src;
+    if (bits < 0) bits += 0x1F;
+    w = bits >> 5;
+    n = w + 1;
+    if (n > 0) {
+        s32 c;
+        src = b->data;
+        c = n;
+        r = (0 - c) & 3;
+        if (r != 0) {
+            if (r - 3 >= 0) goto third;
+            if (r - 2 >= 0) goto second;
+            *dst = *src; dst++; src++; c = w;
+second:
+            *dst = *src; dst++; src++; c--;
+third:
+            *dst = *src; dst++; src++; c--;
+            if (c == 0) goto done;
         }
+        do {
+            dst[0] = src[0];
+            dst[1] = src[1];
+            dst[2] = src[2];
+            dst[3] = src[3];
+            src += 4;
+            dst += 4;
+            c -= 4;
+        } while (c != 0);
     }
+done:
+    ;
 }

@@ -1,59 +1,37 @@
-typedef struct { u8 pad[4]; u8 *table; } CharWidths;
-
-s32 sub_08F911AC(CharWidths *f, u8 *s)
+/* identical to sub_08F6F814 (matched), with its names changed by decompdecomp */
+s32 sub_08F911AC(u8 *o, u8 *s)
 {
-    s32 sum = 0;
-    while (*s != 0) {
-        sum += f->table[*s];
-        s++;
-    }
-    return sum;
+  s32 r = 0;
+ do { if ((*s) != 0) { u8 *table = *((u8 **) (o + 4)); do { r += table[*s]; s++; } while ((*s) != 0); } return r; } while (0);
 }
 
-typedef struct { s16 off; s16 pad; void (*fn)(void *); } Method;
-
-extern s32 sub_0801D3AC(void *);
-
-void sub_0802C21C(u8 *o)
+struct VtEntry
 {
-    if (--*(s32 *)(o + 0x274) == 0) {
-        if (sub_0801D3AC(o) <= 0) {
-            Method *m = (Method *)(*(u8 **)o + 0x170);
-            m->fn(o + m->off);
-        } else {
-            Method *m = (Method *)(*(u8 **)o + 0x130);
-            m->fn(o + m->off);
-        }
-    }
-}
-
-typedef struct { s32 a, b, c, d; } Box;
-extern void sub_0803BC14(void *dst, void *src, s32 size);
-extern s32 sub_0800D624(void *o, s32 a, s32 b, s32 c, s32 d, s32 e);
-
-s32 sub_0802C1CC(u8 *o)
+  s16 delta;
+  s16 idx;
+  void (*fn)(void *, s32);
+};
+struct VObj
 {
-    Box in, out;
-    s32 x;
-    u32 w = (o + 0x170)[5] << 8;
-    x = *(s32 *)(o + 0x17C) - (w >> 1);
-    in.b = x;
-    in.d = w;
-    in.a = x + w;
-    in.c = 0x100;
-    sub_0803BC14(&out, &in, 0x10);
-    return sub_0800D624(o, out.a, out.b, out.c, out.d, 3) ^ 1;
-}
-
-extern void sub_0802BC10(void *);
-extern void sub_0801B5F8(void *);
-extern void sub_0801E990(void *);
-extern u8 D_0805DC28[];
-
-void sub_0802BC74(u8 *o)
+  struct VtEntry *vt;
+};
+struct State
 {
-    sub_0802BC10(o);
-    if (*(s32 *)(o + 0x3DC) == 0x14 && *(s32 *)(o + 0x1E4) != 8)
-        sub_0801B5F8(D_0805DC28);
-    sub_0801E990(o);
-}
+  s32 f0;
+  s32 next;
+  s32 f8;
+  s32 fC;
+  struct VObj *obj;
+};
+s32 sub_0801A5BC(s32);
+void sub_0803654C(void);
+void sub_08012ED8(void *);
+void sub_08013E40(struct State *s);
+extern u8 D_02006C04[];
+extern u8 D_080D7BAC[];
+extern u8 D_080D7C4C[];
+void sub_08017A94(u8 *);
+s32 sub_08036DBC(s32);
+struct VObj *sub_080192B8(s32, u8 *);
+void sub_08013D84(struct State *s);
+void sub_08013D40(struct State *s);

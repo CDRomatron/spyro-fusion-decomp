@@ -1,34 +1,47 @@
-/* machine draft (m2c) for agbcc -O2 -mthumb-interwork, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-s32 _08036DBC(s32);                                 /* extern */
-M2C_UNK sub_0800027C(void *, s32, s32);             /* extern */
-M2C_UNK sub_08017A94(s32);                          /* extern */
-void **sub_080192B8(s32, s32);                      /* extern */
-
-void sub_08013D84(void *arg0) {
-    void **temp_r2;
-    void *temp_r1;
-
-    temp_r2 = M2C_FIELD(arg0, void ***, 0x10);
-    if (temp_r2 != NULL) {
-        temp_r1 = *temp_r2;
-        sub_0800027C(temp_r2 + M2C_FIELD(temp_r1, s16 *, 8), 3, M2C_FIELD(temp_r1, s32 *, 0xC));
-        M2C_FIELD(arg0, void ***, 0x10) = NULL;
+struct VtEntry1 { s16 delta; s16 idx; void (*fn)(void *, s32); };
+struct VObj1 { struct VtEntry1 *vt; };
+struct State1 { s32 f0; s32 next; s32 f8; s32 fC; struct VObj1 *obj; };
+void sub_08017A94(void *);
+s32 sub_08036DBC(s32);
+void *sub_080192B8(void *, void *);
+void sub_08013D84(struct State1 *s) {
+    if (s->obj != NULL) {
+        struct VtEntry1 *e = &s->obj->vt[1];
+        e->fn((u8 *)s->obj + e->delta, 3);
+        s->obj = NULL;
     }
-    sub_08017A94(0x02006C04);
-    M2C_FIELD(arg0, void ***, 0x10) = sub_080192B8(_08036DBC(0x38), 0x080D7BAC);
-    M2C_FIELD(arg0, s32 *, 4) = 0xC;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    sub_08017A94((void *)0x02006C04);
+    s->obj = sub_080192B8((void *)sub_08036DBC(0x38), (void *)0x080D7BAC);
+    s->next = 0xC;
+    s->f8 = 0;
+}
+
+void sub_0800DCFC(u8 *o, u32 v) {
+    *(u16 *)(o + 6) = (*(u16 *)(o + 6) & 0xFFFFC03F) | ((v & 0xFF) << 6);
+}
+
+void sub_0800DCE0(u8 *o, u32 v) {
+    u32 x = (v & 0xFFF) << 10;
+    *(u32 *)(o + 4) = (*(u32 *)(o + 4) & 0xFFC003FF) | x;
+}
+
+typedef struct { s16 delta; s16 idx; s32 fn; } VtEntry;
+s32 sub_0800027C(void *, void *, s32);
+u8 sub_0800DC88(u8 *a, u8 *b) {
+    VtEntry *vt;
+    u32 r1;
+    u8 r;
+    u8 m;
+    u8 *f;
+    vt = (VtEntry *)(*(u8 **)a + 0xB8);
+    *(s32 *)(a + 0x1A8) = sub_0800027C(a + vt->delta, b, vt->fn);
+    vt = (VtEntry *)(*(u8 **)b + 0x58);
+    r1 = sub_0800027C(b + vt->delta, a + 0x1A0, vt->fn);
+    r = (u8)r1;
+    if (r) {
+        m = 0x11;
+        f = a + 0x15C;
+        *f = (*f & -m) | 0x10;
+    }
+    return r;
 }

@@ -1,26 +1,41 @@
-/* machine draft (m2c) for agbcc -O2 -mthumb-interwork, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+extern s32 sub_0800D8EC(void);
+extern s32 sub_0800D90C(void *);
+extern void sub_080169B0(void *);
+void sub_080169DC(void *o) {
+    if ((sub_0800D8EC() << 24) != 0 || (sub_0800D90C(o) << 24) != 0)
+        sub_080169B0(o);
+}
 
-M2C_UNK sub_0800027C(void *, s32, s32);             /* extern */
-M2C_UNK sub_0801695C(void *);                       /* extern */
+extern u8 sub_0800DC50(void *);
+extern void sub_0801692C(void *);
+u8 sub_08016A00(u8 *o, void *arg1) {
+    s32 t;
+    if (*(s32 *)((u8 *)arg1 + 4) == 0x27) {
+        if (*(s32 *)(o + 0x20C) == 0) {
+            t = *(s32 *)(o + 0x1DC) - 1;
+            *(s32 *)(o + 0x1DC) = t;
+            if (t <= 0)
+                sub_0801692C(o);
+            else
+                *(s32 *)(o + 0x20C) = 0xC;
+        }
+        return 1;
+    }
+    return sub_0800DC50(o);
+}
 
+extern void sub_0800027C(void *, s32, s32);
+extern void sub_0801695C(void *);
 void sub_080169B0(void *arg0) {
-    void *temp_r0;
-    void *temp_r3;
-
-    temp_r0 = M2C_FIELD(arg0, void **, 0x1C0);
-    temp_r3 = M2C_FIELD(temp_r0, void **, 0x30);
-    sub_0800027C(temp_r0 + M2C_FIELD(temp_r3, s16 *, 0x18), 1 ^ M2C_FIELD(temp_r0, u8 *, 0x28), M2C_FIELD(temp_r3, s32 *, 0x1C));
+    u8 *p = *(u8 **)((u8 *)arg0 + 0x1C0);
+    u8 *q = p + 0x28;
+    s32 flag = 1 ^ *q;
+    void *vt = *(void **)(p + 0x30);
+    sub_0800027C(p + *(s16 *)((u8 *)vt + 0x18), flag, *(s32 *)((u8 *)vt + 0x1C));
     sub_0801695C(arg0);
+}
+
+extern void sub_0803B2F8(void *, void *, s32);
+void sub_08016A44(void *a, void *b) {
+    sub_0803B2F8(a, b, 0x04000020);
 }

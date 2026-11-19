@@ -1,27 +1,30 @@
-/* machine draft (m2c) for agbcc -O2 -mthumb-interwork, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+/* sub_08027C34 */
+void sub_08027C34(u8 *dst, u8 *src) {
+    s32 *p = (s32 *)(src + 0x1E4);
+    s32 v1, v0;
+    v1 = p[1];
+    v0 = p[0];
+    *(s32 *)dst = v0;
+    *(s32 *)(dst + 4) = v1;
+}
 
-s32 sub_08027BF8(void *arg0) {
-    s32 temp_r0;
-    s32 var_r2;
-
-    var_r2 = 0;
-    if ((u32) (((s32) M2C_FIELD(arg0, s32 *, 0x1E4) >> 8) - 0x74) <= 8U) {
-        temp_r0 = (s32) M2C_FIELD(arg0, s32 *, 0x1E8) >> 8;
-        if ((temp_r0 > 0x4B) && (temp_r0 <= 0x54)) {
-            var_r2 = 1;
+/* sub_08027BF8 */
+s32 sub_08027BF8(u8 *o) {
+    s32 r = 0;
+    s32 v;
+    if ((u32)((*(s32 *)(o + 0x1E4) >> 8) - 0x74) <= 8) {
+        v = *(s32 *)(o + 0x1E8) >> 8;
+        if (v > 0x4B) {
+            if (0x54 >= v) r = 1;
         }
     }
-    return var_r2;
+    return r;
+}
+
+/* sub_08027BE4 */
+extern void sub_08027970(void);
+void sub_08027BE4(u8 *o) {
+    u8 *p = o + 0x254;
+    *p = 1;
+    sub_08027970();
 }
