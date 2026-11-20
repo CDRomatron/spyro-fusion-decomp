@@ -1,38 +1,32 @@
-/* machine draft (m2c) for agbcc -O2 -mthumb-interwork, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-M2C_UNK sub_08000278(void *, s32);                  /* extern */
-M2C_UNK sub_0800027C(void *, u8, s32);              /* extern */
-
-void sub_08020404(void *arg0) {
-    u8 temp_r1;
-    void *temp_r0;
-    void *temp_r0_2;
-    void *temp_r1_2;
-    void *temp_r2;
-    void *temp_r3;
-
-    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C0), u8 *, 0) != 0) {
-        temp_r1 = M2C_FIELD(arg0, u8 *, 0x290) ^ 1;
-        M2C_FIELD(arg0, u8 *, 0x290) = temp_r1;
-        temp_r0 = M2C_FIELD(arg0, void **, 0x1C0);
-        temp_r3 = M2C_FIELD(temp_r0, void **, 0x30);
-        sub_0800027C(temp_r0 + M2C_FIELD(temp_r3, s16 *, 0x20), temp_r1, M2C_FIELD(temp_r3, s32 *, 0x24));
-        temp_r0_2 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x258), void **, 0x1C0);
-        temp_r2 = M2C_FIELD(temp_r0_2, void **, 0x30);
-        sub_0800027C(temp_r0_2 + M2C_FIELD(temp_r2, s16 *, 0x20), M2C_FIELD(arg0, u8 *, 0x290), M2C_FIELD(temp_r2, s32 *, 0x24));
-        temp_r1_2 = M2C_FIELD(arg0, void **, 0);
-        sub_08000278(arg0 + M2C_FIELD(temp_r1_2, s16 *, 0x128), M2C_FIELD((temp_r1_2 + 0x128), s32 *, 4));
-    }
+void sub_0800027C(void *, u8, s32);
+void sub_08000278(void *, s32);
+inline u8 *inline_fn(u8 **arg0)
+{
+  return *arg0;
 }
+
+void sub_08020404(u8 *p)
+{
+  u8 *new_var2;
+  u8 **new_var;
+  if ((*((volatile u8 *) (*((u8 **) (p + 0x1C0))))) != 0)
+  {
+    volatile u8 *fp = (volatile u8 *) (p + 0x290);
+    u8 t = 1 ^ (*fp);
+    u8 *o;
+    u8 *r3;
+    u8 *q;
+    *fp = t;
+    o = inline_fn((u8 **) (p + 0x1C0));
+    r3 = inline_fn((u8 **) (o + 0x30));
+    sub_0800027C(o + (*((s16 *) (r3 + 0x20))), t, *((s32 *) (r3 + 0x24)));
+    new_var = (u8 **) (p + 0x258);
+    new_var2 = inline_fn((u8 **) (inline_fn(new_var) + 0x1C0));
+    o = new_var2;
+    r3 = inline_fn((u8 **) (o + 0x30));
+    sub_0800027C(o + (*((s16 *) (r3 + 0x20))), *((u8 *) (p + 0x290)), *((s32 *) (r3 + 0x24)));
+    q = (*((u8 **) p)) + 0x128;
+    sub_08000278(p + (*((s16 *) q)), *((s32 *) (q + 4)));
+  }
+}
+

@@ -1,48 +1,25 @@
-/* machine draft (m2c) for agbcc -O2 -mthumb-interwork, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct { u8 b; } __attribute__((packed)) Byte1;
+typedef struct { s32 x, y; } Vec2i;
+extern void *sub_08036DBC(s32);
+extern void *sub_08021300(void *, void *, s32, s32, Byte1, Byte1, s32);
+extern void sub_08012028(void *, s32);
 
-s32 _08036DBC(s32);                                 /* extern */
-M2C_UNK sub_08012028(s32, s32);                     /* extern */
-s32 sub_08021300(s32, s32, s32, s32);               /* extern */
+void sub_08020734(u8 *o) {
+    s32 zero = 0;
+    volatile Vec2i pos;
+    s32 *p = (s32 *)(o + 0x178);
+    s32 f;
+    s32 r;
+    Byte1 z1, z2;
 
-void sub_08020734(void *arg0) {
-    s8 sp0;
-    s8 sp4;
-    s32 sp8;
-    s32 spC;
-    s32 sp10;
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_r0_3;
-    s32 var_r1;
-
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x178);
-    spC = temp_r0;
-    sp10 = M2C_FIELD((arg0 + 0x178), s32 *, 4);
-    spC = temp_r0 + 0x1400;
-    if (M2C_FIELD(arg0, u8 *, 0x290) != 0) {
-        var_r1 = 0x1400;
-    } else {
-        var_r1 = 0xFFFFEC00;
-    }
-    sp10 += var_r1;
-    temp_r0_2 = _08036DBC(0x1E4);
-    sp0 = 0;
-    sp4 = 0;
-    sp8 = 0;
-    temp_r0_3 = sub_08021300(temp_r0_2, 0x080DD190, spC, sp10);
-    if (temp_r0_3 != 0) {
-        sub_08012028(temp_r0_3, 2);
-    }
+    pos.x = p[0];
+    pos.y = p[1];
+    pos.x += (0xA0 << 5);
+    f = *(u8 *)(o + 0x290) != 0 ? (0xA0 << 5) : -(0xA0 << 5);
+    pos.y += f;
+    z1.b = zero;
+    z2.b = zero;
+    r = (s32)sub_08021300(sub_08036DBC(0x1E4), (void *)0x080DD190,
+                          pos.x, pos.y, z1, z2, zero);
+    if (r != 0) sub_08012028((void *)r, 2);
 }

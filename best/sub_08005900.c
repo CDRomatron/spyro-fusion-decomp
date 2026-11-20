@@ -1,55 +1,41 @@
-extern s32 D_080DA3EC[];
-extern s32 D_080DA3F0[];
-void sub_08000278(void *, s32);
-void *sub_0801D318(void);
+struct VEntry0 { s16 delta; s16 idx; void (*fn)(void *); };
+typedef struct { struct VEntry0 *vt; } OE380;
+extern s32 D_080DA3F0;
+void sub_08005884(OE380 *o) {
+    s32 v;
+    v = *(s32 *)((u8 *)o + 0x18C);
+    if (v > D_080DA3F0) {
+        struct VEntry0 *e = (struct VEntry0 *)((u8 *)o->vt + 0x148);
+        e->fn((u8 *)o + e->delta);
+    }
+}
+
+extern u8 D_080E887C[];
+u32 sub_08029C8C(void);
+void sub_08029B0C(u32, u32, u32);
 void sub_0801D438(void *, s32);
-void sub_0801D400(void *, s32, s32);
 void sub_0801D3C8(void *, s32, s32);
-void *sub_0800E40C(s32, s32);
-s32 sub_08011E44(s32);
-
-typedef struct { s32 a; s32 b; s32 c; } Triple;
-
-void sub_08005830(u8 *arg0) {
-    u8 *p;
-    u8 *f = arg0 + 0x18C;
-
-    if (*(s32 *)f > D_080DA3EC[0]) {
-        p = *(u8 **)arg0 + 0x140;
-        sub_08000278(arg0 + *(s16 *)p, *(s32 *)(p + 4));
-    }
+void sub_080058B4(u8 *o) {
+    o[0x269] = 0;
+    *(s32 *)(o + 0x27C) = -1;
+    sub_08029B0C(sub_08029C8C(), (u32)&D_080E887C, 0x100);
+    sub_0801D438(o, 3);
+    sub_0801D3C8(o, 3, 0);
+    *(s32 *)(o + 0x1E4) = 2;
 }
 
-void sub_08005884(u8 *arg0) {
-    u8 *p;
-    u8 *f = arg0 + 0x18C;
-
-    if (*(s32 *)f > D_080DA3F0[0]) {
-        p = *(u8 **)arg0 + 0x148;
-        sub_08000278(arg0 + *(s16 *)p, *(s32 *)(p + 4));
-    }
-}
-
-void sub_0800578C(u8 *arg0) {
-    *(Triple *)(arg0 + 0x1A0) = *(Triple *)sub_0801D318();
-    sub_0801D438(arg0, 1);
-    sub_0801D400(arg0, 1, 0);
-    sub_0801D3C8(arg0, 1, 0);
-    *(s32 *)(arg0 + 0x1E4) = 0;
-}
-
-void *sub_08005900(u8 *arg0) {
-    s32 i;
+void *sub_0800E40C(void *, s32);
+void *sub_08011E44(s32);
+void *sub_08005900(u8 *o) {
     u8 *p = NULL;
-
-    i = 0;
-    while (i <= 0xF) {
-        p = sub_0800E40C(sub_08011E44(5), i);
-        if (*(s32 *)(p + 0x1E0) == *(s32 *)(arg0 + 0x274)) {
-            break;
-        }
-        p = NULL;
-        i++;
-    }
-    return p;
+    s32 i = 0;
+    goto test;
+body:
+    p = NULL;
+    i++;
+test:
+    if (i > 0xF) return p;
+    p = sub_0800E40C(sub_08011E44(5), i);
+    if (*(s32 *)(p + 0x1E0) == *(s32 *)(o + 0x274)) return p;
+    goto body;
 }

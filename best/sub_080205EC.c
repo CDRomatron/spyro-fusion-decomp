@@ -57,4 +57,3 @@ void sub_080205EC(u8 *o)
   }
   sub_0801D400(new_var2, 1, 0);
 }
-

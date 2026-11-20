@@ -12,11 +12,10 @@ void sub_080178B8(u8 *o)
     Vec2i pos = *(Vec2i *)(o + 0x178);
     u8 *n;
     {
-        Byte1 z;
         void *m = sub_08036DBC(0x1E4);
         void *d = D_080DD0E0;
         Vec2i p = pos;
-        z.b = 0;
+        Byte1 z = {0};
         n = sub_08021300(m, d, p, z, z, 0);
     }
     if (n) {

@@ -1,4 +1,3 @@
-/* machine draft (m2c) for agbcc -O2 -mthumb-interwork, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0803B2F8(s32, void *, s32);             /* extern */
+M2C_UNK sub_0803B2F8(s32, void *, s32);
 
 void sub_08029410(s32 arg0) {
     s32 *var_r1;
@@ -27,9 +26,9 @@ void sub_08029410(s32 arg0) {
     var_r4 = 0;
     var_r7 = (s32 *)0x02006FD4;
     var_r1 = (s32 *)0x02006FD4;
-    if ((s32) *(s32 *)0x02006FD4 > 0) {
-        var_r6 = 0xC;
+    if (var_r4 < *var_r7) {
         var_r5 = 0;
+        var_r6 = 0xC;
         do {
             temp_r2 = *(s32 *)0x02006FD0;
             temp_r3 = var_r5 + temp_r2;

@@ -32,6 +32,9 @@ void sub_08017B50(s32 n) {
     u16 v;
     ChanState **st = D_02006D00;
     s32 zero = 0;
+    s32 *pCE8;
+    s32 *pCEC;
+    s32 *pCF4;
 
     sub_08018508(&D_02006C18[0]);
     st[0]->unk4 = zero;
@@ -49,17 +52,21 @@ void sub_08017B50(s32 n) {
     st[3]->unk4 = zero;
     st[3]->unk8 = zero;
     st[3]->unkC = zero;
+    pCE8 = &D_02006CE8;
+    pCEC = &D_02006CEC;
+    pCF4 = &D_02006CF4;
     D_02006CF0 = zero;
-    D_02006CF4 = zero;
+    *pCF4 = zero;
     D_02006CF8 = zero;
     D_02006CFC = zero;
     D_02006D10 = zero;
     D_02006D14 = zero;
-    D_02006CE8 = D_02006CEC = n;
-    for (i = 0; i < D_02006CE8; i++) {
+    *pCE8 = n;
+    *pCEC = n;
+    for (i = 0; i < *pCE8; i++) {
         D_02006C18[i].unk2E = 0;
     }
-    D_02006CF4 = 0;
+    *pCF4 = 0;
     v = 0;
     if (sub_080364B4() == 0) {
         v = sub_08000222();

@@ -1,4 +1,3 @@
-
 typedef struct { void *ptr; s32 f4, f8, fC, f10; } Node;
 void *sub_08036DAC(s32);
 void *sub_08036DBC(s32);

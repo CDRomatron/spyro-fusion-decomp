@@ -9,16 +9,24 @@ typedef struct {
 } S368;
 
 void sub_08F6F588(void *arg0, s32 arg1) {
+    S368 *d;
     s32 i;
+    s32 *p, *q;
+    s32 off;
     *(u32 *)arg0 = 0x0300095C;
     if (*(u8 *)((u8 *)arg0 + 0x58) != 0) {
-        S368 *d = (S368 *)0x03002368;
+        d = (S368 *)0x03002368;
         d->f8 = -1;
         d->f4 = 0;
-        for (i = 0; i <= 3; i++) {
-            d->a[i] = 0;
-            d->b[i] = -1;
-        }
+        i = 0;
+        loop:
+            off = i * 4;
+            p = (s32 *)((u8 *)d + 0xC + off);
+            *p = 0;
+            q = (s32 *)((u8 *)d + 0x1C + off);
+            *q = -1;
+            i++;
+            if (i <= 3) goto loop;
     }
     sub_08F70E14(arg0, arg1);
 }

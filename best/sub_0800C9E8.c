@@ -47,4 +47,3 @@ void sub_0800C9E8(u8 *o)
   sub_0803BC14(buf, buf, 0x10);
   sub_0800D8D8(o, buf);
 }
-

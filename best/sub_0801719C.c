@@ -8,6 +8,8 @@ s32 sub_08012028(s32, s32);
 s32 sub_08021300(s32, s32, s32, s32, Byte1, Byte1, s32);
 s32 sub_0802162C(s32);
 
+struct Pair { s32 a, b; };
+
 void sub_0801719C(u8 *arg0) {
     vs32 spC;
     vs32 sp10;
@@ -15,13 +17,16 @@ void sub_0801719C(u8 *arg0) {
     s32 r;
     u32 q;
     Byte1 z = { 0 };
+    s32 w = 0;
+    struct Pair p;
 
-    spC = *(s32 *)(arg0 + 0x178);
-    sp10 = *(s32 *)(arg0 + 0x17C);
+    p = *(struct Pair *)(arg0 + 0x178);
+    spC = p.a;
+    sp10 = p.b;
     spC = spC - 0x2D00;
     sp10 = sp10 + 0x3C00;
     t = sub_08036DBC(0x1E4);
-    r = sub_08021300(t, 0x080DD088, spC, sp10, z, z, 0);
+    r = sub_08021300(t, 0x080DD088, spC, sp10, z, z, w);
     if (r != 0) {
         if (*(u8 *)(*(u8 **)(arg0 + 0x1C0) + 0x28) != 0) {
             sub_0802162C(r);

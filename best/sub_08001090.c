@@ -41,7 +41,6 @@ void sub_08001090(Layer *o, s32 y) {
             *(u32 *)&o->vram[off] = 0;
             off += o->w;
             *(u32 *)&o->vram[off] = 0;
-            off += o->w;
         } else {
             u16 *m = &o->meta[id * 4];
             o->vram[off] = sub_0802E244(o->tiles, m[0]);
@@ -49,8 +48,8 @@ void sub_08001090(Layer *o, s32 y) {
             off += o->w;
             o->vram[off] = sub_0802E244(o->tiles, m[2]);
             o->vram[off + 1] = sub_0802E244(o->tiles, m[3]);
-            off += o->w;
         }
+        off += o->w;
         off &= o->w * o->h - 1;
     }
 }

@@ -1,53 +1,27 @@
-/* machine draft (m2c) for agbcc -O2 -mthumb-interwork, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-s32 _08036DBC(s32);                                 /* extern */
-M2C_UNK sub_08012028(s32, s32);                     /* extern */
-s32 sub_08021300(s32, s32, s32, s32);               /* extern */
-
-void sub_0801C32C(void *arg0) {
-    s8 sp0;
-    s8 sp4;
-    s32 sp8;
-    s32 spC;
-    s32 sp10;
-    s32 *var_r1;
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 var_r2;
-
-    spC = M2C_FIELD(arg0, s32 *, 0x178);
-    sp10 = M2C_FIELD((arg0 + 0x178), s32 *, 4);
-    sp10 += 0xFFFFF600;
-    temp_r0 = _08036DBC(0x1E4);
-    sp0 = 0;
-    sp4 = 0;
-    sp8 = 0;
-    temp_r0_2 = sub_08021300(temp_r0, 0x080DD1E8, spC, sp10);
-    if (temp_r0_2 != 0) {
-        sub_08012028(temp_r0_2, 2);
-    }
-    var_r2 = 0;
-    var_r1 = arg0 + 0x258;
-loop_5:
-    if (*var_r1 == 0) {
-        *var_r1 = temp_r0_2;
-    } else {
-        var_r2 += 1;
-        if (var_r2 <= 2) {
-            var_r1 = arg0 + 0x258 + (var_r2 * 4);
-            goto loop_5;
+typedef struct { u8 b; } __attribute__((packed)) Byte1;
+typedef struct { s32 x, y; } Vec2_32C;
+extern u8 D_080DD1E8[];
+extern void *sub_08036DBC(s32);
+extern s32 sub_08021300(void *, void *, s32, s32, Byte1, Byte1, s32);
+extern void sub_08012028(s32, s32);
+void sub_0801C32C(u8 *o) {
+    Byte1 b0 = {0};
+    Byte1 b1 = {0};
+    s32 c = 0;
+    volatile s32 vals[2];
+    s32 r5 = 0;
+    s32 i;
+    Vec2_32C v = *(Vec2_32C *)(o + 0x178);
+    vals[0] = v.x;
+    vals[1] = v.y;
+    vals[1] += 0xFFFFF600;
+    r5 = sub_08021300((void *)sub_08036DBC(0x1E4), D_080DD1E8, vals[0], vals[1], b0, b1, c);
+    if (r5 != 0)
+        sub_08012028(r5, 2);
+    for (i = 0; i <= 2; i++) {
+        if (*(s32 *)(o + 0x258 + i * 4) == 0) {
+            *(s32 *)(o + 0x258 + i * 4) = r5;
+            break;
         }
     }
 }

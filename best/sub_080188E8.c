@@ -55,4 +55,3 @@ void sub_080188E8(u8 *arg0, u8 *arg1, s32 arg2)
   p = *((u8 **) (new_var + 0x68));
   _call_via_r3(new_var + (*((s16 *) (p + 0x28))), &buf[2], &buf[0], *((s32 *) (p + 0x2C)));
 }
-

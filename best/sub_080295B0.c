@@ -4,14 +4,15 @@ void sub_08029ACC(s32, s32);
 s32 sub_08029C8C(void);
 void sub_08029AAC(s32, s32);
 void sub_08029B0C(s32, s32, s32);
+
 void sub_080295B0(void *arg0, u8 *arg1)
 {
   s32 r5;
   s32 t;
-  u8 f;
-  if ((*arg1) & 0x30)
+  u8 f = *arg1;
+  if (f & 0x30)
   {
-    s32 b = (*arg1) & 0x20;
+    s32 b = f & 0x20;
     r5 = 0x10;
     if (b)
     {
@@ -51,4 +52,3 @@ void sub_080295B0(void *arg0, u8 *arg1)
   }
   sub_08019578(arg0, arg1);
 }
-

@@ -1,25 +1,23 @@
 extern u8 D_080DBBAC[];
 
-s32 sub_08014898(s32 arg1, s32 arg2)
-{
-    s32 off;
-    s32 key;
-    u8 *base;
-
-    key = arg2;
-    base = D_080DBBAC + arg1 * 0x3C;
-    if (*(s32 *)base != -1) {
-        off = 0;
-        for (;;) {
-            if (*(s32 *)(base + off + 4) == key || *(s32 *)(base + off + 8) == key) {
-                key = *(s32 *)(base + off);
-                break;
-            }
-            off += 0xC;
-            if (*(s32 *)(base + off) == -1) {
-                break;
-            }
-        }
+s32 sub_08014898(s32 arg1, s32 arg2) {
+    s32 result = arg2;
+    s32 key = arg2;
+    s32 a = arg1;
+    u8 *base = D_080DBBAC;
+    s32 m = a * 16;
+    s32 off = 0;
+    s32 rowoff;
+    s32 idx;
+    if (*(s32 *)(base + (m - a) * 4) == -1) return result;
+    loop:
+    rowoff = (m - a) * 4;
+    idx = off + rowoff;
+    if (*(s32 *)(base + idx + 4) == key || *(s32 *)(base + idx + 8) == key) {
+        result = *(s32 *)(base + idx);
+        return result;
     }
-    return key;
+    off += 0xC;
+    if (*(s32 *)(base + off + rowoff) != -1) goto loop;
+    return result;
 }
