@@ -8,7 +8,7 @@ extern SprSize D_0805DE3C[];
 extern s32 D_0805DE9C[];
 void sub_08034AE4(u32 a, u32 b);
 
-static inline SprFrame *GetFrame(SprSet *s, s32 idx)
+static inline SprFrame *GetFrame(s32 idx, SprSet *s)
 {
     return (SprFrame *)(s->bank->frames + s->ids[idx] * 0x2C);
 }
@@ -16,7 +16,7 @@ static inline SprFrame *GetFrame(SprSet *s, s32 idx)
 u32 sub_08015C5C(SprObj *o, s32 *pos, s32 tile, s32 pal)
 {
     u32 tiles = 0;
-    SprFrame *f = GetFrame(o->set, o->cur);
+    SprFrame *f = GetFrame(o->cur, o->set);
     u32 i;
     for (i = 0; i < f->count; i++) {
         u8 shape = f->parts[i].shape;

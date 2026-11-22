@@ -1,32 +1,25 @@
-void sub_08F70E14(void *, s32);
+extern u8 D_0300095C[];
+extern u8 D_03002368[];
+extern void sub_08F70E14(void *, s32);
 
-typedef struct {
-    u8 pad0[4];
-    s32 f4;
-    s32 f8;
-    s32 a[4];
-    s32 b[4];
-} S368;
+typedef struct { s32 unk0, zero, neg1; s32 arr1[4]; s32 arr2[4]; } Data368;
+static inline s32 *A1(Data368 *d) { return d->arr1; }
+static inline s32 *A2(Data368 *d) { return d->arr2; }
 
-void sub_08F6F588(void *arg0, s32 arg1) {
-    S368 *d;
+void sub_08F6F588(u8 *arg0, s32 arg1) {
     s32 i;
-    s32 *p, *q;
-    s32 off;
-    *(u32 *)arg0 = 0x0300095C;
-    if (*(u8 *)((u8 *)arg0 + 0x58) != 0) {
-        d = (S368 *)0x03002368;
-        d->f8 = -1;
-        d->f4 = 0;
+    Data368 *d;
+    *(u32 *)arg0 = (u32)D_0300095C;
+    if (arg0[0x58] != 0) {
+        d = (Data368 *)D_03002368;
+        d->neg1 = -1;
+        d->zero = 0;
         i = 0;
-        loop:
-            off = i * 4;
-            p = (s32 *)((u8 *)d + 0xC + off);
-            *p = 0;
-            q = (s32 *)((u8 *)d + 0x1C + off);
-            *q = -1;
-            i++;
-            if (i <= 3) goto loop;
+    loop:
+        *(i + A1(d)) = 0;
+        *(i + A2(d)) = -1;
+        i++;
+        if (i <= 3) goto loop;
     }
     sub_08F70E14(arg0, arg1);
 }

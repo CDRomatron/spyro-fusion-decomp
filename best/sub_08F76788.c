@@ -1,83 +1,218 @@
-#define GP (*(u8**)0x030031B4)
-#define U16A(p,o) (*(u16*)((u8*)(p)+(o)))
-#define U32A(p,o) (*(u32*)((u8*)(p)+(o)))
-#define PTRA(p,o) (*(u8**)((u8*)(p)+(o)))
+struct GaxSong7688 { u8 pad0[0x18]; u16 rate; u16 rate2; u8 count; };
+struct GaxParams7688 {
+    u8 *mem; s32 size; u16 rate; u16 rate2; u16 x0C; u16 flags; u16 count; u16 vol;
+    u8 pad14[0x2C - 0x14];
+    void *x2C; struct GaxSong7688 *song;
+    u8 pad34[0x39 - 0x34]; u8 x39; u8 x3A; u8 x3B;
+};
+struct GaxMix7688 { u8 a; u8 b; u16 rate; u16 len; };
+struct GaxChanHdr7688 { u8 pad[0x18]; u8 x18; };
+struct GaxState7688 {
+    u32 magic; struct GaxParams7688 *params; void *x08; u8 *x0C; u32 x10; u8 *x14;
+    struct GaxChanHdr7688 *x18[2]; s32 x20;
+    struct GaxMix7688 *x24; struct GaxMix7688 *x28; struct GaxMix7688 *x2C;
+    u8 *x30; u8 *x34; u8 *x38; u16 x3C; u16 x3E;
+    s32 x40; s32 x44; s32 x48; u8 *x4C; s32 x50; s32 x54;
+    u8 pad58; u8 x59; u8 x5A; u8 x5B; u8 x5C; u8 x5D; u8 pad5E[2];
+    void *x60; void *x64; void *x68; void *x6C; void *x70; u16 x74; u16 pad76;
+    u32 x78; u32 x7C; u32 poolPtr; u32 poolLeft; u8 x88[4];
+};
+struct RateEntry7688 { u16 rate; u16 x2; };
 
-extern s16 _08F6D43C(s32, s32);
-extern s32 sub_08F76188(s32, s32);
-extern void sub_08F76534(void *);
-extern void sub_08F7661C(void);
-extern void sub_08F766D0(void);
-extern void sub_08F78350(s32);
-extern void sub_08F78774(s32 *, s8 *, s32);
+extern struct GaxState7688 *D_030031B4;
+extern const char *D_02020540;
+extern struct RateEntry7688 D_02020544[];
+extern struct GaxSong7688 D_02020578;
+extern u8 D_0200D6CC[];
+extern u8 D_0200D7EC[];
+extern u8 D_0200D800[];
+extern u8 D_0200D874[];
+extern u8 D_0200D92C[];
+s16 sub_08F6D43C(s32, s32);
+void *sub_08F76188(void *, void *);
+void sub_08F76534(void *);
+void sub_08F7661C(void);
+void sub_08F766D0(void);
+void sub_08F78350(u8 *);
+void sub_08F78774(void *, void *, u32);
 
-static inline u16 Snap(u16 v) {
-    u16 *p = (u16 *)0x02020544;
-    u32 i;
-    for (i = 0; i <= 12; i++) {
-        if (p[0] >= v) return p[0];
-        p += 2;
+#define gGax D_030031B4
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+
+static inline u8 *GaxAlloc(u32 n)
+{
+    struct GaxState7688 *g = gGax;
+    u32 p = g->poolPtr;
+    if (p & 3) {
+        u32 a = (p + 4) & ~3;
+        u32 d = a - p;
+        g->poolPtr = a;
+        g->poolLeft -= d;
     }
-    return ((u16 *)0x02020544)[24];
+    gGax->poolLeft -= n;
+    p = gGax->poolPtr;
+    gGax->poolPtr = p + n;
+    return (u8 *)p;
 }
 
-s32 sub_08F76788(u8 *a) {
-    u8 *t;
-    u8 *g;
-    u32 r4;
-    u32 v;
-    u32 k;
-    s32 sp0;
+static inline void GaxZero(u8 *p, s32 n)
+{
+    vu32 tmp;
+    s32 big;
+    u8 *q;
+    s32 k;
+    while ((u32)p & 3) {
+        *p++ = 0;
+        n--;
+    }
+    tmp = 0;
+    big = n & ~0x1F;
+    sub_08F78774((void *)&tmp, p, ((big / 4) & 0x1FFFFF) | 0x01000000);
+    q = p + big;
+    k = n - big;
+    if (k > 0) {
+        do {
+            *q++ = 0;
+        } while (--k != 0);
+    }
+}
 
-    GP = PTRA(a, 0);
-    if (PTRA(a, 0x30) == 0) {
-        PTRA(a, 0x30) = (u8 *)0x02020578;
+static inline u32 FindRate(u32 r)
+{
+    u32 i;
+    for (i = 0; i <= 12; i++)
+        if (D_02020544[i].rate >= r)
+            return i;
+    return 12;
+}
+
+s32 sub_08F76788(struct GaxParams7688 *o)
+{
+    u32 i, n;
+    struct GaxState7688 *g;
+    const char *s;
+    s32 left;
+    u8 *pf;
+
+    gGax = (struct GaxState7688 *)o->mem;
+    if (o->song == NULL)
+        o->song = &D_02020578;
+    if (o->x2C == NULL)
+        o->count = 0;
+    if (o->rate == 0xFFFF)
+        o->rate = o->song->rate;
+    if (o->rate2 == 0xFFFF && o->x2C != NULL) {
+        if (o->song->rate2 != 0)
+            o->rate2 = o->song->rate2;
+        else
+            o->rate2 = o->rate;
     }
-    r4 = U32A(a, 0x2C);
-    if (r4 == 0) {
-        U16A(a, 0x10) = 0;
-    }
-    t = PTRA(a, 0x30);
-    if (U16A(a, 8) == 0xFFFF) {
-        U16A(a, 8) = U16A(t, 0x18);
-    }
-    if (U16A(a, 0xA) == 0xFFFF && r4 != 0) {
-        v = U16A(t, 0x1A);
-        if (v == 0) v = U16A(a, 8);
-        U16A(a, 0xA) = v;
-    }
-    if (U16A(a, 0x10) == 0xFFFF) {
-        U16A(a, 0x10) = t[0x1C];
-    }
-    if (U16A(a, 0x12) == 0xFFFF) {
-        U16A(a, 0x12) = 0xFF;
-    }
-    U16A(a, 8) = Snap(U16A(a, 8));
-    if (r4 != 0) {
-        U16A(a, 0xA) = Snap(U16A(a, 0xA));
-    } else {
-        U16A(a, 0xA) = U16A(a, 8);
-    }
-    if (t == (u8 *)0x02020578) {
-        U16A(a, 8) = U16A(a, 0xA);
-    }
-    if (U16A(a, 0xA) != U16A(a, 8) && (0x22 & U16A(a, 0xE))) {
+    if (o->count == 0xFFFF)
+        o->count = o->song->count;
+    if (o->vol == 0xFFFF)
+        o->vol = 0xFF;
+
+    o->rate = D_02020544[FindRate(o->rate)].rate;
+    if (o->x2C != NULL)
+        o->rate2 = D_02020544[FindRate(o->rate2)].rate;
+    else
+        o->rate2 = o->rate;
+    if (o->song == &D_02020578)
+        o->rate = o->rate2;
+
+    if (o->rate2 != o->rate && (o->flags & 0x22))
         return 0;
+
+    gGax->poolPtr = (u32)(o->mem + (((o->count + 4) & ~3) + 0x8C));
+    left = o->size - 0x8C;
+    gGax->poolLeft = left - ((o->count + 4) & ~3);
+    gGax->magic = 0x47415833;
+    gGax->params = o;
+    gGax->x54 = 0;
+    gGax->x20 = 0;
+    gGax->x5C = 0;
+    gGax->x5A = 0;
+    gGax->x5B = 0;
+    gGax->x5D = 1;
+    gGax->x44 = 0;
+    gGax->x40 = 0;
+    for (i = 0; i < o->count; i++)
+        gGax->x88[i] = 0;
+
+    pf = &o->x3B;
+    if (o->x2C != NULL) {
+        gGax->x08 = o->x2C;
+        gGax->x0C = GaxAlloc(o->count * 80);
+        gGax->x10 = o->count;
+    } else {
+        gGax->x08 = NULL;
+        gGax->x0C = NULL;
+        gGax->x10 = 0;
     }
-    g = GP;
-    U32A(g, 0x80) = (u32)(a + U16A(a, 0x10) + 0x8C);
-    U32A(g, 0x84) = (u32)(U32A(a, 4) - 0x8C - U16A(a, 0x10));
-    U32A(g, 0x00) = 0x47415833;
-    U32A(g, 0x04) = (u32)a;
-    U32A(g, 0x54) = 0;
-    U32A(g, 0x20) = 0;
-    U32A(g, 0x5C) = 0;
-    GP[0x5A] = 0;
-    GP[0x5B] = 0;
-    GP[0x5D] = 1;
-    U32A(GP, 0x44) = 0;
-    U32A(GP, 0x40) = 0;
-    (void)k;
-    (void)sp0;
+    gGax->x59 = 0;
+
+    if ((o->flags & 0x40) && o->x2C != NULL)
+        gGax->x14 = GaxAlloc(0x7A4);
+
+    gGax->x24 = (struct GaxMix7688 *)GaxAlloc(8);
+    if (gGax->x08 != NULL && o->rate2 != o->rate)
+        gGax->x28 = (struct GaxMix7688 *)GaxAlloc(8);
+    else
+        gGax->x28 = NULL;
+    *pf = gGax->x28 != 0;
+
+    i = FindRate(o->rate);
+    gGax->x24->a = 8;
+    gGax->x24->b = 1;
+    g = gGax;
+    g->x24->rate = D_02020544[i].rate;
+    g->x24->len = sub_08F6D43C(g->x24->rate * 1000, 0xE94F);
+    g->x3C = D_02020544[i].x2;
+    if (g->x28 != NULL) {
+        i = FindRate(o->rate2);
+        gGax->x28->a = 8;
+        gGax->x28->b = 1;
+        g = gGax;
+        g->x28->rate = D_02020544[i].rate;
+        g->x28->len = sub_08F6D43C(g->x28->rate * 1000, 0xE94F);
+        g->x3E = D_02020544[i].x2;
+    }
+
+    s = D_02020540;
+    if (s[2] != 'X' || s[1] != 'A' || s[0] != 'G')
+        gGax->x3C <<= 1;
+
+    if (gGax->x28 != NULL) {
+        n = (MAX(gGax->x24->len, gGax->x28->len) + 4) * 2;
+        gGax->x38 = GaxAlloc(n);
+    } else {
+        n = gGax->x24->len * 2 + 8;
+        gGax->x38 = GaxAlloc(n);
+    }
+
+    gGax->x48 = 0;
+    gGax->x30 = GaxAlloc(gGax->x24->len * 2);
+    GaxZero(gGax->x30, gGax->x24->len * 2);
+    if (gGax->x28 != NULL) {
+        gGax->x34 = GaxAlloc(gGax->x28->len * 2);
+        GaxZero(gGax->x34, gGax->x28->len * 2);
+    }
+
+    gGax->x68 = sub_08F76188(D_0200D6CC, D_0200D7EC);
+    gGax->x60 = sub_08F76188(D_0200D800, D_0200D874);
+    gGax->x64 = sub_08F76188(D_0200D874, D_0200D92C);
+    gGax->x74 = 0;
+    sub_08F76534(o->song);
+    sub_08F766D0();
+
+    if (gGax->x28 != NULL)
+        gGax->x2C = gGax->x28;
+    for (i = 0; i < gGax->x10; i++)
+        sub_08F78350(gGax->x0C + i * 0x50);
+    sub_08F7661C();
+    gGax->x54 = 1;
+    gGax->x18[gGax->x20]->x18 = (o->flags >> 3) & 1;
+    gGax->params->x39 = 0;
+    gGax->params->x3A = 0;
     return 1;
 }

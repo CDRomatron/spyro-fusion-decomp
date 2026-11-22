@@ -1,0 +1,22 @@
+extern u8 D_0200E5A0[];
+void sub_08F755BC(void *);
+void sub_08F76138(s32);
+s32 sub_08F6FA58(void);
+void sub_08F71694(s32, s32, s32);
+void sub_08F7180C(void *);
+
+struct Obj { s32 active; s32 h; s32 res; };
+
+void sub_08F755D4(struct Obj *o)
+{
+    s32 h;
+    s32 r;
+    sub_08F755BC(o);
+    o->active = 1;
+    h = o->h;
+    sub_08F76138(0x24);
+    r = sub_08F6FA58();
+    o->res = r;
+    sub_08F71694(h, r, 1);
+    sub_08F7180C(D_0200E5A0);
+}

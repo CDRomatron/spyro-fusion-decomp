@@ -1,17 +1,36 @@
-typedef struct { u8 b[0x15D]; } Obj280;
-
-void sub_0802C280(u8 *o) {
-    s32 z = 0;
-    Obj280 **p = (Obj280 **)(o + 0x264);
-    Obj280 **p2 = p;
-    Obj280 *q;
-
-    q = p[0];
-    if (q != 0 && (q->b[0xAE << 1] << 31) != 0) p2[0] = (Obj280 *)z;
-    q = p2[1];
-    if (q != 0 && (q->b[0xAE << 1] << 31) != 0) p2[1] = (Obj280 *)z;
-    q = p2[2];
-    if (q != 0 && (q->b[0xAE << 1] << 31) != 0) p2[2] = (Obj280 *)z;
-    q = p2[3];
-    if (q != 0 && (q->b[0xAE << 1] << 31) != 0) p2[3] = (Obj280 *)z;
+struct T
+{
+  u8 pad[0x15C];
+  u8 flag;
+};
+struct O
+{
+  u8 pad[0x264];
+  struct T *slot[4];
+};
+void sub_0802C280(struct O *o)
+{
+  struct T *z = NULL;
+  struct T **s = o->slot;
+  struct T **s2;
+  struct T *t;
+  s2 = s;
+  t = *s;
+  if ((t != NULL) && (t->flag << 31))
+  {
+    *s = z;
+  }
+  if ((s[1] != NULL) && (s[1]->flag << 31))
+  {
+    s2[1] = z;
+  }
+  if ((s2[2] != NULL) && (s2[2]->flag << 31))
+  {
+    s2[2] = z;
+  }
+  if ((s2[3] != NULL) && (s2[3]->flag << 31))
+  {
+    s2[3] = z;
+  }
 }
+

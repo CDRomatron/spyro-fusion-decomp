@@ -1,4 +1,3 @@
-/* machine draft (m2c) for agbcc -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,27 +11,27 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK _08029B0C(s32, s32, s32);                   /* extern */
-s32 _08036DBC(s32);                                 /* extern */
-M2C_UNK sub_0800027C(void *, s32, s32);             /* extern */
-M2C_UNK sub_08001F4C(s32, s32);                     /* extern */
-M2C_UNK sub_08001F64(s32, s32);                     /* extern */
-s32 sub_08001F7C(s32, s32);                         /* extern */
-s32 sub_08007348(s32, s32);                         /* extern */
-M2C_UNK sub_080076C4(s32, s32);                     /* extern */
-M2C_UNK sub_08007D80(void *);                       /* extern */
-M2C_UNK sub_08007F90(void *);                       /* extern */
-M2C_UNK sub_08008180(void *);                       /* extern */
-M2C_UNK sub_0800822C(void *);                       /* extern */
-M2C_UNK sub_080082E0(void *);                       /* extern */
-M2C_UNK sub_0800839C(void *);                       /* extern */
-s32 sub_08008740(void *);                           /* extern */
-s32 sub_080087AC(void *);                           /* extern */
-void **sub_080192B8(s32, s32);                      /* extern */
-s32 sub_080197FC(void *);                           /* extern */
-s32 sub_0801980C();                                 /* extern */
-M2C_UNK sub_0801B5F8();                             /* extern */
-s32 sub_08029C8C();                                 /* extern */
+M2C_UNK sub_08029B0C(s32, s32, s32);
+s32 sub_08036DBC(s32);
+M2C_UNK sub_0800027C(void *, s32, s32);
+M2C_UNK sub_08001F4C(s32, s32);
+M2C_UNK sub_08001F64(s32, s32);
+s32 sub_08001F7C(s32, s32);
+s32 sub_08007348(s32, s32);
+M2C_UNK sub_080076C4(s32, s32);
+M2C_UNK sub_08007D80(void *);
+M2C_UNK sub_08007F90(void *);
+M2C_UNK sub_08008180(void *);
+M2C_UNK sub_0800822C(void *);
+M2C_UNK sub_080082E0(void *);
+M2C_UNK sub_0800839C(void *);
+s32 sub_08008740(void *);
+s32 sub_080087AC(void *);
+void **sub_080192B8(s32, s32);
+s32 sub_080197FC(void *);
+s32 sub_0801980C(void);
+M2C_UNK sub_0801B5F8(void);
+s32 sub_08029C8C(void);
 
 void sub_08007B60(void *arg0, void *arg1) {
     s32 *temp_r4;
@@ -51,7 +50,7 @@ void sub_08007B60(void *arg0, void *arg1) {
     void *temp_r1_2;
 
     if ((2 & M2C_FIELD(arg1, u8 *, 0)) && (sub_080197FC(arg0) != 0)) {
-        _08029B0C(sub_08029C8C(), 0x080E869C, 0x100);
+        sub_08029B0C(sub_08029C8C(), 0x080E869C, 0x100);
         if (M2C_FIELD(arg0, u8 *, 0x38) == 0) {
             sub_080197FC(arg0);
             sub_0801B5F8();
@@ -132,7 +131,7 @@ block_47:
         if ((sub_08007348(M2C_FIELD(arg0, s32 *, 0x48), temp_r6) << 0x18) == 0) {
             return;
         }
-        _08029B0C(sub_08029C8C(), 0x080E8690, 0x100);
+        sub_08029B0C(sub_08029C8C(), 0x080E8690, 0x100);
         var_r0_2 = 0;
 loop_34:
         M2C_FIELD(arg0, s32 *, 0x44) = var_r0_2;
@@ -148,7 +147,7 @@ loop_34:
             if ((sub_08001F7C(temp_r0_2, temp_r6) << 0x18) != 0) {
                 var_r4 = 0x080D8610;
             }
-            M2C_FIELD(arg0, void ***, 0x3C) = sub_080192B8(_08036DBC(0x38), var_r4);
+            M2C_FIELD(arg0, void ***, 0x3C) = sub_080192B8(sub_08036DBC(0x38), var_r4);
         }
     }
 }

@@ -1,6 +1,6 @@
-void sub_0800027C(void *, void *, s32);
-void sub_0801B250(void *, void *);
-void sub_0801B2F4(void *, void *);
+extern void sub_0800027C(void *, void *, s32);
+extern void sub_0801B250(void *, void *);
+extern void sub_0801B2F4(void *, void *);
 
 void sub_08029300(void) {
     s32 r4, r6, cnt;

@@ -1,11 +1,14 @@
-void sub_08018B18(void *arg0, s32 *arg1)
-{
-  s32 a;
-  s32 b;
-  s32 x5;
-  s32 dx;
-  s32 x6;
-  s32 dy;
- do { a = arg1[0]; x5 = *((s32 *) (((u8 *) arg0) + 0x10)); dx = a - x5; b = arg1[1]; x6 = *((s32 *) (((u8 *) arg0) + 0x14)); dy = b - x6; x5 = x5 + (((*((s32 *) (((u8 *) arg0) + 0x5C))) * dx) >> 8); arg1[0] = x5; } while (0);
-  arg1[1] = x6 + (((*((s32 *) (((u8 *) arg0) + 0x60))) * dy) >> 8);
+typedef struct { s32 x, y; } Vec18B18;
+typedef struct {
+    u8 pad[0x10];
+    Vec18B18 pos;
+    u8 pad2[0x5C - 0x18];
+    s32 kx, ky;
+} Obj18B18;
+void sub_08018B18(Obj18B18 *o, Vec18B18 *v) {
+    Vec18B18 d;
+    d.x = v->x - o->pos.x;
+    d.y = v->y - o->pos.y;
+    v->x = o->pos.x + ((o->kx * d.x) >> 8);
+    v->y = o->pos.y + ((o->ky * d.y) >> 8);
 }

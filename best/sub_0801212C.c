@@ -7,15 +7,17 @@ extern void sub_080122A0(void *, s32);
 extern void sub_0801B2A4(void *, s32);
 extern void sub_08029410(void *);
 
+static inline s32 GetCount(u8 *a) { return *(s32 *)(*(u8 **)(a + 4) + 0xC); }
+
 void sub_0801212C(u8 *arg0) {
     s32 i;
     u8 *o;
     u8 *q;
     u8 *fl;
-    for (i = 0; i < *(s32 *)(*(u8 **)(arg0 + 4) + 0xC); i++) {
+    for (i = 0; i < GetCount(arg0); i++) {
         o = sub_0800E40C(*(void **)(arg0 + 4), i);
         q = o;
-        fl = q + 0x15C;
+        fl = o + 0x15C;
         if ((*fl << 31) != 0) {
             sub_08029410(o);
             sub_0801B2A4(*(void **)(arg0 + 4), i);

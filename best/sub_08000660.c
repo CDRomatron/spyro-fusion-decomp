@@ -1,4 +1,3 @@
-
 typedef struct { s32 a; s32 b; } Pair;
 typedef struct { u8 pad0[0x18]; s16 off; u8 pad1[2]; void (*fn)(); } Vtbl;
 typedef struct {

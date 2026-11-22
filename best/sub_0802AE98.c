@@ -2,23 +2,30 @@ extern u8 D_0200716C[];
 extern u8 D_0805F188[];
 extern u8 D_0805F1A0[];
 extern u8 D_02000F70[];
+typedef struct { s32 x, y, w, h; s32 pad[2]; } Rect;
+typedef struct { void *vt; u8 b[0x124]; } Big;
 void sub_08036D90(void *, void *, s32);
-void sub_0802D210(void *, void *, void *, void *, void *);
-void sub_0802D1B0(void *);
-typedef struct { u8 b[0x128]; } Big;
-typedef struct { s32 w[6]; } Quad6;
+void sub_0802D210(Big *, void *, Rect *, void *, void *);
+void sub_0802D1B0(Big *);
+
+static inline void SetRect(Rect *r, s32 x, s32 y, s32 w, s32 h) {
+    r->x = x;
+    r->y = y;
+    r->w = w;
+    r->h = h;
+}
+
+static inline void Make(Big *o, u8 *name, void *a, void *b) {
+    Rect r;
+    SetRect(&r, 0x30, 0x40, 0xF0, 0xA0);
+    sub_0802D210(o, name, &r, a, b);
+}
+
 void sub_0802AE98(u8 *arg0) {
-    u8 sp4[0x10];
-    Quad6 sp14;
-    Big sp2C;
-    sub_08036D90(sp4, D_0805F1A0, *(s32 *)(arg0 + 0x80));
-    {
-        s32 c = 0xF0, d = 0xA0;
-        void *a5 = D_0805F188;
-        void *a4 = D_0200716C;
-        sp14.w[0] = 0x30; sp14.w[1] = 0x40; sp14.w[2] = c; sp14.w[3] = d;
-        sub_0802D210(&sp2C, sp4, &sp14, a4, a5);
-    }
-    sub_0802D1B0(&sp2C);
-    *(u32 *)&sp2C = (u32)D_02000F70;
+    u8 name[0x10];
+    Big obj;
+    sub_08036D90(name, D_0805F1A0, *(s32 *)(arg0 + 0x80));
+    Make(&obj, name, D_0200716C, D_0805F188);
+    sub_0802D1B0(&obj);
+    obj.vt = D_02000F70;
 }

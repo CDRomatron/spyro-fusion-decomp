@@ -1,4 +1,4 @@
-#define PTR(o, off) (*(u8 **)((o) + (off)))
+#define PTR(o, off) (*(u8 **)((u8 *)(o) + (off)))
 
 extern void sub_08019870(void);
 extern void sub_08000278(void *, void *);
@@ -12,8 +12,7 @@ void sub_08007984(u8 *arg0) {
     u8 **arr;
     s32 idx;
     s32 *d;
-    s32 v0;
-    s32 v1;
+    s32 v0, v1;
     s32 r3;
     s32 *f4;
 
@@ -42,7 +41,7 @@ void sub_08007984(u8 *arg0) {
     }
     r3 = 0;
     f4 = (s32 *)(arg0 + 0xF4);
-    if (f4[0] == 0 || *(u8 *)((u32)f4 - 0xBC) != 0) {
+    if (f4[0] == 0 || *(u8 *)((u8 *)f4 - 0xBC) != 0) {
         r3 = 1;
     }
     PTR(arg0, 0x6C)[0x24] = r3;

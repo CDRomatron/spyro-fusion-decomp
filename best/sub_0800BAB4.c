@@ -9,6 +9,7 @@ extern void *D_02006950;
 
 s32 sub_0800BAB4(u8 *o, s32 *p, s32 arg2, u8 arg3) {
     s32 * volatile pp = p;
+    s32 ar2 = arg2;
     s32 ret = 0;
     s32 i;
     volatile s32 a, b;
@@ -18,7 +19,6 @@ s32 sub_0800BAB4(u8 *o, s32 *p, s32 arg2, u8 arg3) {
     u8 *q;
     u8 *w;
     u8 r7 = arg3;
-    s32 ar2 = arg2;
 
     if (*(s32 *)(o + 0x30) == 0) {
         i = 2;

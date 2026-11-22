@@ -1,7 +1,7 @@
 typedef struct { s32 x, y; } Vec2;
 typedef struct { s32 x, y, z; } Ent12;
 typedef struct { u8 pad[0x10]; Ent12 **sets; } Layout;
-typedef struct { u8 pad[0x10]; s16 delta; u8 pad2[2]; void *fn; } VEnt;
+typedef struct { s16 delta; s16 pad; void (*fn)(void *); } VEnt;
 
 typedef struct Obj {
     VEnt *vt;
@@ -15,15 +15,13 @@ typedef struct Obj {
     Layout *layout;
 } Obj;
 
-void sub_08000278(void *self, void *fn, Vec2 v);
-
 void sub_080094BC(Obj *o, s32 n) {
     Vec2 *p;
     s32 px, py;
     Vec2 d[1];
     Obj *c;
     VEnt *vt;
-    s32 dx, dy;
+    s32 dx, dy, z;
 
     p = &o->pos;
     px = p->x;
@@ -33,7 +31,8 @@ void sub_080094BC(Obj *o, s32 n) {
     c = o->children[n];
     c->pos.x = dx;
     c->pos.y = dy;
-    c->x1CC = o->layout->sets[o->setIdx][n].z;
-    vt = c->vt;
-    sub_08000278((u8 *)c + vt->delta, vt->fn, d[0]);
+    z = o->layout->sets[o->setIdx][n].z;
+    c->x1CC = z;
+    vt = (VEnt *)((u8 *)c->vt + 0x10);
+    vt->fn((u8 *)c + vt->delta);
 }

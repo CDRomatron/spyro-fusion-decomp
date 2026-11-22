@@ -1,49 +1,55 @@
-void sub_08F6D5B4(u8 *arg0)
-{
-    s32 *p = *(s32 **)arg0;
-    s32 delta, cnt1, cnt2;
-    s32 i, j, off;
-    u8 *a, *b, *c, *d, *r;
+typedef struct {
+    long a;
+    long b;
+    long c;
+    u8 pad[0xC];
+} RelEntry1;
 
-    if (p != (s32 *)arg0)
-    {
-        delta = (s32)arg0 - (s32)p;
-        *(s32 **)arg0 = (u8 *)arg0;
-        i = 0;
-        cnt1 = *(s32 *)(arg0 + 8);
-        if (i < cnt1)
-        {
-            d = arg0 + 0x1C;
-            a = arg0 + 0x14;
-            c = arg0 + 0x18;
-            b = a;
-            do {
-                if (c != NULL) *(s32 *)(a + 4) += delta;
-                if (b != NULL) *(s32 *)(a + 0) += delta;
-                if (d != NULL) *(s32 *)(a + 8) += delta;
-                d += 0x18;
-                a += 0x18;
-                c += 0x18;
-                b += 0x18;
-                i++;
-            } while (i < cnt1);
-        }
-        if (arg0 + 4 != NULL) *(s32 *)(arg0 + 4) += delta;
-        j = 0;
-        cnt2 = *(s32 *)(arg0 + 0xC);
-        if (j < cnt2)
-        {
-            off = 0;
-            do {
-                r = *(u8 **)(arg0 + 4) + off;
-                if (r + 0x14 != NULL) *(s32 *)(r + 0x14) += delta;
-                r = *(u8 **)(arg0 + 4) + off;
-                if (r + 4 != NULL) *(s32 *)(r + 4) += delta;
-                r = *(u8 **)(arg0 + 4) + off;
-                if (r != NULL) *(s32 *)r += delta;
-                off += 0x18;
-                j++;
-            } while (j < cnt2);
-        }
+typedef struct {
+    u8 *a;
+    u8 *b;
+    u8 pad[0xC];
+    u8 *f;
+} RelEntry2;
+
+typedef struct {
+    s32 self;
+    RelEntry2 *list;
+    int n1;
+    long n2;
+    u8 pad[4];
+    RelEntry1 ents[1];
+} RelHdr;
+
+static inline void Fix(u8 **p, s32 d) {
+    if (p)
+        *p += d;
+}
+
+#define FIX(x) if (&(x)) (x) += d
+
+void sub_08F6D5B4(RelHdr *h) {
+    s32 d;
+    s32 i;
+    s32 j;
+    RelEntry1 *e;
+    if (h->self == (s32)h)
+        return;
+    e = h->ents;
+    d = (s32)h - h->self;
+    h->self = (s32)h;
+    for (i = 0; i < h->n1; i++) {
+        FIX(e[i].b);
+        FIX(e[i].a);
+        FIX(e[i].c);
+    }
+    Fix((u8 **)&h->list, d);
+    for (j = 0; j < h->n2; j++) {
+        RelEntry2 *l = &h->list[j];
+        Fix(&l->f, d);
+        l = &h->list[j];
+        Fix(&l->b, d);
+        l = &h->list[j];
+        Fix(&l->a, d);
     }
 }

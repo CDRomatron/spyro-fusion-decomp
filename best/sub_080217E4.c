@@ -11,7 +11,7 @@ inline s32 inline_fn(s32 *arg0)
 
 void sub_080217E4(u8 *arg0)
 {
-  s32 t;
+  s32 t, v, sh, val, old;
   s32 *new_var;
   s32 *pp;
   do
@@ -23,29 +23,29 @@ void sub_080217E4(u8 *arg0)
       {
         case 5:
           break;
-
         case 1:
           sub_0802B0DC(*((s32 *) (arg0 + 0x1C0)), 0x082A1BC0, 0);
           sub_0802B00C(*((s32 *) (0x1C0 + arg0)), 2);
           break;
-
         case 6:
           sub_0802B00C(inline_fn((s32 *) (arg0 + 0x1C0)), 1);
           break;
-
       }
-
       *((s32 *) (arg0 + 0x1DC)) = t;
     }
     if (inline_fn((s32 *) (arg0 + 0x1DC)) == 4)
     {
       new_var = (s32 *) (arg0 + 0x17C);
+      v = *new_var;
+      sh = v >> 8;
       pp = new_var;
-      if ((((inline_fn(pp) >> 6) >> 2) - 1) < 0x3F)
+      if (sh < 0x40)
       {
         if (sub_08005F20((void *) 0x02006924) != 0)
         {
-          *pp = (sub_08005EDC((void *) 0x02006924, 0x1E) << 9) + inline_fn(pp);
+          val = sub_08005EDC((void *) 0x02006924, 0x1E);
+          old = *pp;
+          *pp = (val << 9) + old;
         }
       }
       if ((*((s32 *) (arg0 + 0x1DC))) == 4)
@@ -57,4 +57,3 @@ void sub_080217E4(u8 *arg0)
   while (0);
   sub_0802FB48(arg0);
 }
-

@@ -1,4 +1,4 @@
-void sub_0801B740(u8 *, s32, u32);
+extern void sub_0801B740(u8 *, s32, u32);
 
 s32 sub_0801B8D8(u8 *o, u32 key) {
     s32 r = -1;

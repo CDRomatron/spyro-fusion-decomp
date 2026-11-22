@@ -18,8 +18,7 @@ s32 sub_08F72C78(ObjC78 *a, Pt *b) {
         ry = t;
     }
     r = 0;
-    d = sub_08F6D43C(d, rx);
-    d += sub_08F6D43C(dy2, ry);
+    d = sub_08F6D43C(d, rx) + sub_08F6D43C(dy2, ry);
     if (d <= 0x10000)
         r = 1;
     return r;

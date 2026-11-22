@@ -3,11 +3,11 @@ struct VObj2 { u8 pad[0x30]; struct VEntry2 *vt; };
 void sub_0800027C(void *, s32, s32);
 void sub_0800DD18(void *, s32);
 extern u8 D_02005EF8[];
-typedef struct { void *vt; u8 pad[0x1BC]; struct VObj2 * volatile child; } O4D0;
+typedef struct { void *vt; u8 pad[0x1BC]; struct VObj2 *child; } O4D0;
 void sub_080304D0(O4D0 *arg0, s32 arg1) {
     struct VObj2 *o;
     arg0->vt = D_02005EF8;
-    if (arg0->child != NULL) {
+    if (*(struct VObj2 * volatile *)&arg0->child != NULL) {
         o = arg0->child;
         if (o != NULL) {
             struct VEntry2 *vt = o->vt;

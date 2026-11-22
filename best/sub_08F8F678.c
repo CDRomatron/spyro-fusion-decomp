@@ -21,9 +21,13 @@ static inline Delta GetDelta(s32 *sp, Obj *o) {
 void sub_08F8F678(Obj *o) {
     s32 sp[2];
     Delta d;
+    s32 dx2, sum;
     sub_08F8F724(sp, o);
     d = GetDelta(sp, o);
-    if (d.dx * d.dx + d.dy * d.dy > 0x10) {
+    dx2 = d.dx * d.dx;
+    sum = d.dy * d.dy;
+    sum += dx2;
+    if (sum > 0x10) {
         u16 u = sub_08F8F254();
         s32 t = sub_08F8F268(0x40000, u);
         d.dx = t * d.dx >> 16;

@@ -7,8 +7,6 @@ void *sub_08030F90(u8 *o, s32 a1, s32 a2) {
     Byte1 z;
     u8 *p;
     u8 *q;
-    u8 v;
-    s32 k;
     p = o + 0x178;
     z.b = 0;
     sub_0802F9DC(o, a2, p, 0, z);
@@ -20,9 +18,6 @@ void *sub_08030F90(u8 *o, s32 a1, s32 a2) {
     sub_080162D8(q, a2);
     *(u8 *)(o + 0x10) = 1;
     sub_08016214(q, 2);
-    v = *(u8 *)(o + 0x15C);
-    k = 0x21;
-    k = -k;
-    *(u8 *)(o + 0x15C) = (v & k) | 0x20;
+    *(s8 *)(o + 0x15C) = (*(s8 *)(o + 0x15C) & ~0x20) | 0x20;
     return o;
 }

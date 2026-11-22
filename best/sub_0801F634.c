@@ -1,4 +1,3 @@
-
 typedef struct { s32 f0, f1, f2, f3; } Info;
 typedef struct {
     u8 p0[0x170]; u8 p170[4]; u8 b174; u8 b175; u8 p176[2];

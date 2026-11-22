@@ -1,4 +1,3 @@
-
 typedef struct { s32 a, b, c; } Rec;
 extern s32 D_02006FD4;
 extern Rec *D_02006FD0;

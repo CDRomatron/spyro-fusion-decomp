@@ -1,4 +1,5 @@
-struct Tmr0200A1C0 {
+/* identical to sub_08F8EEA0 (matched), with its names changed by decompdecomp */
+struct Tmr03001400 {
     s32 unk0;
     s32 unk4;
     s32 unk8;
@@ -6,36 +7,28 @@ struct Tmr0200A1C0 {
     s32 list[8];
     s32 count;
 };
-extern struct Tmr0200A1C0 D_0200A1C0;
-
-void sub_0803685C(void) {
-    D_0200A1C0.unk8 = 0;
-    D_0200A1C0.unk4 = 0;
-    D_0200A1C0.unkC = 0;
-}
-
-u32 sub_08036848(u32 *p) {
-    u32 v = *p;
-    u32 r = v >> 8;
-    if (((v << 24) >> 28) == 0)
-        r -= 4;
-    return r;
-}
-
-void sub_08036890(s32 x) {
-    s32 i;
-    for (i = 0; i < D_0200A1C0.count; i++) {
-        if (x == D_0200A1C0.list[i]) {
-            D_0200A1C0.list[i] = D_0200A1C0.list[--D_0200A1C0.count];
-            return;
-        }
-    }
-}
+extern struct Tmr03001400 D_03001400;
 
 void sub_080368CC(s32 x) {
-    s32 n = D_0200A1C0.count;
+    s32 n = D_03001400.count;
     if (n < 8) {
-        D_0200A1C0.list[n] = x;
-        D_0200A1C0.count = n + 1;
+        D_03001400.list[n] = x;
+        D_03001400.count = n + 1;
     }
+}
+
+struct Ent0DE8 { u8 pad[0x14]; u8 unk14[0x1C]; };
+extern struct Ent0DE8 D_03000DE8[];
+
+u8 *sub_08F8DBD0(s32 i) {
+    struct Ent0DE8 *e = &D_03000DE8[i];
+    return e->unk14;
+}
+
+s32 sub_08F903AC(u8 *o) {
+    return *(s32 *)(o + 0xC4);
+}
+
+u8 *sub_08F903B4(u8 *o) {
+    return o + 0xC8;
 }

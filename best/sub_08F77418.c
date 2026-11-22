@@ -1,35 +1,24 @@
-/* machine draft (m2c) for agbcc -mthumb-interwork -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+struct Sys77418 {
+    u8 pad0[0x28];
+    s32 f28;
+    u8 pad1[0x54 - 0x2C];
+    s32 f54;
+};
+extern struct Sys77418 *D_030031B4;
 
 void sub_08F77418(void) {
-    s32 var_r0;
-    void *temp_r2;
-
-    temp_r2 = *(void **)0x030031B4;
-    if (M2C_FIELD(temp_r2, s32 *, 0x54) != 0) {
-        M2C_FIELD(temp_r2, s32 *, 0x54) = 0;
-        if (M2C_FIELD(temp_r2, s32 *, 0x28) != 0) {
-            var_r0 = 0xCCFF;
-        } else {
-            var_r0 = 0xFCFF;
-        }
-        *(u16 *)0x04000082 &= var_r0;
-        *(s16 *)0x040000C6 = 0x8640;
-        *(s16 *)0x040000C6 = 0x640;
-        if (M2C_FIELD(*(void **)0x030031B4, s32 *, 0x28) != 0) {
-            *(s16 *)0x040000D2 = 0x8640;
-            *(s16 *)0x040000D2 = 0x640;
+    struct Sys77418 *s = D_030031B4;
+    if (s->f54 != 0) {
+        s->f54 = 0;
+        if (s->f28 != 0)
+            *(vu16 *)0x04000082 &= 0xCCFF;
+        else
+            *(vu16 *)0x04000082 &= 0xFCFF;
+        *(vu16 *)0x040000C6 = 0x8640;
+        *(vu16 *)0x040000C6 = 0xC8 << 3;
+        if (D_030031B4->f28 != 0) {
+            *(vu16 *)0x040000D2 = 0x8640;
+            *(vu16 *)0x040000D2 = 0xC8 << 3;
         }
     }
 }

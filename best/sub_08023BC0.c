@@ -22,11 +22,11 @@ s32 sub_08023BC0(Obj *o, Ev *ev)
     s32 done = 0;
     s32 ok = 0;
     s32 i;
+    Info t, b, a;
     if (D_020071FC > o->time) ok = 1;
     if (ok && o->flag == 0) {
         for (i = 0; i < o->count && !done; i++) {
             if (o->ents[i].id == ev->id) {
-                Info a, b, t;
                 u8 *p, *q;
                 sub_0803BCFC(&a, 0, sizeof(a));
                 a.a = 5;

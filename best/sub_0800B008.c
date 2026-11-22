@@ -1,21 +1,25 @@
-void sub_0800B008(u8 *o, void *pal, u16 *dst, u32 pitch)
+#define DmaSet3(src, dest, control) { vu32 *dmaRegs = (vu32 *)0x040000D4; dmaRegs[0] = (u32)(src); dmaRegs[1] = (u32)(dest); dmaRegs[2] = (u32)(control); dmaRegs[2]; }
+typedef struct 
 {
-    u32 step = pitch / 2;
-    u16 *src = *(u16 **)(o + 0xA8);
-    u32 i;
-    vu32 *dma;
-    for (i = 0; i < *(vu16 *)(o + 0x12); i++) {
-        dma = (vu32 *)0x040000D4;
-        dma[0] = (u32)src;
-        dma[1] = (u32)dst;
-        dma[2] = (*(vu16 *)(o + 0x10) >> 1) | 0x80000000;
-        dma[2];
-        src += *(s32 *)(o + 0xB0);
-        dst += step;
-    }
-    dma = (vu32 *)0x040000D4;
-    dma[0] = (u32)(o + 0xB4);
-    dma[1] = (u32)pal;
-    dma[2] = 0x80000100;
-    dma[2];
+  u8 pad0[0x10];
+  u16 width;
+  u16 height;
+  u8 pad14[0xA8 - 0x14];
+  u16 *pixels;
+  u32 padAC;
+  s32 stride;
+  u16 palette[0x100];
+} Bitmap;
+void sub_0800B008(Bitmap *b, void *pal, u16 *dst, u32 pitch)
+{
+  u32 step = pitch / 2;
+  u16 *src = b->pixels;
+  u32 i;
+  for (i = 0; i < b->height; i++)
+  {
+    DmaSet3(src, dst, 0x80000000 | (b->width >> 1));
+ do { src += b->stride; dst += step; } while (0);
+  }
+
+  DmaSet3(b->palette, pal, 0x80000100);
 }
