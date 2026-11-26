@@ -1,5 +1,5 @@
 void sub_0800846C(u8 *o) {
-    s32 n, m, k, rem, off;
+    s32 n, k, rem, off;
     u8 *src, *dst, *sbase;
 
     n = *(s32 *)(o + 0x104) - 1;
@@ -11,8 +11,8 @@ void sub_0800846C(u8 *o) {
                 k = *(s32 *)(o + 0x100);
                 rem = (-k) & 3;
                 if (rem != 0) {
-                    if (rem >= 3) goto three1;
-                    if (rem >= 2) goto two1;
+                    if ((s32)(rem - 3) >= 0) goto three1;
+                    if ((s32)(rem - 2) >= 0) goto two1;
                     *(s32 *)dst = *(s32 *)src; src += 0xC; dst += 0xC; k--;
                 two1:
                     *(s32 *)dst = *(s32 *)src; src += 0xC; dst += 0xC; k--;
@@ -42,8 +42,8 @@ void sub_0800846C(u8 *o) {
         dst = o + 0x74;
         rem = (-k) & 3;
         if (rem != 0) {
-            if (rem >= 3) goto three2;
-            if (rem >= 2) goto two2;
+            if ((s32)(rem - 3) >= 0) goto three2;
+            if ((s32)(rem - 2) >= 0) goto two2;
             *(s32 *)dst = *(s32 *)(sbase + off); off += 4; dst += 0xC; k--;
         two2:
             *(s32 *)dst = *(s32 *)(sbase + off); off += 4; dst += 0xC; k--;

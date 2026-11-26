@@ -23,7 +23,11 @@ typedef struct {
 Obj *sub_0802CF40(Obj *o, s32 a1, s32 a2, s32 a3, Byte1 b, Byte1 c, s32 d) {
     Tri buf[2];
     Tri *t;
-    sub_0801C5A0(o, a1, a2, a3, b, c, (Byte1){1});
+    u8 bb = b.b;
+    u8 cc = c.b;
+    Byte1 one;
+    one.b = 1;
+    sub_0801C5A0(o, a1, a2, a3, (Byte1){bb}, (Byte1){cc}, one);
     o->vt = D_020057C0;
     o->m270 = d;
     t = &buf[1];
@@ -42,4 +46,3 @@ Obj *sub_0802CF40(Obj *o, s32 a1, s32 a2, s32 a3, Byte1 b, Byte1 c, s32 d) {
     sub_0802CE98(o);
     return o;
 }
-

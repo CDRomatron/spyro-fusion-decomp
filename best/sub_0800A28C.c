@@ -12,12 +12,17 @@ void sub_08011CFC(void *); void sub_0801206C(void);
 void sub_0800A28C(u8 *o) {
     Frame f;
     s32 i, count, v1, v2, *node;
+    s32 first, neg1, cv;
     *(s32 *)(o + 0x5C) = 0; *(s32 *)(o + 0x60) = 0xF0 << 7;
     o[0x6C] = 0; o[0x6D] = 0; o[0x6E] = 1;
     { s32 h = sub_08014E0C(sub_08014F20());
       node = D_02000EE0[h * D_0805F364 + *(s32 *)(o + 0x68) - 1];
+      first = *node; neg1 = -1;
       count = 1; f.ps2 = &f.s2;
-      if (*node != -1) { s32 *q = node + 3; while (*q != -1) { count++; q += 3; } }
+      if (first != neg1) {
+          s32 *q = node + 3;
+          do { cv = *q; q += 3; count++; } while (cv != neg1);
+      }
       count--;
       f.arr = sub_08036DAC(count * 8);
       sub_0803BCFC(&f.s1, 0, 0xC);

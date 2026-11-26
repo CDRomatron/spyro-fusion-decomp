@@ -16,22 +16,25 @@ void *sub_08014F28(void *arg0) {
     sub_08014A3C(arg0);
     {
         s32 i = 0;
-        u8 *base = (u8 *)arg0 + 0x34;
+        s32 base = (s32)arg0 + 0x34;
         s32 zero = 0;
         do {
-            s32 *p = (s32 *)(base + i * 0x48 + 0x44);
-            s32 j = 0x11;
-            s32 *q;
+            s32 *p;
+            s32 j;
+            p = (s32 *)(i * 0x48 + base);
+            j = 0x11;
+            p += 17;
             do {
-                *p = zero;
-                q = p - 1; *q = zero;
-                q = q - 1; *q = zero;
-                q = q - 1; *q = zero;
-                q = q - 1; *q = zero;
-                q = q - 1; *q = zero;
-                q = q - 1; *q = zero;
-                q = q - 1; *q = zero;
-                q = q - 1; *q = zero;
+                s32 *q = p;
+                *q-- = zero;
+                *q-- = zero;
+                *q-- = zero;
+                *q-- = zero;
+                *q-- = zero;
+                *q-- = zero;
+                *q-- = zero;
+                *q-- = zero;
+                *q = zero;
                 p -= 9;
                 j -= 9;
             } while (j >= 0);

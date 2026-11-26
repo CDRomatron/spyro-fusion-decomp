@@ -21,6 +21,7 @@ s32 sub_08034814(Obj *o) {
     s32 flags;
     u16 r1;
     s32 r4;
+    s32 m3 = 1;
     u32 v;
     switch (o->f18) {
     case 0xE0:
@@ -49,7 +50,7 @@ reset:
             }
             {
                 u16 vio = *(vu16 *)0x04000122;
-                if (((flags >> 1) & mask) && vio != o->f4) goto reset;
+                if (((flags >> 1) & m3) && vio != o->f4) goto reset;
             }
         }
         o->f18++;
@@ -64,7 +65,8 @@ reset:
     }
 common:
     r1 = (u16)o->f0;
-    goto call;
+call:
+    return sub_0803461C(o, r1);
 special:
     do {
         v = *(vu16 *)(0x04000120 + r4 * 2);
@@ -76,8 +78,6 @@ special:
     o->f0 = v;
     o->f4 = v;
     goto common;
-call:
-    return sub_0803461C(o, r1);
 fail:
     o->f1E = 0;
     o->f18 = 0;

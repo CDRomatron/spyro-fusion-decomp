@@ -1,33 +1,46 @@
+typedef struct { s32 x; s32 y; } Pair;
 s32 sub_08F6EB24(void *);
 s32 sub_08F6EB70(void *, s32);
-u32 sub_08F6F814(s32, void *);
-void sub_08F6F914(void *, void *, void *, s32);
-void sub_08F76120(void *, void *, s32);
-extern u8 D_0200E4C4[], D_0200E4C8[], D_0200E4E8[];
+s32 sub_08F6F814(void *, char *);
+void sub_08F6F914(void *, char *, Pair *, s32);
+void sub_08F76120(char *, const char *, s32);
+extern char D_0200E4C4[];
+extern Pair D_0200E4C8[];
+extern u8 D_0200E4E8[];
+extern u8 D_03002368[];
+extern u8 D_03002544[];
 
-typedef struct { s32 a; s32 b; } Pair;
-void sub_08F6ED10(void) {
-    u8 sp0[0x20];
-    Pair p;
-    s32 i = 0;
-    while (i < sub_08F6EB24((void *)0x03002368)) {
-        sub_08F76120(sp0, D_0200E4C4, sub_08F6EB70((void *)0x03002368, i));
-        {
-            s32 *src = (s32 *)(D_0200E4C8 + i * 8);
-            s32 x = src[0];
-            s32 y = src[1];
-            p.a = x;
-            p.b = y;
-        }
-        {
-            u8 flag = *(u8 *)(D_0200E4E8 + 1 + i * 2);
-            i++;
-            if (flag) p.b += 0x12; else p.b -= 0x1A;
-        }
-        {
-            u32 v = sub_08F6F814((s32)0x03002544, sp0);
-            p.a -= (s32)(v + (v >> 31)) >> 1;
-        }
-        sub_08F6F914((void *)0x03002544, sp0, &p, 0);
-    }
+static inline void AddY(Pair *p, u8 flag)
+{
+  if (flag)
+    p->y += 0x12;
+  else
+    p->y -= 0x1A;
+}
+
+void sub_08F6ED10(void)
+{
+  char buf[0x20];
+  Pair p;
+  s32 i = 0;
+  u8 *obj;
+  goto test;
+body:
+  {
+    s32 n = sub_08F6EB70(obj, i);
+    sub_08F76120(buf, D_0200E4C4, n);
+  }
+  p = D_0200E4C8[i];
+  {
+    u8 flag = D_0200E4E8[i * 2 + 1];
+    obj = D_03002544;
+    i++;
+    AddY(&p, flag);
+  }
+  p.x -= sub_08F6F814(obj, buf) / 2;
+  sub_08F6F914(obj, buf, &p, 0);
+test:
+  obj = D_03002368;
+  if (i < sub_08F6EB24(obj))
+    goto body;
 }

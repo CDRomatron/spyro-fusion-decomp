@@ -1,39 +1,21 @@
-void sub_080275B8(u8 *arg0, u8 *arg1) {
-    s32 temp;
-    s32 r0v, r1v, r4v;
-    u8 *r2v;
-
-    temp = *(s32*)(arg0 + 0x22C);
-    switch (temp) {
+typedef struct { s32 x, y; } V2s;
+typedef struct { u8 pad[0x1E4]; V2s pos; u8 pad2[0x22C-0x1EC]; s32 dir; } ObjA;
+typedef struct { u8 pad[0x178]; V2s pos; } ObjB;
+static inline void SetY(ObjB *b, s32 v) { b->pos.y = v; }
+static inline void SetXY(ObjB *b, s32 x) { V2s *p = &b->pos; s32 y = p->y; p->x = x; SetY(b, y); }
+void sub_080275B8(ObjA *a, ObjB *b) {
+    switch (a->dir) {
     case 0:
-        r0v = *(s32*)(arg0 + 0x1E8);
-        r4v = -0xE00;
-        goto block_10;
+        SetY(b, a->pos.y - 0xE00);
+        break;
     case 1:
-        r2v = arg1 + 0x178;
-        r0v = *(s32*)(arg0 + 0x1E4);
-        r1v = 0xE00;
-        goto block_12;
+        SetXY(b, a->pos.x + 0xE00);
+        break;
     case 2:
-        r0v = *(s32*)(arg0 + 0x1E8);
-        r4v = 0xE00;
-        goto block_10;
+        SetY(b, a->pos.y + 0xE00);
+        break;
     case 3:
-        r2v = arg1 + 0x178;
-        r0v = *(s32*)(arg0 + 0x1E4);
-        r1v = -0xE00;
-        goto block_12;
-    default:
-        return;
-    }
-block_10:
-    *(s32*)(arg1 + 0x17C) = r0v + r4v;
-    return;
-block_12:
-    {
-        s32 sum = r0v + r1v;
-        s32 old = *(s32*)(r2v + 4);
-        *(s32*)r2v = sum;
-        *(s32*)(arg1 + 0x17C) = old;
+        SetXY(b, a->pos.x - 0xE00);
+        break;
     }
 }

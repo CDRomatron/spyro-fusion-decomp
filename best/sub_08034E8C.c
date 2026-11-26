@@ -1,58 +1,45 @@
+typedef struct { u16 *a; u16 *b; s32 t; } Ent;
+extern Ent D_02009FF0[16];
+extern u16 *D_02009FF4[];
 extern s32 sub_08034BF4(void);
-extern s32 sub_08034DDC(s32 *, s32 *, s32, s32);
-extern u8 D_02009FF0[];
-extern u8 D_02009FF4[];
+extern u16 sub_08034DDC(u32 *, u32 *, s32);
 
 void sub_08034E8C(void) {
-    s32 i, off, v, t, mod, d;
-    s32 sp0, sp4, sp8, spC, sp10;
-    u8 *p1, *p2, *dst, *q1, *q2, *qd;
-    s32 j;
-
-    i = 0;
-    do {
-        off = i * 12;
-        spC = i * 2;
-        sp8 = i + 1;
-        if (*(s32 *)(D_02009FF0 + off) != 0) {
-            v = *(s32 *)(D_02009FF0 + off + 8);
-            t = v;
-            if (t < 0) t += 0x3F;
-            mod = v - ((t >> 6) << 6);
-            d = 0x20 - mod;
-            if (d < 0) d = mod - 0x20;
-
-            p1 = *(u8 **)(D_02009FF0 + off);
-            p2 = *(u8 **)(D_02009FF4 + off);
-            dst = (u8 *)((i << 5) + sub_08034BF4());
-            sp10 = 0xFFFF0000;
-
-            qd = dst + 2;
-            q2 = p2 + 2;
-            q1 = p1 + 2;
-            sp0 = (sp0 & sp10) | *(u16 *)q1;
-            sp4 = (sp4 & sp10) | *(u16 *)q2;
-            *(u16 *)qd = sub_08034DDC(&sp0, &sp4, d, sp10);
-
-            qd += 2;
-            q2 += 2;
-            q1 += 2;
-            j = 0xD;
+    s32 i, k;
+    u32 c0, c1;
+    for (i = 0; i < 16; i++) {
+        if (D_02009FF0[i].a != 0) {
+            s32 m = D_02009FF0[i].t % 64;
+            s32 d = 32 - m;
+            u16 *dst;
+            u16 *a, *b;
+            u16 *qa, *qb, *qd;
+            u16 **pa, **pb;
+            u32 mask;
+            if (d < 0) d = m - 32;
+            pa = (u16 **)((u8 *)D_02009FF0 + i * 12);
+            pb = (u16 **)((u8 *)D_02009FF4 + i * 12);
+            dst = (u16 *)((i << 5) + sub_08034BF4());
+            a = *pa;
+            b = *pb;
+            mask = 0xFFFF0000;
+            qd = dst + 1; qb = b + 1; qa = a + 1;
+            c0 = (c0 & mask) | a[1];
+            c1 = (c1 & mask) | b[1];
+            dst[1] = sub_08034DDC(&c0, &c1, d);
+            qd++; qb++; qa++;
+            k = 13;
             do {
-                sp0 = (sp0 & sp10) | *(u16 *)q1;
-                sp4 = (sp4 & sp10) | *(u16 *)q2;
-                *(u16 *)qd = sub_08034DDC(&sp0, &sp4, d, sp10);
-                sp0 = (sp0 & sp10) | *(u16 *)(q1 + 2);
-                sp4 = (sp4 & sp10) | *(u16 *)(q2 + 2);
-                *(u16 *)(qd + 2) = sub_08034DDC(&sp0, &sp4, d, sp10);
-                q1 += 4;
-                q2 += 4;
-                qd += 4;
-                j -= 2;
-            } while (j >= 0);
-
-            *(s32 *)(D_02009FF0 + off + 8) = v + 2;
+                c0 = (c0 & mask) | qa[0];
+                c1 = (c1 & mask) | qb[0];
+                qd[0] = sub_08034DDC(&c0, &c1, d);
+                c0 = (c0 & mask) | qa[1];
+                c1 = (c1 & mask) | qb[1];
+                qd[1] = sub_08034DDC(&c0, &c1, d);
+                qd += 2; qb += 2; qa += 2;
+                k -= 2;
+            } while (k >= 0);
+            D_02009FF0[i].t += 2;
         }
-        i = sp8;
-    } while (sp8 <= 0xF);
+    }
 }

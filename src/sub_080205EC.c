@@ -1,0 +1,25 @@
+typedef struct { s32 a; s32 b; s32 c; } Vec3i;
+extern Vec3i D_0805E344;
+extern Vec3i D_0805E350;
+u32 sub_08000278();
+void sub_0800032C();
+void sub_0801D400();
+static inline u32 VCall(u8 *o){ u8 *e = *(u8**)o + 0xC8; return sub_08000278(o + *(s16*)e, *(s32*)(e+4)); }
+static inline s32 TooHigh(u8 *o){ s32 f = 0; if (*(s32*)(o+0x288) > 0xD7) f = 1; return f; }
+static inline s32 TooLow(u8 *o){ s32 f = 0; if (*(s32*)(o+0x288) <= 0x13) f = 1; return f; }
+void sub_080205EC(u8 *o)
+{
+  Vec3i v;
+  if (!TooHigh(o) && ((VCall(o) >> 4) & 1))
+  {
+      v = D_0805E344;
+      sub_0800032C(*((s32 *) (o + 0x1BC)), &v);
+  }
+  else if (!TooLow(o) && ((VCall(o) >> 5) & 1))
+  {
+      v = D_0805E350;
+      sub_0800032C(*((s32 *) (o + 0x1BC)), &v);
+  }
+  else
+      sub_0801D400(o, 1, 0);
+}

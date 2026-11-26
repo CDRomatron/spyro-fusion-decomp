@@ -1,31 +1,52 @@
-extern void sub_0800027C(void *, void *, s32);
-extern void sub_0801B250(void *, void *);
-extern void sub_0801B2F4(void *, void *);
+typedef struct { s32 a; u8 **list; s32 b; s32 count; } List;
+typedef struct { s32 a; u8 *obj; u8 flag; u8 pad[3]; } Slot;
+typedef struct { s16 delta; s16 pad; void (*fn)(void *, void *); } VEnt;
+extern List D_02006FC0;
+extern Slot *D_02006FD0;
+extern s32 D_02006FD4;
+void sub_0801B250(List *, void *);
+void sub_0801B2F4(List *, void *);
 
-void sub_08029300(void) {
-    s32 r4, r6, cnt;
-    u8 *obj, *ent, *e, *t;
-    u8 *fc = (u8 *)0x02006FC0;
-    if (*(s32 *)0x02006FD4 != 0) {
-        sub_0801B2F4(fc, *(void **)(*(u8 **)0x02006FD0 + 4));
-        for (r4 = 1; r4 < *(s32 *)0x02006FD4; r4++) {
-            ent = *(u8 **)0x02006FD0 + r4 * 12;
-            obj = *(u8 **)(ent + 4);
-            if (ent[8] != 0) {
-                for (r6 = 0; r6 < *(s32 *)(fc + 0xC); r6++) {
-                    e = *(u8 **)(*(u8 **)(fc + 4) + r6 * 4);
-                    if (*(s32 *)(obj + 0x1AC) > *(s32 *)(e + 0x1B8))
-                        continue;
-                    if (*(s32 *)(obj + 0x1B8) < *(s32 *)(e + 0x1AC))
-                        continue;
-                    t = *(u8 **)obj;
-                    sub_0800027C(obj + *(s16 *)(t + 0x48), e, *(s32 *)(t + 0x4C));
-                    t = *(u8 **)e;
-                    sub_0800027C(e + *(s16 *)(t + 0x48), obj, *(s32 *)(t + 0x4C));
+static inline void VCall(u8 *o, void *arg)
+{
+    VEnt *t = (VEnt *)(*(u8 **)o + 0x48);
+    t->fn(o + t->delta, arg);
+}
+
+void sub_08029300(void)
+{
+    s32 i, j;
+    List *l;
+    if (D_02006FD4 != 0) {
+        sub_0801B2F4(&D_02006FC0, D_02006FD0[0].obj);
+        for (i = 1; i < D_02006FD4; i++) {
+            s32 base = (s32)D_02006FD0;
+            s32 off = i * 12;
+            Slot *s = (Slot *)(off + base);
+            u8 *obj = s->obj;
+            if (s->flag) {
+                j = 0;
+                if (j < D_02006FC0.count) {
+                    List *m;
+                    l = &D_02006FC0;
+                    m = l;
+                    do {
+                        u8 *e = m->list[j];
+                        s32 v = *(s32 *)(obj + 0x1AC);
+                        if (v <= *(s32 *)(e + 0x1B8)) {
+                            v = *(s32 *)(obj + 0x1B8);
+                            if (v >= *(s32 *)(e + 0x1AC)) {
+                                VCall(obj, e);
+                                VCall(e, obj);
+                            }
+                        }
+                        j++;
+                    } while (j < l->count);
                 }
-                sub_0801B2F4(fc, obj);
+                l = &D_02006FC0;
+                sub_0801B2F4(l, obj);
             } else {
-                sub_0801B250(fc, obj);
+                sub_0801B250(&D_02006FC0, obj);
             }
         }
     }

@@ -1,25 +1,9 @@
-s32 sub_08034DDC(s32 *arg0, s32 *arg1, s32 arg2, s32 arg3) {
-    s32 a, b, c, w, t1, t2, r;
-    a = *arg0;
-    t1 = ((u32)(a << 27) >> 27) * arg2;
-    if (t1 < 0) t1 += 31;
-    b = *arg1;
-    w = 31 - arg2;
-    t2 = ((u32)(b << 27) >> 27) * w;
-    c = b;
-    if (t2 < 0) t2 += 31;
-    r = (arg3 & ~31) | ((u16)((t1 >> 5) + (t2 >> 5)) & 31);
+typedef struct { u32 r:5; u32 g:5; u32 b:5; u32 pad:17; } Col;
 
-    t1 = ((u32)(a << 22) >> 27) * arg2;
-    if (t1 < 0) t1 += 31;
-    t2 = ((u32)(c << 22) >> 27) * w;
-    if (t2 < 0) t2 += 31;
-    r = (r & 0xFFFFFC1F) | (((u16)((t1 >> 5) + (t2 >> 5)) & 31) << 5);
-
-    t1 = ((u32)(a << 17) >> 27) * arg2;
-    if (t1 < 0) t1 += 31;
-    t2 = ((u32)(c << 17) >> 27) * w;
-    if (t2 < 0) t2 += 31;
-    r = (r & 0xFFFF83FF) | (((u16)((t1 >> 5) + (t2 >> 5)) & 31) << 10);
-    return r;
+Col sub_08034DDC(Col *a, Col *b, s32 t, Col out)
+{
+    out.r = (u16)((a->r * t) / 32 + (b->r * (31 - t)) / 32);
+    out.g = (u16)((a->g * t) / 32 + (b->g * (31 - t)) / 32);
+    out.b = (u16)((a->b * t) / 32 + (b->b * (31 - t)) / 32);
+    return out;
 }

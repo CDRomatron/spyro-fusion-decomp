@@ -1,14 +1,15 @@
 typedef struct { s32 a, b, c; } Tri;
+typedef struct { s32 x, y; } Pair;
 typedef struct { u8 pad[0x28]; u8 f28, f29; } Inner;
+typedef struct { u8 pad[4]; u8 f4, f5; } Sub;
 typedef struct { u8 b; } __attribute__((packed)) Byte1;
-typedef union { s32 w; u8 b; } B4;
-extern void sub_0801C5A0(void *);
+extern void sub_0801C5A0(void *, s32, s32, s32, Byte1, Byte1, Byte1);
 extern void sub_0801D3A0(void *, s32);
 extern s32 sub_0801D3AC(void *);
 extern void sub_0801D59C(void *);
-extern void *sub_0801DE48(void *);
-extern s32 sub_0802A318(s32, s32, void *, u8, Byte1);
-extern s32 sub_0802F9DC(s32, s32, void *, u8, Byte1);
+extern Pair *sub_0801DE48(void *);
+extern s32 sub_0802A318(s32, void *, void *, u8, Byte1);
+extern s32 sub_0802F9DC(s32, void *, void *, u8, Byte1);
 extern s32 sub_08036DBC(s32);
 extern void sub_0802A240(s32, s32);
 extern void sub_0802A234(s32, s32);
@@ -19,50 +20,57 @@ extern Tri D_0805E314;
 extern u8 D_0829E628[];
 extern u8 D_082D1C34[];
 
-void *sub_0801D9D0(u8 *arg0, s32 a1, s32 a2, s32 a3, Byte1 arg4, Byte1 arg5, Byte1 arg6) {
-    B4 bb[3];
-    Tri spC;
-    s32 t, v, sz, sz2;
-    u8 third;
+u8 *sub_0801D9D0(u8 *o, s32 a1, s32 a2, s32 a3, Byte1 arg4, Byte1 arg5, Byte1 arg6) {
+    u8 *e;
     Inner **in;
-    u8 *e8;
-    u8 *e1;
-    void *r;
-
-    third = arg6.b;
-    bb[0].b = arg4.b;
-    bb[1].b = arg5.b;
-    bb[2].b = 1;
-    sub_0801C5A0(arg0);
-    *(void **)(arg0 + 0) = &D_02003BB0;
-    *(s32 *)(arg0 + 0x270) = 0;
-    *(s32 *)(arg0 + 0x26C) = 0;
-    *(s32 *)(arg0 + 0x268) = 0;
-    sub_0801D3A0(arg0, 4);
-    sz = 0x258;
-    e8 = arg0 + sz;
-    t = sub_08036DBC(sz - 0x60);
-    e1 = arg0 + 0x1C0;
-    in = (Inner **)e1;
-    v = sub_0802A318(t, (s32)D_082D1C34, e8, (*in)->f28, (Byte1){(*in)->f29});
-    *(s32 *)(arg0 + 0x258) = v;
-    sub_0802A240(v, sub_0801D3AC(arg0));
-    sub_0802A234(*(s32 *)(arg0 + 0x258), *(u8 *)(arg0 + 0x175) << 8);
-    sub_0802A218(*(s32 *)(arg0 + 0x258), *(u8 *)(arg0 + 0x174) << 8);
-    if (third != 0) {
-        sz2 = 0x25C;
-        t = sub_08036DBC(sz2 - 0x80);
-        *(s32 *)(arg0 + sz2) = sub_0802F9DC(t, (s32)D_0829E628, e8, (*in)->f28, (Byte1){(*in)->f29});
-    } else {
-        *(s32 *)(arg0 + 0x25C) = third;
+    s32 v;
+    s32 z;
+    Tri t;
+    u8 flag;
+    u8 b4 = arg4.b;
+    u8 b5 = arg5.b;
+    flag = arg6.b;
+    sub_0801C5A0(o, a1, a2, a3, (Byte1){b4}, (Byte1){b5}, (Byte1){1});
+    *(void **)(o + 0) = D_02003BB0;
+    z = 0;
+    {
+        s32 *f;
+        f = (s32 *)(o + 0x270); *f = z;
+        f = (s32 *)(o + 0x26C); *f = z;
+        f = (s32 *)(o + 0x268); *f = z;
     }
-    r = sub_0801DE48(arg0);
-    *(s32 *)(arg0 + 0x260) = *(s32 *)r;
-    *(s32 *)(arg0 + 0x264) = *(s32 *)((u8 *)r + 4);
-    sub_0801D59C(arg0);
-    spC = D_0805E314;
-    sub_0800032C(*(s32 *)(arg0 + 0x1BC), &spC);
-    *(s32 *)(arg0 + 0x2F8) = 0;
-    *(s32 *)(arg0 + 0x2FC) = 0;
-    return arg0;
+    sub_0801D3A0(o, 4);
+    {
+        s32 *p = (s32 *)(o + 0x258);
+        s32 n = sub_08036DBC(0x1F8);
+        u8 a;
+        Byte1 b;
+        e = o + 0x178;
+        in = (Inner **)(o + 0x1C0);
+        a = (*in)->f28;
+        b.b = (*in)->f29;
+        v = sub_0802A318(n, D_082D1C34, e, a, b);
+        *p = v;
+        sub_0802A240(v, sub_0801D3AC(o));
+        sub_0802A234(*p, ((Sub *)(o + 0x170))->f5 << 8);
+        sub_0802A218(*p, ((Sub *)(o + 0x170))->f4 << 8);
+    }
+    if (flag != 0) {
+        s32 *p = (s32 *)(o + 0x25C);
+        s32 n = sub_08036DBC(0x1DC);
+        u8 a;
+        Byte1 b;
+        a = (*in)->f28;
+        b.b = (*in)->f29;
+        *p = sub_0802F9DC(n, D_0829E628, e, a, b);
+    } else {
+        *(s32 *)(o + 0x25C) = flag;
+    }
+    *(Pair *)(o + 0x260) = *sub_0801DE48(o);
+    sub_0801D59C(o);
+    t = D_0805E314;
+    sub_0800032C(*(s32 *)(o + 0x1BC), &t);
+    *(s32 *)(o + 0x2F8) = 0;
+    *(s32 *)(o + 0x2FC) = 0;
+    return o;
 }

@@ -13,14 +13,16 @@ typedef struct {
 void sub_08F95404(Obj95404 *o) {
     s32 i;
     s32 m, hi, lo;
+    s32 zero = 0;
     for (i = 0; i <= 3; i++) {
         if (sub_08F8D994(i) == 5) {
+            m = zero;
             sub_08F8D958(i, &m);
             *(u8 *)(0x020000C8 + 0x16) |= m;
             sub_08F8D958(i, &o->a[i]);
             sub_08F8D958(i, &o->b[i]);
             if (o->a[i] == 0x1FFF)
-                o->a[i] = 0;
+                o->a[i] = zero;
             if (o->b[i] == 0x1FFF)
                 o->b[i] = -1;
             sub_08F8D958(i, &hi);

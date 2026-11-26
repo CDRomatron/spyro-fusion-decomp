@@ -1,63 +1,58 @@
-extern u32 sub_08000278(void *, s32);
-extern s32 sub_0800032C(s32, void *);
-extern s32 sub_0801C28C(void *);
-extern s32 sub_0801C2A4(void *);
-extern s32 sub_0801C2BC(void *);
-extern s32 sub_0801C2D4();
-extern void sub_0801D3C8(void *, s32, s32);
-extern u8 D_0805E29C[];
-extern u8 D_0805E2A8[];
-extern u8 D_0805E2B4[];
-
-typedef struct { s16 off; u8 pad[2]; s32 val; } Fld;
+typedef struct { s16 delta; s16 pad; u32 (*fn)(void *); } VEnt;
+typedef struct { u8 pad[0xC8]; VEnt getFlags; u8 pad2[0x130 - 0xD0]; VEnt e130; } VTbl;
+typedef struct { VTbl *vt; } Obj;
 typedef struct { s32 a, b, c; } Triple;
 
-static inline u32 Call78(u8 *o, s32 off) {
-    Fld *f = (Fld *)(*(u8 **)o + off);
-    return sub_08000278(o + f->off, f->val);
+extern s32 sub_0800032C(s32, const void *);
+extern u8 sub_0801C28C(void *);
+extern u8 sub_0801C2A4(void *);
+extern u8 sub_0801C2BC(void *);
+extern u8 sub_0801C2D4(void *);
+extern void sub_0801D3C8(void *, s32, s32);
+extern const Triple D_0805E29C;
+extern const Triple D_0805E2A8;
+extern const u8 D_0805E2B4[];
+
+static inline u32 GetFlags(Obj *o)
+{
+    VEnt *e = &o->vt->getFlags;
+    return e->fn((u8 *)o + e->delta);
 }
 
-static void CallF(u8 *o, Fld *f) {
-    sub_08000278(o + f->off, f->val);
+static inline void Call130(Obj *o)
+{
+    VEnt *e = &o->vt->e130;
+    e->fn((u8 *)o + e->delta);
 }
 
-void sub_0801BEBC(u8 *o) {
+void sub_0801BEBC(Obj *o)
+{
     Triple t;
-    u8 *p;
+    s32 x;
 
-    if (sub_0801C2D4() << 0x18) {
-        if ((Call78(o, 0xC8) >> 4) & 1) {
-            sub_0800032C(*(s32 *)(o + 0x1BC), (void *)&D_0805E2B4);
-            CallF(o, (Fld *)(*(u8 **)o + 0x130));
-            goto end;
-        }
+    if (sub_0801C2D4(o) && ((GetFlags(o) >> 4) & 1)) {
+        sub_0800032C(*(s32 *)((u8 *)o + 0x1BC), D_0805E2B4);
+        Call130(o);
+        return;
     }
-    if (sub_0801C2BC(o) << 0x18) {
-        if ((Call78(o, 0xC8) >> 5) & 1) {
-            sub_0800032C(*(s32 *)(o + 0x1BC), (void *)&D_0805E2B4);
-            CallF(o, (Fld *)(*(u8 **)o + 0x130));
-            goto end;
-        }
+    if (sub_0801C2BC(o) && ((GetFlags(o) >> 5) & 1)) {
+        x = *(s32 *)((u8 *)o + 0x1BC);
+    } else if ((sub_0801C2A4(o) && ((GetFlags(o) >> 6) & 1)) || (sub_0801C28C(o) && ((GetFlags(o) >> 7) & 1))) {
+        x = *(s32 *)((u8 *)o + 0x1BC) + 0x18;
+    } else {
+        goto other;
     }
-    if (((sub_0801C2A4(o) << 0x18) != 0 && ((Call78(o, 0xC8) >> 6) & 1)) ||
-        ((sub_0801C28C(o) << 0x18) != 0 && ((Call78(o, 0xC8) >> 7) & 1))) {
-        sub_0800032C(*(s32 *)(o + 0x1BC) + 0x18, (void *)&D_0805E2B4);
-        CallF(o, (Fld *)(*(u8 **)o + 0x130));
-        goto end;
+    sub_0800032C(x, D_0805E2B4);
+    Call130(o);
+    return;
+other:
+    if ((GetFlags(o) >> 6) & 1) {
+        t = D_0805E29C;
+        sub_0800032C(*(s32 *)((u8 *)o + 0x1BC) + 0x18, &t);
+    } else if ((GetFlags(o) >> 7) & 1) {
+        t = D_0805E2A8;
+        sub_0800032C(*(s32 *)((u8 *)o + 0x1BC) + 0x18, &t);
+    } else {
+        sub_0801D3C8(o, 1, 0);
     }
-    if ((Call78(o, 0xC8) >> 6) & 1) {
-        t = *(Triple *)D_0805E29C;
-        p = o + 0x1BC;
-        goto domove;
-    }
-    if ((Call78(o, 0xC8) >> 7) & 1) {
-        t = *(Triple *)D_0805E2A8;
-        p = o + 0x1BC;
-domove:
-        sub_0800032C(*(s32 *)p + 0x18, &t);
-        goto end;
-    }
-    sub_0801D3C8(o, 1, 0);
-end:
-    ;
 }

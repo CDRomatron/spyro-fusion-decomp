@@ -17,21 +17,21 @@ extern s32 D_08FB400C[];
 s32 sub_0803A698(Trk *t, Chan *c, Prog *p, u8 a3)
 {
     s32 sp0;
-    Mix st;
-    Mix *m;
-    Smp *smp;
+    s32 pos;
+    register s32 freq;
+    register Smp *smp;
     Inst *inst;
     s32 n;
-    s32 freq;
-    u32 vol;
-    s32 sh;
-    s32 flag;
-    s32 pos;
     GObj *g;
-    u8 f06;
+    u32 vol;
+    long sh;
+    unsigned long flag;
+    Mix st;
+    Mix *m;
+    register u8 f06;
 
     inst = t->inst;
-    if (inst == NULL || t->pitch == -0x7530 || t->idx > 3)
+    if (inst == (int)NULL || t->pitch == -0x7530 || t->idx > 3)
         return 0;
     smp = &p->smp[inst->map[t->idx]];
     if (smp->start == 0)
@@ -43,7 +43,7 @@ s32 sub_0803A698(Trk *t, Chan *c, Prog *p, u8 a3)
             n += t->keys[c->key].f2 << 5;
     }
     n += t->inst->zones[t->idx].tune;
-    if (n > 0xEF1)
+    if (0xEF1 < n)
         n = 0xEF1;
     if (n < 0)
         n = 0;
@@ -55,9 +55,9 @@ s32 sub_0803A698(Trk *t, Chan *c, Prog *p, u8 a3)
             n += 0x180;
         freq = D_08FB400C[n] >> sh;
     }
+    vol = (((((t->vA * t->vB) >> 8) * t->vC >> 8) * t->f14 >> 8) * c->vol) >> 8;
     m = &st;
-    vol = (((((t->vA * t->vB) >> 8) * t->f14 >> 8) * t->vC >> 8) * c->vol) >> 8;
-    if (a3 == 0)
+    if (!a3)
         vol = (p->vol * vol) >> 8;
     g = GOBJ;
     vol >>= g->f58;
@@ -85,21 +85,23 @@ s32 sub_0803A698(Trk *t, Chan *c, Prog *p, u8 a3)
     }
     st.start = smp->start + (pos >> 11);
     m->fC = t->pos - pos;
-    if (!flag && !f06)
-        m->f10 = (st.start - p->smp->start) << 11;
+    if (!flag && !f06) {
+        s32 *tab = (s32 *)smp->start;
+        m->f10 = (st.start - tab[(st.start - tab[0]) >> 20]) << 11;
+    }
     if (!f06 && flag && t->inst->zones[t->idx].pingpong) {
         m->f18 *= t->dir;
         g->f64(m);
         if (m->f18 < 0) {
             t->dir = -1;
-            t->pos = m->fC + pos - m->f10;
+            t->pos = m->fC + (unsigned short)pos - m->f10;
         } else {
             t->dir = 1;
             t->pos = m->fC + pos;
         }
     } else {
-        g->f60(m);
         t->pos = m->fC + pos;
+        g->f60(m);
         if (t->pos < 0) {
             t->pitch = 0x8AD0;
             t->f1E = 0;

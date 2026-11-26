@@ -12,8 +12,8 @@ judge accepted them as matches.
 - **Compiler:** agbcc
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 2642 matching function(s), 491 best attempt(s)
-- **Completion:** 2,642 / 3,102 functions (85.2%). 107 set aside, excluded from completion.
+- **Progress:** 2811 matching function(s), 329 best attempt(s)
+- **Completion:** 2,811 / 3,054 functions (92.0%). 159 set aside, excluded from completion.
 <!-- decompdecomp:progress:end -->
 
 ## What's in this folder

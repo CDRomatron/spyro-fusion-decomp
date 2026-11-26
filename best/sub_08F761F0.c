@@ -50,8 +50,10 @@ void sub_08F761F0(struct SndParams *p)
   u32 rate2;
   u32 new_var;
   u32 ch;
+  volatile int new_var3;
   struct SndCfg *cfg;
   struct SndCfg *new_var2;
+  int new_var4;
   size = 0;
   changed = 0;
   if (p->unk30 == NULL)
@@ -125,7 +127,9 @@ void sub_08F761F0(struct SndParams *p)
     size += 8;
   }
   size += (sub_08F6D434(((rate2 < rate) ? (rate) : (rate2)) * 1000, 59727) + 4) * 2;
-  size += sub_08F6D434(rate * 1000, 59727) * 2;
+  new_var4 = sub_08F6D434(rate * 1000, 59727) * 2;
+  new_var3 = (u32) D_0200D7EC;
+  size += new_var4;
   if (changed)
   {
     size += sub_08F6D434(rate2 * 1000, 59727) * 2;
@@ -133,7 +137,7 @@ void sub_08F761F0(struct SndParams *p)
   {
     u32 e;
     u32 s;
-    e = (u32) D_0200D7EC;
+    e = new_var3;
     s = (ch = (u32) D_0200D6CC);
     size += e - s;
     e = 0x0200D874;

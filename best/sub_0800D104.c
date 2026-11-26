@@ -18,22 +18,26 @@ typedef struct {
     Vec2 pos;
 } Obj;
 
-typedef struct { Vec2 pos, hit; } Locals;
+static inline void Sub_left(Vec2 *pos, Vec2 *hit, Sub170 *s) {
+    s32 f = s->fx;
+    pos->x = hit->x + -0x100;
+    pos->x -= f << 7;
+}
 
 void sub_0800D104(Obj *o, SegList *list) {
-    Locals l;
+    Vec2 pos;
+    Vec2 hit;
     s32 i;
 
-    l.pos = o->pos;
+    pos = o->pos;
     for (i = 0; i < list->count; i++) {
-        sub_0802F4C8(&l.hit, &list->segs[i * 8], &l.pos, 1);
-        if (sub_0800D9D4(o, &list->segs[i * 8], &l.hit)) {
-            l.pos.x = l.hit.x + -0x100;
-            l.pos.x -= o->s170.fx << 7;
+        sub_0802F4C8(&hit, &list->segs[i * 8], &pos, 1);
+        if (sub_0800D9D4(o, &list->segs[i * 8], &hit)) {
+            Sub_left(&pos, &hit, &o->s170);
             list->hitFlags[i] = 1;
             list->hits++;
         }
     }
-    o->pos.x = l.pos.x;
-    o->pos.y = l.pos.y;
+    o->pos.x = pos.x;
+    o->pos.y = pos.y;
 }

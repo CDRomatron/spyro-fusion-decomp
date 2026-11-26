@@ -1,44 +1,96 @@
-typedef struct { s32 x, y, w, h; } RectDD;
+typedef struct 
+{
+  s32 x;
+  s32 y;
+  s32 w;
+  s32 h;
+} RectDD;
+typedef struct 
+{
+  s32 x;
+  s32 y;
+} Vec2;
 u16 sub_08F6C0AC(s32, s32);
-s32 sub_08F6D8AC(s32, s32 *, s32 *, s32, s32);
+s32 sub_08F6D8AC(s32, Vec2 *, Vec2 *, s32, s32);
 void sub_08F714CC(s32, s32);
 s32 sub_08F76138(s32);
+s32 sub_08F6DDAC(void *o, s32 arg1)
+{
+  struct 
+  {
+    Vec2 pos;
+    Vec2 delta;
+  } s;
+  s32 cx;
+  s32 cy;
+  s32 t;
+  s32 mode;
+  s32 list;
+  RectDD *rc = *((RectDD **) (((u8 *) o) + 0x14));
+  u32 seed = *((u32 *) (((u8 *) o) + 0xC));
+  Vec2 *d = &s.delta;
+  s32 range = 0x100;
+  s32 adj = arg1;
+  if (adj < 0)
+  {
+    adj = adj + 3;
+  }
+  mode = arg1 - ((adj >> 2) << 2);
+  switch (mode)
+  {
+    case 0:
+      s.pos.x = rc->x;
+      s.pos.y = rc->y + rc->h;
+      break;
 
-s32 sub_08F6DDAC(void *o, s32 arg1) {
-    s32 pos[2], delta[2];
-    s32 cx, cy, v, t, mode, adj, seed;
-    RectDD *rc = *(RectDD **)((u8 *)o + 0x14);
+    case 1:
+      s.pos.x = rc->x;
+      s.pos.y = rc->y;
+      break;
 
-    seed = *(s32 *)((u8 *)o + 0xC);
-    adj = arg1;
-    if (arg1 < 0) adj = arg1 + 3;
-    mode = arg1 - ((adj >> 2) << 2);
-    switch (mode) {
-    case 0: pos[0] = rc->x; pos[1] = rc->y + rc->h; break;
-    case 1: pos[0] = rc->x; pos[1] = rc->y; break;
-    case 2: pos[0] = rc->x + rc->w; pos[1] = rc->y; break;
-    case 3: pos[0] = rc->x + rc->w; pos[1] = rc->y + rc->h; break;
-    }
-    {
-        RectDD *r2 = *(RectDD **)((u8 *)o + 0x14);
-        cx = r2->x + r2->w / 2;
-        cy = r2->y + r2->h / 2;
-    }
-    delta[0] = 0;
-    delta[1] = 0;
-    v = ((u32)((u32)sub_08F6C0AC(seed, 0x100) << 16) >> 17) + 0x80;
-    if (cx - pos[0] < 0) v = -v;
-    delta[0] = v;
-    v = ((u32)((u32)sub_08F6C0AC(seed, 0x100) << 16) >> 17) + 0x80;
-    if (cy - pos[1] < 0) v = -v;
-    delta[1] = v;
-    pos[0] += delta[0];
-    pos[1] += delta[1];
-    t = sub_08F6D8AC(sub_08F76138(0x64), pos, delta, 0x40, 0x300);
-    sub_08F714CC(*(s32 *)((u8 *)o + 4), t);
-    {
-        s32 *cnt = (s32 *)(*(s32 *)((u8 *)o + 8));
-        *cnt += 1;
-    }
-    return t;
+    case 2:
+      s.pos.x = rc->x + rc->w;
+      s.pos.y = rc->y;
+      break;
+
+    case 3:
+      s.pos.x = rc->x + rc->w;
+      s.pos.y = rc->y + rc->h;
+      break;
+
+  }
+
+  {
+    RectDD *r2 = *((RectDD **) (((u8 *) o) + 0x14));
+    s32 xx = r2->x;
+    s32 yy;
+    cx = xx + (r2->w / 2);
+    yy = r2->y;
+    cy = yy + (r2->h / 2);
+  }
+  {
+    Vec2 z = {0, 0};
+    s.delta = z;
+  }
+  arg1 = (((u32) (((u32) sub_08F6C0AC(seed, range)) << 16)) >> 17) + 0x80;
+  if ((cx - s.pos.x) < 0)
+  {
+    arg1 = -arg1;
+  }
+  s.delta.x = arg1;
+  adj = ((u32) (((u32) sub_08F6C0AC(*((u32 *) (((u8 *) o) + 0xC)), range)) << 16)) >> 17;
+  arg1 = adj + 0x80;
+  if ((cy - s.pos.y) < 0)
+  {
+    arg1 = -arg1;
+  }
+  d->y = arg1;
+  s.pos.x += s.delta.x;
+  s.pos.y += d->y;
+  list = *((s32 *) (((u8 *) o) + 4));
+  t = sub_08F6D8AC(sub_08F76138(0x64), &s.pos, d, 0x40, 0x300);
+  sub_08F714CC(list, t);
+  *((s32 *) (*((s32 *) (((u8 *) o) + 8)))) = (*((s32 *) (*((s32 *) (((u8 *) o) + 8))))) + 1;
+  return t;
 }
+

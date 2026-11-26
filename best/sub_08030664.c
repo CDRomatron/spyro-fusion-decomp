@@ -44,11 +44,8 @@ void *sub_08030664(void *arg0) {
         } else {
             p48[i] = i+1;
             r7 = i*4;
-            l.s1C = i+1;
-            goto common;
         }
         l.s1C = i+1;
-common:
         val = *(s32 *)((u8 *)p48 + r7);
         l.s8 = 0x18;
         l.sC = val*37 + 0x1C;

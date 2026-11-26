@@ -1,4 +1,3 @@
-/* machine draft (m2c) for agbcc -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *_08036DBC(s32);                               /* extern */
+extern void *sub_08036DBC(s32);
 
 void sub_0800D728(void *arg0, void *arg1) {
     void *sp10;
@@ -72,7 +71,7 @@ void sub_0800D728(void *arg0, void *arg1) {
     sp24 = temp_r2_2;
     sp28 = (s32) (temp_r6 + temp_r4_2) >> 8;
     if (((temp_r3 << 0x1F) != 0) && ((s32) M2C_FIELD(sp10, s32 *, 0x90) <= 0xF)) {
-        temp_r0_2 = _08036DBC(0x18);
+        temp_r0_2 = sub_08036DBC(0x18);
         temp_r8 = M2C_FIELD(arg0, s32 *, 0x188);
         temp_r6_2 = M2C_FIELD(arg0, s32 *, 0x18C);
         temp_r5_2 = (u32) (*sp14 << 0x1B) >> 0x1F;
@@ -81,7 +80,7 @@ void sub_0800D728(void *arg0, void *arg1) {
         M2C_FIELD(temp_r0_2, s32 *, 8) = sp2C;
         M2C_FIELD(temp_r0_2, s32 *, 0xC) = temp_r0;
         M2C_FIELD(temp_r0_2, s32 *, 0x10) = 3;
-        temp_r0_3 = _08036DBC(0xC);
+        temp_r0_3 = sub_08036DBC(0xC);
         M2C_FIELD(temp_r0_3, s32 *, 0) = temp_r8;
         M2C_FIELD(temp_r0_3, s32 *, 4) = temp_r6_2;
         M2C_FIELD(temp_r0_3, s8 *, 8) = (s8) temp_r5_2;
@@ -93,7 +92,7 @@ void sub_0800D728(void *arg0, void *arg1) {
         M2C_FIELD(temp_r1_2, void **, 4) = arg0;
     }
     if (((s32) (M2C_FIELD(arg0, u8 *, 0x15D) << 0x1E) < 0) && ((s32) M2C_FIELD(sp10, s32 *, 0x90) <= 0xF)) {
-        temp_r0_5 = _08036DBC(0x18);
+        temp_r0_5 = sub_08036DBC(0x18);
         M2C_FIELD(temp_r0_5, s32 *, 0) = sp18;
         M2C_FIELD(temp_r0_5, s32 *, 4) = sp1C;
         M2C_FIELD(temp_r0_5, s32 *, 8) = sp18;
@@ -106,7 +105,7 @@ void sub_0800D728(void *arg0, void *arg1) {
         M2C_FIELD(temp_r2_3, void **, 0) = temp_r0_5;
         M2C_FIELD(temp_r2_3, void **, 4) = arg0;
         if ((s32) M2C_FIELD(sp10, s32 *, 0x90) <= 0xF) {
-            temp_r0_6 = _08036DBC(0x18);
+            temp_r0_6 = sub_08036DBC(0x18);
             M2C_FIELD(temp_r0_6, s32 *, 0) = sp24;
             M2C_FIELD(temp_r0_6, s32 *, 4) = sp1C;
             M2C_FIELD(temp_r0_6, s32 *, 8) = sp24;
@@ -121,7 +120,7 @@ void sub_0800D728(void *arg0, void *arg1) {
         }
     }
     if (((s32) (M2C_FIELD(arg0, u8 *, 0x15D) << 0x1D) < 0) && ((s32) M2C_FIELD(sp10, s32 *, 0x90) <= 0xF)) {
-        temp_r0_7 = _08036DBC(0x18);
+        temp_r0_7 = sub_08036DBC(0x18);
         M2C_FIELD(temp_r0_7, s32 *, 0) = sp18;
         M2C_FIELD(temp_r0_7, s32 *, 4) = sp28;
         M2C_FIELD(temp_r0_7, s32 *, 8) = sp24;

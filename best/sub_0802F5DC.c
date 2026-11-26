@@ -21,10 +21,12 @@ void sub_0802F8F4(void *);
 void *sub_0802F5DC(u8 *o, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, Byte1 a6, s32 a7, s32 a8, Byte1 a9, Byte1 aA) {
     s32 r5, r4, r2;
     s32 v, v2;
-    volatile u16 *p;
     s32 mask, k;
+    volatile u16 *p;
     u8 b6, b9, bA;
     Obj *x;
+    s32 *q;
+    s32 one;
 
     b6 = a6.b; b9 = a9.b; bA = aA.b;
     sub_0802F9DC(o, a1, a5, b9, (Byte1){bA});
@@ -43,8 +45,10 @@ void *sub_0802F5DC(u8 *o, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, Byte1 a6, s32 
     r4 = sub_08014E08();
     r2 = sub_08014BE8(sub_08014F20(), r5, r4, 0);
     *(u32 *)(o + 0x1DC) = a7 * r2;
-    x->f1A4 = 1;
-    x->f1A0 = 1;
+    one = 1;
+    q = (s32 *)(o + 0x1A4);
+    *q = one;
+    q[-1] = one;
     if (r2 == 2) {
         sub_0802B1D4(*(void **)(o + 0x1C0), a2);
     } else if (r2 > 2) {

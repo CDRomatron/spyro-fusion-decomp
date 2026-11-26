@@ -17,14 +17,16 @@ extern void sub_0800C484(u8 *);
 
 void sub_08027EF4(u8 *o) {
     Data12 local;
-    s32 flags, one = 1;
+    s32 flags, flags2, one;
     u8 t;
     s32 a, v, f;
     sub_08014F20();
     sub_0800023C(sub_08014E00(), o + 0x39, 0xA);
     local = D_02006C04.data;
     flags = *(s32 *)&D_02006C04.data.t & 0xF0;
+    flags2 = flags;
     t = local.t;
+    one = 1;
     if ((one & t) == 0) goto noflag;
     v = *(s32 *)(o + 0x50);
     switch (v) {
@@ -66,7 +68,7 @@ noflag:
             *(u8 *)(*(u8 **)(o + 0x4C) + 0x24) = 0;
         else
             *(u8 *)(*(u8 **)(o + 0x4C) + 0x24) = 1;
-    } else if (flags == 0x60 || flags == 0x40 || flags == 0x50) {
+    } else if (flags2 == 0x60 || flags2 == 0x40 || flags2 == 0x50) {
         sub_08029B0C(sub_08029C8C(), D_080E8684, 0x100);
         o[0x38] = 0;
         v = *(s32 *)(o + 0x50) - 1;

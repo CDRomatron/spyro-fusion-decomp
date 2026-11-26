@@ -1,31 +1,37 @@
-extern void sub_0800027C(u8 *, u8, s32);
-extern void sub_08000278(u8 *, s32);
+struct VEnt1 { s16 adj; s16 pad; void (*fn)(void *, u8); };
+struct VEnt0 { s16 adj; s16 pad; void (*fn)(void *); };
+typedef struct { s32 x, y; } V2s;
+typedef struct Obj {
+    u8 pad0[0x178];
+    V2s pos;
+    u8 pad1[0x1C0 - 0x180];
+    u8 *sub;
+    u8 pad2[0x25C - 0x1C4];
+    struct Obj *child;
+} Obj;
 extern s32 sub_08029C8C(void);
-extern void sub_08029B0C(s32, s32, s32);
+extern void sub_08029B0C(s32, void *, s32);
+extern s32 D_020071FC;
+extern u8 D_080E8A98[];
 
-void sub_0801DBA4(u8 *o) {
-    u8 **pp;
-    s32 a;
-    s32 b;
-    u8 *p;
+static inline void SetPos(V2s v, Obj *p) { p->pos.x = v.x; p->pos.y = v.y; }
+
+void sub_0801DBA4(Obj *o) {
     u8 *s;
-    u8 *t;
-    u8 *vt;
+    Obj *p;
     u8 fl;
+    struct VEnt1 *e1;
+    struct VEnt0 *e0;
 
-    a = *(s32 *)(o + 0x178);
-    b = *(s32 *)(o + 0x17C);
-    pp = (u8 **)(o + 0x25C);
-    p = *pp;
-    *(s32 *)(p + 0x178) = a;
-    *(s32 *)(p + 0x17C) = b;
-    fl = *(u8 *)(*(u8 **)(o + 0x1C0) + 0x28);
-    s = *(u8 **)(*pp + 0x1C0);
-    t = *(u8 **)(s + 0x30);
-    sub_0800027C(s + *(s16 *)(t + 0x18), fl, *(s32 *)(t + 0x1C));
-    vt = *(u8 **)(*pp);
-    sub_08000278(*pp + *(s16 *)(vt + 0x10), *(s32 *)(vt + 0x14));
-    if ((*(s32 *)0x020071FC & 0x1F) == 0) {
-        sub_08029B0C(sub_08029C8C(), 0x080E8A98, 0x100);
+    SetPos(o->pos, o->child);
+    fl = o->sub[0x28];
+    s = o->child->sub;
+    e1 = (struct VEnt1 *)(*(u8 **)(s + 0x30) + 0x18);
+    e1->fn(s + e1->adj, fl);
+    p = o->child;
+    e0 = (struct VEnt0 *)(*(u8 **)p + 0x10);
+    e0->fn((u8 *)p + e0->adj);
+    if ((D_020071FC & 0x1F) == 0) {
+        sub_08029B0C(sub_08029C8C(), D_080E8A98, 0x100);
     }
 }

@@ -5,10 +5,9 @@ void sub_0800CFB4(u8 *, void *);
 void *sub_0803BC14(void *, const void *, u32);
 void *sub_0803BCFC(void *, s32, u32);
 
-static inline Rect ToPixels(s32 x, s32 y, s32 w, s32 h)
+static inline void ToPixels(Rect *out, s32 x, s32 y, s32 w, s32 h)
 {
     Rect r;
-    Rect t;
     Rect d;
     r.x = x;
     r.y = y;
@@ -19,14 +18,15 @@ static inline Rect ToPixels(s32 x, s32 y, s32 w, s32 h)
     d.y = r.y >> 8;
     d.w = (r.x + r.w) >> 8;
     d.h = (r.y + r.h) >> 8;
-    sub_0803BC14(&t, &d, sizeof(Rect));
-    return t;
+    sub_0803BC14(out, &d, sizeof(Rect));
 }
 
 void sub_0800CCF8(u8 *o, Vec3i *a, s32 h)
 {
-    Rect p;
-    p = ToPixels(a->x, a->y, a->z, h);
+    Rect p, t;
+    Rect *pt = &t;
+    ToPixels(pt, a->x, a->y, a->z, h);
+    p = *pt;
     *(s32 *)(o + 0xA4) = sub_0802F31C(5, &p, o + 0x14, 0);
     sub_0800CFB4(o, o + 0x14);
 }

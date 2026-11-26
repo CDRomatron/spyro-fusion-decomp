@@ -15,7 +15,7 @@ void sub_08026968(u8 *o) {
     u8 **tbl;
 
     if ((u32)mode > 8) goto def;
-    if (mode != 5 && mode != 6 && mode != 8) goto def;
+    if (mode != 5 && mode != 6 && mode != 7) goto def;
     return;
 
 def:

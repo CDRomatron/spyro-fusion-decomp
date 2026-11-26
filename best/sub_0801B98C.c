@@ -1,5 +1,5 @@
 typedef struct {
-    u32 key;
+    u8 *key;
     s32 slot;
     s32 left;
     s32 right;
@@ -10,51 +10,66 @@ typedef struct {
     s32 count;
     FreeList free;
     s32 dest;
-    void *src[16];
-    void *cur[16];
+    u8 *src[16];
+    u8 *cur[16];
 } PalCache;
 void sub_080179E0(FreeList *, s32);
-void sub_0801B740(PalCache *, s32, void *);
-static inline void TreeLink(PalCache *c, u32 key)
+void sub_0801B740(PalCache *, s32, u8 *);
+
+static inline void FreeList_Push(FreeList *f, s32 v)
+{
+    if (f->count < f->cap)
+        f->list[f->count++] = v;
+}
+
+static inline void Tree_Link(PalCache *c, u8 *pal)
 {
     s32 j = 0;
-    while (j < c->count) {
-        if (key == c->nodes[j].key) break;
-        if (key < c->nodes[j].key) {
-            if (c->nodes[j].left == 0) { c->nodes[j].left = c->count; break; }
-            j = c->nodes[j].left;
+    s32 *p;
+    s32 v;
+    s32 *cnt = &c->count;
+    while (j < *cnt) {
+        if (pal == c->nodes[j].key)
+            return;
+        if (pal < c->nodes[j].key) {
+            p = &c->nodes->left + j * 4;
+            v = *p;
+            if (v == 0)
+                goto set;
+            goto next;
         } else {
-            if (c->nodes[j].right == 0) { c->nodes[j].right = c->count; break; }
-            j = c->nodes[j].right;
+            p = &c->nodes->right + j * 4;
+            v = *p;
+            if (v != 0)
+                goto next;
         }
+    set:
+        *p = *cnt;
+        return;
+    next:
+        j = v;
     }
 }
+
 void sub_0801B98C(PalCache *c, u8 *src, s32 first, s32 n)
 {
-    s32 i = 0;
-    s32 zero = 0;
-    s32 *fc = &c->free.count;
-    for (; i < n; i++) {
+    s32 i;
+    for (i = 0; i < n; i++) {
         u8 *pal = src + i * 32;
         s32 slot = i + first;
-        c->cur[slot] = zero;
+        c->cur[slot] = 0;
         if (c->src[slot] != 0) {
-            if (c->free.count < c->free.cap) {
-                s32 k = *fc;
-                c->free.list[k] = slot;
-                *fc = k + 1;
-            }
-            c->src[slot] = zero;
+            FreeList_Push(&c->free, slot);
+            c->src[slot] = 0;
         }
         sub_080179E0(&c->free, slot);
-        TreeLink(c, (u32)pal);
-        if (c->count <= 15) {
-            PalNode *nd = &c->nodes[c->count];
-            c->count++;
-            nd->key = (u32)pal;
+        Tree_Link(c, pal);
+        if (c->count < 16) {
+            PalNode *nd = &c->nodes[c->count++];
+            nd->key = pal;
             nd->slot = slot;
-            nd->left = zero;
-            nd->right = zero;
+            nd->left = 0;
+            nd->right = 0;
         }
         sub_0801B740(c, slot, pal);
         c->cur[slot] = pal;

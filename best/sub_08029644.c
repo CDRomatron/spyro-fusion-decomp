@@ -1,35 +1,37 @@
-void _call_via_r1(void *, void *);
 void sub_08019870(void *);
 
-static inline void CallVt(u8 *o) {
-    u8 *e = *(u8 **)o;
-    _call_via_r1(o + *(s16 *)(e + 0x10), *(void **)(e + 0x14));
+struct VEnt { s16 adj; s16 pad; void (*fn)(void *); };
+typedef struct { s32 x, y; } V2;
+typedef struct { struct VEnt *vt; V2 pos; } Spr;
+typedef struct {
+    u8 pad[0x38];
+    Spr *s38;
+    Spr *s3C;
+    Spr *s40;
+    Spr *s44;
+    s32 v48;
+    s32 v4C;
+} Obj;
+extern V2 D_0805F110;
+extern V2 D_0805F120;
+
+static inline void VCall(Spr *s) {
+    struct VEnt *e = (struct VEnt *)((u8 *)s->vt + 0x10);
+    e->fn((u8 *)s + e->adj);
 }
 
-struct P296 { u8 pad[4]; s32 a, b; };
-struct XY296 { s32 x, y; };
-void sub_08029644(u8 *arg0) {
-    struct XY296 xy;
-    s32 v;
-    struct P296 *p;
-
-    xy = *(struct XY296 *)0x0805F110;
-    v = *(s32 *)(arg0 + 0x48);
-    if (v < 0) v += 0xF;
-    p = *(struct P296 **)(arg0 + 0x38);
-    p->a = xy.x + ((v >> 4) * 4);
-    p->b = xy.y;
-
-    xy = *(struct XY296 *)0x0805F120;
-    v = *(s32 *)(arg0 + 0x4C);
-    if (v < 0) v += 0xF;
-    p = *(struct P296 **)(arg0 + 0x3C);
-    p->a = xy.x + ((v >> 4) * 4);
-    p->b = xy.y;
-
-    CallVt(*(u8 **)(arg0 + 0x3C));
-    CallVt(*(u8 **)(arg0 + 0x38));
-    CallVt(*(u8 **)(arg0 + 0x44));
-    CallVt(*(u8 **)(arg0 + 0x40));
-    sub_08019870(arg0);
+void sub_08029644(Obj *o) {
+    V2 t, a;
+    t = D_0805F110;
+    a = t;
+    a.x += (o->v48 / 16) * 4;
+    o->s38->pos = a;
+    t = D_0805F120;
+    t.x += (o->v4C / 16) * 4;
+    o->s3C->pos = t;
+    VCall(o->s3C);
+    VCall(o->s38);
+    VCall(o->s44);
+    VCall(o->s40);
+    sub_08019870(o);
 }

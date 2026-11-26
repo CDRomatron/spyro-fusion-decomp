@@ -1,7 +1,8 @@
 extern s32 sub_0800025C(s32, s32);
 
 u8 sub_0802EF90(s32 *arg0, s32 *arg1) {
-    s32 sp0, sp4, sp8, spC, sp10, sp14;
+    s32 sp0, sp4, sp8, spC, sp10;
+    volatile s32 sp14;
     s32 temp_r0, temp_r3;
     s32 var_r0, var_r0_2, var_r0_3, var_r0_4, var_r0_5;
     s32 var_r10, var_r1, var_r1_2, var_r1_3, var_r1_4, var_r1_5;

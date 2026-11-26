@@ -42,18 +42,21 @@ inline static u32 FindRate(u32 rate)
   return 12;
 }
 
-volatile unsigned long sub_08F9823C(struct SndParams *p)
+void sub_08F9823C(struct SndParams *p)
 {
   u32 size;
   s32 changed;
   u32 rate;
   u32 rate2;
+  int new_var5;
   u32 new_var;
   u32 ch;
-  struct SndCfg *cfg;
   int new_var3;
+  struct SndCfg *cfg;
   struct SndCfg *new_var2;
+  int new_var4;
   size = 0;
+  new_var5 = 1;
   changed = 0;
   if (p->unk30 == NULL)
   {
@@ -90,14 +93,7 @@ volatile unsigned long sub_08F9823C(struct SndParams *p)
   }
   if (((0, rate2)) != rate)
   {
-    if (p->unk10)
-    {
-      changed = 1;
-    }
-    else
-    {
-      changed = 1;
-    }
+    changed = new_var5;
   }
   if (p->unk10 == 0xFFFF)
   {
@@ -125,23 +121,24 @@ volatile unsigned long sub_08F9823C(struct SndParams *p)
   {
     size += 8;
   }
-  new_var3 = (u32) D_0200DB4C;
-  size += (sub_08F8F260(((rate2 < rate) ? (rate) : (rate2)) * 1000, 59727) + 4) * 2;
-  size += sub_08F8F260(rate * 1000, 59727) * 2;
+  size += (sub_08F8F260((5 * ((rate2 < rate) ? (rate) : (rate2))) * 200, 59727) + 4) * 2;
+  new_var4 = sub_08F8F260(rate * 1000, 59727) * 2;
+  size += new_var4;
   if (changed)
   {
     size += sub_08F8F260(rate2 * 1000, 59727) * 2;
   }
+  new_var3 = (u32) D_0200DA0C;
   {
-    u32 e;
     u32 s;
+    u32 e;
     e = (u32) D_0200DA0C;
     s = (ch = (u32) D_0200D8EC);
     size += e - s;
     e = 0x0200DA94;
     s = new_var;
     size += e - s;
-    e = new_var3;
+    e = (u32) D_0200DB4C;
     s = (u32) D_0200DA94;
     size += e - s;
   }
@@ -150,4 +147,3 @@ volatile unsigned long sub_08F9823C(struct SndParams *p)
   size += new_var2->unk0 * 72;
   p->unk4 = size;
 }
-

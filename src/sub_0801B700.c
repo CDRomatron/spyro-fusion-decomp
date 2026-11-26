@@ -1,0 +1,13 @@
+extern u8 D_020037B8[];
+typedef struct { u8 b; } __attribute__((packed)) Byte1;
+struct S1B700 { void *vt; u8 pad[0x158]; u8 f0:1; u8 f1:1; u8 f2:1; };
+void sub_0802F9DC(void *, s32, s32, u8, Byte1);
+struct S1B700 *sub_0801B700(struct S1B700 *o, s32 a1, s32 a2, s32 a3, Byte1 a4) {
+    u8 b3 = (u8)a3;
+    u8 b4 = a4.b;
+    sub_0802F9DC(o, a1, a2, b3, (Byte1){b4});
+    o->vt = D_020037B8;
+    o->f1 = 0;
+    o->f2 = 0;
+    return o;
+}

@@ -6,6 +6,7 @@ void sub_0803861C(u32 arg0, u32 arg1, u8 *s)
   s32 k;
   u8 c = *s;
   u8 ch;
+  u8 m;
   if (c == 0)
   {
     return;
@@ -48,45 +49,44 @@ void sub_0803861C(u32 arg0, u32 arg1, u8 *s)
 
       ;
     }
-    col = *s;
-    c = col;
+    m = *s;
     s++;
-    if (c == 0x5F)
+    if (m == 0x5F)
     {
-      c = 0x5D;
+      m = 0x5D;
     }
-    if (c == 0x3A)
+    if (m == 0x3A)
     {
-      c = 0x5C;
+      m = 0x5C;
     }
-    if (c == 0x2E)
+    if (m == 0x2E)
     {
-      c = 0x5B;
+      m = 0x5B;
     }
-    if (c == 0x0A)
+    if (m == 0x0A)
     {
       d = (d & ((u32) (-0x40))) + 0x3F;
     }
-    if (c == 0x20)
+    if (m == 0x20)
     {
-      c = 0;
+      m = 0;
     }
     else
-      if (c <= 0x40)
+      if (m <= 0x40)
     {
-      c = c - 0x2F;
+      m = m - 0x2F;
     }
     else
-      if (c > 0x60)
+      if (m > 0x60)
     {
-      c = c - 0x56;
+      m = m - 0x56;
     }
     else
-      if (c > 0x40)
+      if (m > 0x40)
     {
-      c = c - 0x36;
+      m = m - 0x36;
     }
-    *((u16 *) d) = c;
+    *((u16 *) d) = m;
     d += 2;
     c = *s;
     if (c == 0)
@@ -96,4 +96,3 @@ void sub_0803861C(u32 arg0, u32 arg1, u8 *s)
   }
 
 }
-

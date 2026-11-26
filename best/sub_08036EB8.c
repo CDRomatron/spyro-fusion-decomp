@@ -22,89 +22,100 @@ struct Arg368 {
     struct Obj368 *f34;
 };
 extern struct Tbl368 D_08FB3B88[];
-extern u8 D_0803AB40[], D_0803AC60[], D_0803AD2C[], D_0803AE28[], D_0803AE3C[], D_0803AEB0[], D_0803AF68[];
+extern u8 D_0803AC60[], D_0803AD2C[], D_0803AE28[], D_0803AEB0[];
+extern void sub_0803AB40(void), sub_0803AC60(void), sub_0803AD2C(void), sub_0803AE3C(void), sub_0803AEB0(void), sub_0803AF68(void);
 extern s32 sub_08000254(s32, s32);
 
-s32 sub_08036EB8(struct Arg368 *arg)
+void sub_08036EB8(struct Arg368 *arg)
 {
-    s32 sp0 = 0;
-    s32 sp4;
-    s32 r4;
-    s32 idx;
+    s32 size = 0;
+    s32 two = 0;
     struct Obj368 *obj;
-    struct Tbl368 *p;
-    u16 r6;
-    u16 r5;
-    u8 r3;
-    u16 fe;
+    u16 a, b, m;
+    u16 n;
+    u16 flags;
     s32 v;
+    u32 i, idx;
+    struct Tbl368 *tbl;
 
-    if (arg->f34 == NULL) arg->f34 = (struct Obj368 *)0x08FB3BBC;
-    obj = arg->f34;
-    if (arg->f8 == 0xFFFF) r6 = obj->f18;
-    else r6 = arg->f8;
-
-    p = D_08FB3B88;
-    idx = 0;
-    while (p->v < r6) {
-        p++;
-        idx++;
-        if (idx > 12) { idx = 12; break; }
-    }
-    r6 = D_08FB3B88[idx].v;
-
-    if (arg->fA == 0xFFFF) {
-        r5 = r6;
-        if (obj->f1A != 0) r5 = obj->f1A;
+    if (arg->f34 == NULL)
+        arg->f34 = (struct Obj368 *)0x08FB3BBC;
+    if (arg->f8 == 0xFFFF) {
+        a = arg->f34->f18;
+        obj = arg->f34;
     } else {
-        r5 = arg->fA;
+        a = arg->f8;
+        obj = arg->f34;
     }
-
-    p = D_08FB3B88;
-    idx = 0;
-    while (p->v < r5) {
-        p++;
-        idx++;
-        if (idx > 12) { idx = 12; break; }
+    tbl = D_08FB3B88;
+    for (i = 0; i <= 12; i++)
+        if (tbl[i].v >= a) {
+            idx = i;
+            goto found1;
+        }
+    idx = 12;
+found1:
+    a = tbl[idx].v;
+    if (arg->fA == 0xFFFF) {
+        b = a;
+        if (obj->f1A != 0)
+            b = obj->f1A;
+    } else {
+        b = arg->fA;
     }
-    r5 = D_08FB3B88[idx].v;
-
-    if (obj == (struct Obj368 *)0x08FB3BBC) r6 = r5;
-    if (r5 != r6) sp0 = 1;
-
-    fe = arg->fE;
-    sp4 = arg->f30;
-    if (arg->f10 == 0xFFFF) r3 = obj->f1C;
-    else r3 = (u8)arg->f10;
-    if (sp4 == 0) { r3 = 0; arg->f10 = 0; }
-
-    r4 = (r3 + 4) & ~3;
-    r4 += 0x8C;
-    r4 += r3 * 0x50;
-    if (fe & 0x40) r4 += 0x7A4;
-    r4 += 8;
-    if (sp0) r4 += 8;
-    r4 += (sub_08000254((r5 < r6 ? r6 : r5) * 0x3E8, 0xE94F) + 4) * 2;
-    r4 += sub_08000254(r6 * 0x3E8, 0xE94F) * 2;
-    if (sp0) r4 += sub_08000254(r5 * 0x3E8, 0xE94F) * 2;
-
-    if (!(fe & 0x10) && obj->fC4 != 0) {
+    for (i = 0; i <= 12; i++)
+        if (tbl[i].v >= b) {
+            idx = i;
+            goto found2;
+        }
+    idx = 12;
+found2:
+    b = tbl[idx].v;
+    if (obj == (struct Obj368 *)0x08FB3BBC)
+        a = b;
+    if (b != a)
+        two = 1;
+    if (arg->f10 == 0xFFFF)
+        n = obj->f1C;
+    else
+        n = arg->f10;
+    if (arg->f30 == 0) {
+        n = 0;
+        arg->f10 = 0;
+    }
+    flags = arg->fE;
+    size = size + 0x8C + ((n + 4) & ~3);
+    size += n * 0x50;
+    if (flags & 0x40)
+        size += 0x7A4;
+    size += 8;
+    if (two)
+        size += 8;
+    m = b;
+    if (b < a)
+        m = a;
+    size += (sub_08000254(m * 1000, 0xE94F) + 4) * 2;
+    size += sub_08000254(a * 1000, 0xE94F) * 2;
+    if (two)
+        size += sub_08000254(b * 1000, 0xE94F) * 2;
+    if (!(flags & 0x10) && obj->fC4 != 0) {
         v = obj->fC0;
-        r4 += 0x4C + obj->fC4 * 0x48;
+        size += 0x4C;
+        size += obj->fC4 * 0x48;
     } else {
         v = obj->fC0;
     }
     if (v != 0) {
-        r4 += sub_08000254(v * r6, 1000) * 2;
-        r4 += 4;
-        r4 &= ~3;
-        r4 += D_0803AE28 - D_0803AD2C;
+        size += sub_08000254(v * a, 1000) * 2;
+        size = (size + 4) & ~3;
+        size += D_0803AE28 - (u8 *)sub_0803AD2C;
     }
-    if (fe & 4) r4 += D_0803AD2C - D_0803AC60;
-    r4 += D_0803AC60 - D_0803AB40;
-    r4 += D_0803AEB0 - D_0803AE3C;
-    r4 += D_0803AF68 - D_0803AEB0;
-    r4 += 0x4C + obj->f0 * 0x48;
-    arg->f4 = r4;
-    return r4;
+    if (flags & 4)
+        size += D_0803AD2C - (u8 *)sub_0803AC60;
+    size += D_0803AC60 - (u8 *)sub_0803AB40;
+    size += D_0803AEB0 - (u8 *)sub_0803AE3C;
+    size += (u8 *)sub_0803AF68 - (u8 *)sub_0803AEB0;
+    size += 0x4C;
+    size += obj->f0 * 0x48;
+    arg->f4 = size;
 }

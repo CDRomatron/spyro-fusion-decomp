@@ -10,16 +10,14 @@ void sub_08F928B8(u8 *o) {
     u8 b[0x58];
     s32 *t;
     u32 uw, uh;
-    s32 hw, hh, qw, qh, res;
+    s32 qw, qh, res;
     void *p;
     *(s32 *)(o + 0x100) = *(s32 *)(o + 0x100) - 1;
     if (*(s32 *)(o + 0x100) <= 0) {
         t = (s32 *)(o + 0x1C);
         uw = (u32)t[2];
         uh = (u32)t[3];
-        hw = (s32)(uw + (uw >> 31)) >> 1;
-        hh = (s32)(uh + (uh >> 31)) >> 1;
-        *(Pt *)(b + 0x50) = (Pt){ t[0] + hw, t[1] + hh };
+        *(Pt *)(b + 0x50) = (Pt){ t[0] + ((s32)(uw + (uw >> 31)) >> 1), t[1] + ((s32)(uh + (uh >> 31)) >> 1) };
         qw = (s32)uw / 4;
         qh = (s32)uh / 4;
         *(Pt *)(b + 0x28) = *(Pt *)(b + 0x50);

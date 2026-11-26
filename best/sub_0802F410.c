@@ -10,9 +10,13 @@ static inline void Apply(Vec2 *v, s32 *rect, s32 dx, s32 dy, s32 slope, s32 off)
     }
 }
 
-Vec2 sub_0802F410(void *self, Vec2 *pos, s32 *rect, s32 slope, s32 off) {
+Vec2 *sub_0802F410(Vec2 *out, void *self, Vec2 *pos, s32 *rect, s32 slope, s32 off) {
     Vec2 v;
+    s32 dy, dx;
     v = *pos;
-    Apply(&v, rect, pos->x - (rect[0] << 8), pos->y - (rect[1] << 8), slope, off);
-    return v;
+    dy = pos->y - (rect[1] << 8);
+    dx = pos->x - (rect[0] << 8);
+    Apply(&v, rect, dx, dy, slope, off);
+    *out = v;
+    return out;
 }

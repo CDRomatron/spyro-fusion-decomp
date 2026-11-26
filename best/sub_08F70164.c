@@ -1,61 +1,39 @@
+typedef struct { s16 x; s16 y; u8 shape; u8 pad[3]; } Part;
+typedef struct { Part *parts; u8 pad4[0xC]; u8 count; u8 pad11[7]; } Frame;
+typedef struct { u8 pad0[4]; Frame *frames; } FrameSet;
+typedef struct { FrameSet *set; u16 *idxs; } AnimDef;
+typedef struct { u8 pad0[8]; AnimDef *def; s32 idx; u8 pad10[0x18]; u8 flipX; u8 flipY; u8 pad2a[6]; s32 attr0; u16 attr2; } SprObj;
+typedef struct { s32 x; s32 y; } Pos;
+typedef struct { s32 w; s32 h; } Size;
 void sub_08F6C05C(s32, s32);
-extern s32 D_0200E69C[];
+extern Size D_0200E69C[];
 extern s32 D_0200E6FC[];
+static inline s32 Place(u8 flip, s32 base, s32 size, s16 *off) { if (flip) return base - *off - size; return base + *off; }
 
-u32 sub_08F70164(u8 *o, s32 *a1, s32 a2, s32 a3)
+u32 sub_08F70164(SprObj *o, Pos * volatile pos, volatile s32 tile, volatile s32 pal)
 {
-    vs32 sp0, sp4, sp8, spC, sp10, sp14, sp18, sp1C;
+    volatile u32 total = 0;
+    Frame *fr = &o->def->set->frames[o->def->idxs[o->idx]];
     u32 i;
-    s32 j, r5, r4, v, t0, t1, t2;
-    u8 *base;
-    u8 *p8;
-    u8 *p0;
-    s32 *ent;
-    s32 *info;
-    s32 f29, f28;
 
-    sp0 = (s32)a1;
-    sp4 = a2;
-    sp8 = a3;
-    spC = 0;
-    base = *(u8 **)(o + 8);
-    p8 = *(u8 **)(base + 4);
-    p0 = *(u8 **)base;
-    t0 = *(s32 *)(o + 0xC) * 2;
-    t1 = *(u16 *)(p8 + t0);
-    t2 = t1 * 3 * 8;
-    sp10 = *(s32 *)(p0 + 4) + t2;
-    i = 0;
-    if (spC < (u32)*(u8 *)(sp10 + 0x10)) {
-        do {
-            t0 = i * 8;
-            ent = (s32 *)(*(s32 *)sp10 + t0);
-            j = *(u8 *)(ent + 4);
-            t1 = j * 8;
-            info = &D_0200E69C[t1 / 4];
-            sp18 = info[1];
-            sp14 = j * 4;
-            sp1C = i + 1;
-            f29 = *(u8 *)(o + 0x29);
-            if (f29 != 0)
-                r5 = a1[1] - *(s16 *)(ent + 2) - sp18;
-            else
-                r5 = a1[1] + *(s16 *)(ent + 2);
-            if (r5 + sp18 > 0 && r5 <= 0x9F) {
-                f28 = *(u8 *)(o + 0x28);
-                if (f28 != 0)
-                    r4 = a1[0] - *(s16 *)(ent + 0) - info[0];
-                else
-                    r4 = a1[0] + *(s16 *)(ent + 0);
-                if (r4 + info[0] > 0 && r4 <= 0xEF) {
-                    t2 = *(s32 *)(o + 0x30) | (r5 & 0xFF) | ((j << 0xC) & 0xC000) | ((r4 << 0x10) & 0x01FF0000) | (j << 0x1E);
-                    t1 = *(u16 *)(o + 0x34) | ((sp8 << 0xC) & 0xF000) | (sp4 + spC);
-                    sub_08F6C05C(t2, t1);
-                }
+    for (i = 0; i < fr->count; i++) {
+        Part *parts = fr->parts;
+        u32 shape = parts[i].shape;
+        Size *sz = &D_0200E69C[shape];
+        volatile s32 h = sz->h;
+        volatile s32 sh4 = shape * 4;
+        volatile u32 next = i + 1;
+        s32 x, y;
+
+        y = Place(o->flipY, pos->y, h, &parts[i].y);
+        if (y > -h && y <= 0x9F) {
+            x = Place(o->flipX, pos->x, sz->w, &parts[i].x);
+            if (x > -sz->w && x <= 0xEF) {
+                sub_08F6C05C(o->attr0 | (y & 0xFF) | ((shape << 12) & 0xC000) | ((x << 16) & 0x1FF0000) | (shape << 30),
+                             o->attr2 | ((pal << 12) & 0xF000) | (tile + total));
             }
-            spC += *(s32 *)((u8 *)D_0200E6FC + sp14);
-            i = sp1C;
-        } while (i < (u32)*(u8 *)(sp10 + 0x10));
+        }
+        total += *(s32 *)((u8 *)D_0200E6FC + sh4);
     }
-    return spC;
+    return total;
 }

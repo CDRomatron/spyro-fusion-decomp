@@ -1,82 +1,27 @@
-
-void sub_08001A3C(u8 *o) {
-    s32 v = 0;
-    s32 n, i, r0, min, rem, lim, x;
-    s32 *p, *q, *dst;
-
-    dst = (s32 *)(o + 0x2C);
-    *(s32 *)(o + 0x38) = v;
-    *(s32 *)(o + 0x34) = v;
-    *(s32 *)(o + 0x30) = v;
-    *(s32 *)(o + 0x2C) = v;
-    v = -1;
-    n = *(s32 *)(o + 0x44);
-    r0 = 0;
-    if (n > 1) {
-        i = 0;
-        if (i >= n) goto after_check;
-        lim = n;
-        p = (s32 *)(o + 0x1C);
-        x = n & 3;
-        if (n <= 0) goto L1;
-        if (x == 0) goto L0;
-        if (x <= 1) goto L1;
-        if (x <= 2) goto L2;
-L3:
-        if (*p++ != v) goto fail;
-        i++;
-L2:
-        if (*p++ != v) goto fail;
-        i++;
-L1:
-        if (*p++ != v) goto fail;
-        i++;
-L0:
-        while (i < lim) {
-            if (p[0] != v) goto fail;
-            if (p[1] != v) goto fail;
-            if (p[2] != v) goto fail;
-            if (p[3] != v) goto fail;
-            p += 4;
-            i += 4;
-        }
-        goto after_check;
-fail:
-        r0 = 1;
-    }
-after_check:
-    if (r0 == 0) return;
-
-    min = *(s32 *)(o + 0x0C);
-    q = (s32 *)(o + 0x10);
-    if (n > 1) {
-        rem = n - 1;
-        if (((-rem) & 3) == 0) goto M0;
-        if (((-rem) & 3) >= 3) goto M3;
-        if (((-rem) & 3) >= 2) goto M2;
-M1:
-        if (*q > min) min = *q;
-        q++; rem--;
-M2:
-        if (*q > min) min = *q;
-        q++; rem--;
-M3:
-        if (*q > min) min = *q;
-        q++; rem--;
-M0:
-        while (rem > 0) {
-            if (*q > min) min = *q;
-            q++; rem--;
-            if (*q > min) min = *q;
-            q++; rem--;
-            if (*q > min) min = *q;
-            q++; rem--;
-            if (*q > min) min = *q;
-            q++; rem--;
+typedef struct { u8 pad[0xC]; s32 val[4]; s32 id[4]; s32 out[4]; u8 pad3C[8]; s32 n; } Obj;
+static inline s32 HasEntries(Obj *o, s32 none) {
+    s32 i;
+    if (o->n > 1) {
+        for (i = 0; i < o->n; i++) {
+            if (o->id[i] != none) return 1;
         }
     }
-    q = (s32 *)(o + 0x0C);
-    for (i = 0; i < *(s32 *)(o + 0x44); i++) {
-        *dst++ = *q++ - min;
+    return 0;
+}
+void sub_08001A3C(Obj *o) {
+    s32 n, i, min;
+    s32 z = 0;
+    s32 *out = o->out;
+    o->out[3] = z;
+    o->out[2] = z;
+    o->out[1] = z;
+    o->out[0] = z;
+    n = o->n;
+    if (HasEntries(o, z - 1)) {
+        min = o->val[0];
+        for (i = 1; i < n; i++) {
+            if (min > o->val[i]) min = o->val[i];
+        }
+        for (i = 0; i < o->n; i++) out[i] = o->val[i] - min;
     }
 }
