@@ -1,32 +1,34 @@
-typedef struct { s32 x, y, z; } Vec3i;
-typedef struct { s32 x, y, w, h; } Rect;
-s32 sub_0802F31C(s32, Rect *, void *, s32);
-void sub_0800CFB4(u8 *, void *);
-void *sub_0803BC14(void *, const void *, u32);
-void *sub_0803BCFC(void *, s32, u32);
+typedef struct { s32 v[4]; } Out4;
+s32 sub_0802F31C(s32, void *, void *, s32);
+void sub_0800CFB4(void *, void *);
+void sub_0803BCFC(void *, s32, s32);
+void sub_0803BC14(void *, void *, s32);
 
-static inline void ToPixels(Rect *out, s32 x, s32 y, s32 w, s32 h)
+static inline void ToTiles(Out4 *out, s32 *src)
 {
-    Rect r;
-    Rect d;
-    r.x = x;
-    r.y = y;
-    r.w = w;
-    r.h = h;
-    sub_0803BCFC(&d, 0, sizeof(Rect));
-    d.x = r.x >> 8;
-    d.y = r.y >> 8;
-    d.w = (r.x + r.w) >> 8;
-    d.h = (r.y + r.h) >> 8;
-    sub_0803BC14(out, &d, sizeof(Rect));
+    Out4 d;
+    sub_0803BCFC(&d, 0, 0x10);
+    d.v[0] = src[0] >> 8;
+    d.v[1] = src[1] >> 8;
+    d.v[2] = (src[0] + src[2]) >> 8;
+    d.v[3] = (src[1] + src[3]) >> 8;
+    sub_0803BC14(out, &d, 0x10);
 }
 
-void sub_0800CCF8(u8 *o, Vec3i *a, s32 h)
+void sub_0800CCF8(u8 *o, s32 *src, s32 h)
 {
-    Rect p, t;
-    Rect *pt = &t;
-    ToPixels(pt, a->x, a->y, a->z, h);
-    p = *pt;
-    *(s32 *)(o + 0xA4) = sub_0802F31C(5, &p, o + 0x14, 0);
+    Out4 out, v, r;
+    Out4 *pr;
+    s32 a = src[0];
+    s32 b = src[1];
+    s32 c = src[2];
+    *(s32 *)((u8 *)&v + 0) = a;
+    *(s32 *)((u8 *)&v + 4) = b;
+    *(s32 *)((u8 *)&v + 8) = c;
+    *(s32 *)((u8 *)&v + 12) = h;
+    pr = &r;
+    ToTiles(pr, (s32 *)&v);
+    out = *pr;
+    *(s32 *)(o + 0xA4) = sub_0802F31C(5, &out, o + 0x14, 0);
     sub_0800CFB4(o, o + 0x14);
 }

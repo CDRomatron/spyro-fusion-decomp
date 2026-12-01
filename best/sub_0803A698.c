@@ -16,19 +16,19 @@ extern s32 D_08FB400C[];
 
 s32 sub_0803A698(Trk *t, Chan *c, Prog *p, u8 a3)
 {
-    s32 sp0;
+    volatile s32 sp0;
+    Mix st;
+    s32 freq;
     s32 pos;
-    register s32 freq;
-    register Smp *smp;
+    Smp *smp;
     Inst *inst;
     s32 n;
     GObj *g;
     u32 vol;
     long sh;
     unsigned long flag;
-    Mix st;
-    Mix *m;
-    register u8 f06;
+    u8 f06;
+    s32 off;
 
     inst = t->inst;
     if (inst == (int)NULL || t->pitch == -0x7530 || t->idx > 3)
@@ -50,58 +50,60 @@ s32 sub_0803A698(Trk *t, Chan *c, Prog *p, u8 a3)
     if (n > 0xD7F) {
         freq = D_08FB400C[n - 0xD80] * 2;
     } else {
+        s32 *tab;
         n -= 0xC00;
-        for (sh = 0; n < 0; sh++)
+        sh = 0;
+        tab = D_08FB400C;
+        for (; n < 0; sh++)
             n += 0x180;
-        freq = D_08FB400C[n] >> sh;
+        freq = tab[n] >> sh;
     }
-    vol = (((((t->vA * t->vB) >> 8) * t->vC >> 8) * t->f14 >> 8) * c->vol) >> 8;
-    m = &st;
+    vol = (((((t->vA * t->vB) >> 8) * t->f14 >> 8) * t->vC >> 8) * c->vol) >> 8;
+    off = a3 * 4;
     if (!a3)
         vol = (p->vol * vol) >> 8;
     g = GOBJ;
     vol >>= g->f58;
     g->f76 += vol << g->f58;
-    sp0 = ((s32 (*)(s32, s32, s32))0x0803AE28)(freq, g->f40[a3], a3 * 4);
+    sp0 = ((s32 (*)(s32, s32, s32))0x0803AE28)(freq, *(s32 *)((u8 *)g->f40 + off), off);
     flag = 0;
     if (t->inst->zones[t->idx].noLoop == 0 && t->inst->zones[t->idx].loopStart < t->inst->zones[t->idx].loopEnd)
         flag = 1;
     pos = smp->f4 << 11;
     g = GOBJ;
-    m->f4 = g->f38;
-    m->f8 = g->f2C->f4;
-    m->vol = vol;
-    m->f18 = sp0;
+    st.f4 = g->f38;
+    st.f8 = g->f2C->f4;
+    st.vol = vol;
+    st.f18 = sp0;
     if (flag) {
         s32 e = t->inst->zones[t->idx].loopEnd;
         pos = e << 11;
-        m->f10 = (e - t->inst->zones[t->idx].loopStart) << 11;
+        st.f10 = (e - t->inst->zones[t->idx].loopStart) << 11;
     }
     f06 = t->f06;
     if (f06) {
-        s32 l = t->inst->zones[t->idx].f10;
-        pos = (t->f3C + l) << 11;
-        m->f10 = l << 11;
+        pos = (t->f3C + t->inst->zones[t->idx].f10) << 11;
+        st.f10 = t->inst->zones[t->idx].f10 << 11;
     }
     st.start = smp->start + (pos >> 11);
-    m->fC = t->pos - pos;
+    st.fC = t->pos - pos;
     if (!flag && !f06) {
-        s32 *tab = (s32 *)smp->start;
-        m->f10 = (st.start - tab[(st.start - tab[0]) >> 20]) << 11;
+        s32 *tab = (s32 *)p->smp->start;
+        st.f10 = (st.start - tab[(st.start - tab[0]) >> 20]) << 11;
     }
     if (!f06 && flag && t->inst->zones[t->idx].pingpong) {
-        m->f18 *= t->dir;
-        g->f64(m);
-        if (m->f18 < 0) {
+        st.f18 *= t->dir;
+        GOBJ->f64(&st);
+        if (st.f18 < 0) {
             t->dir = -1;
-            t->pos = m->fC + (unsigned short)pos - m->f10;
+            t->pos = st.fC + pos - st.f10;
         } else {
             t->dir = 1;
-            t->pos = m->fC + pos;
+            t->pos = st.fC + pos;
         }
     } else {
-        t->pos = m->fC + pos;
-        g->f60(m);
+        GOBJ->f60(&st);
+        t->pos = st.fC + pos;
         if (t->pos < 0) {
             t->pitch = 0x8AD0;
             t->f1E = 0;

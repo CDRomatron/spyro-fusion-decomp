@@ -1,23 +1,19 @@
-static inline s32 *ClampYLo(s32 *p, u8 *o) {
-    s32 v = *p;
-    s32 *w = (s32 *)(o + 0x1F4);
-    s32 t = *w - 0x2800;
-    if (v < t) *p = t;
-    return w;
-}
-
 void sub_08029D74(u8 *o) {
-    s32 *x = (s32 *)(o + 0x178);
+    s32 *x;
     s32 *z;
     s32 *y;
     s32 *w;
-    s32 v1, t1, v2, t2, v4, t4;
+    vs32 *y2;
+    s32 v1, v2, v3, v4;
+    s32 t1, t2, t3, t4;
+    s32 q;
+    x = (s32 *)(o + 0x178);
     v1 = *x;
     z = (s32 *)(o + 0x1F0);
     t1 = *z - 0x3000;
     if (v1 < t1) {
-        s32 *yy = (s32 *)(o + 0x17C);
-        s32 q = *yy;
+        vs32 *yy = (vs32 *)(o + 0x17C);
+        q = *yy;
         *x = t1;
         *yy = q;
     }
@@ -25,11 +21,15 @@ void sub_08029D74(u8 *o) {
     t2 = *z + 0x3000;
     y = (s32 *)(o + 0x17C);
     if (v2 > t2) {
-        s32 q = *y;
+        q = *y;
         *x = t2;
         *y = q;
     }
-    w = ClampYLo(y, o);
+    y2 = (vs32 *)(o + 0x17C);
+    v3 = *y2;
+    w = (s32 *)(o + 0x1F4);
+    t3 = *w - 0x2800;
+    if (v3 < t3) *y2 = t3;
     v4 = *y;
     t4 = *w + 0x1000;
     if (v4 > t4) *y = t4;

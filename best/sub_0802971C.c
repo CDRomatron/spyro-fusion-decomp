@@ -2,9 +2,8 @@ struct VtEntry97 { s16 delta; s16 idx; void (*fn)(void *, s32); };
 struct VObj97 { struct VtEntry97 *vt; };
 extern u8 D_02004F78[];
 void sub_0800027C(void *, s32, void *);
-void sub_08014848(void) __attribute__((noreturn));
+void sub_08014848(s32) __attribute__((noreturn));
 s32 sub_08014F20(void);
-
 void sub_0802971C(u8 *o, s32 arg1) {
     struct VObj97 *v;
     *(void **)o = D_02004F78;
@@ -29,5 +28,5 @@ void sub_0802971C(u8 *o, s32 arg1) {
         sub_0800027C((u8 *)v + vt[1].delta, 3, vt[1].fn);
     }
     sub_08014F20();
-    sub_08014848();
+    sub_08014848(arg1);
 }

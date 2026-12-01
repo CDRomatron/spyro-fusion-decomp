@@ -1,6 +1,6 @@
 extern s32 D_02006998;
 extern u16 sub_0803B030(u16, u16 *);
-extern u16 sub_0803B2AC(u16, u16 *, s32);
+extern u16 sub_0803B2AC(u16, u16 *, s32, s32);
 
 s32 sub_0800A858(u16 *cur) {
     s32 count = 0;
@@ -14,15 +14,16 @@ s32 sub_0800A858(u16 *cur) {
 loop:
     res = sub_0803B030((u16)count, buf);
     i = 0;
-    next_count = count + 1;
     next = cur + 4;
+    count++;
+    next_count = count;
     goto test;
 inc:
     i++;
 test:
     if (i > 3) goto after;
     if (buf[i] == cur[i]) goto inc;
-    res |= sub_0803B2AC((u16)count, cur, (s32)next);
+    res |= sub_0803B2AC((u16)count, cur, i, (s32)next);
 after:
     cur = next;
     count = next_count;

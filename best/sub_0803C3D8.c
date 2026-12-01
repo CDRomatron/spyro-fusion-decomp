@@ -1,17 +1,13 @@
-typedef struct 
-{
-  s32 a;
-  u32 key;
-} SortItem;
+typedef struct { s32 a; u32 key; } SortItem;
 void sub_0803C360(SortItem **first, SortItem **last, int z);
 void sub_0803C3D8(SortItem **first, SortItem **last)
 {
+  short less;
   SortItem **i;
   SortItem **plast;
   SortItem **next;
   SortItem *val;
   SortItem *tmp;
-  short less;
   u32 ka;
   u32 kb;
   if ((last - first) > 16)

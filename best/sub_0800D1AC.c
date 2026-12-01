@@ -1,160 +1,162 @@
-struct V4 { s32 a, b, c, d; };
-extern s32 sub_0800D96C(void *, void **, s32 *);
-extern s32 sub_0800D9D4(void *, void **, s32 *);
-extern s32 sub_0800DA3C(void *, void **, s32 *);
-extern s32 sub_0800DA98(void *, void **, s32 *);
-extern s32 sub_0802EF90(void *);
-extern void sub_0802F4C8(s32 *, void **, s32 *, s32);
-extern void sub_0803BC14(void *, s32 *, s32);
+typedef struct Rect { s32 x, y, w, h; } Rect;
+typedef struct Vec { s32 x, y; } Vec;
+typedef struct Thing { u8 pad[0x10]; s32 type; Vec *delta; } Thing;
+typedef struct Ent { Thing *obj; s32 pad; } Ent;
+typedef struct Size { u8 pad[4]; u8 w, h; u8 pad6[2]; } Size;
+typedef struct Col {
+    u8 pad0[0xB8];
+    Ent ents[16];
+    u8 hit[16];
+    s32 count;
+    s32 cnt14C, cnt150, cnt154, cnt158;
+    u8 pad15C[0x14];
+    Size size;
+    Vec pos;
+    u8 pad180[0x10];
+    Rect area;
+} Col;
+
 extern void sub_0803BCFC(void *, s32, s32);
+extern void sub_0803BC14(void *, void *, s32);
+extern u8 sub_0802EF90(Rect *);
+extern void sub_0802F4C8(Vec *, Ent *, Vec *, s32);
+extern u8 sub_0800D96C(Col *, Ent *, Vec *);
+extern u8 sub_0800D9D4(Col *, Ent *, Vec *);
+extern u8 sub_0800DA3C(Col *, Ent *, Vec *);
+extern u8 sub_0800DA98(Col *, Ent *, Vec *);
 
-void sub_0800D1AC(u8 *a) {
-    s32 sp0, sp4, sp8, spC;
-    s32 sp10[4];
-    s32 sp20, sp24, sp28, sp2C;
-    s32 sp30[4], sp40[4];
-    s32 sp50[2], sp58[2], sp60[2], sp68[2], sp70[2], sp78[2], sp80[2], sp88[2];
-    void *sp90;
-    u32 r4, r1_2;
-    s32 t2, t3;
+static inline Rect Conv(Rect *r)
+{
+    Rect t;
+    Rect res;
+    sub_0803BCFC(&t, 0, sizeof(Rect));
+    t.x = r->x >> 8;
+    t.y = r->y >> 8;
+    t.w = (r->x + r->w) >> 8;
+    t.h = (r->y + r->h) >> 8;
+    sub_0803BC14(&res, &t, sizeof(Rect));
+    return res;
+}
+
+static inline Rect ToTile(s32 x, s32 y, s32 w, s32 h)
+{
+    Rect r;
+    r.x = x; r.y = y; r.w = w; r.h = h;
+    return Conv(&r);
+}
+
+void sub_0800D1AC(Col *o)
+{
+    Rect box;
+    Rect tile;
+    s32 d;
     s32 i;
-    void **p;
-    void **q;
-    u8 *bb = (u8 *)(a + 0x170);
-    s32 *w = (s32 *)(a + 0x178);
+    Rect *area;
 
-    sp0 = w[0] - (((u32)bb[4] << 8) >> 1);
-    r4 = (u32)bb[4] << 8;
-    sp4 = w[1] - (((u32)bb[5] << 8) >> 1);
-    r1_2 = (u32)bb[5] << 8;
-    sp8 = r4;
-    spC = r1_2;
+    {
+        s32 x, y;
+        u32 w, h;
+        Size *s;
+        x = o->pos.x;
+        s = &o->size;
+        w = s->w << 8;
+        x -= w / 2;
+        y = o->pos.y;
+        h = s->h << 8;
+        y -= h / 2;
+        box.x = x; box.y = y; box.w = w; box.h = h;
+    }
 
-    t2 = *(s32 *)(a + 0x194) - sp4;
-    if (t2 > 0) {
-        sp20 = sp0; sp24 = sp4; sp28 = sp8; sp2C = t2;
-        sub_0803BCFC(sp40, 0, 0x10);
-        sp40[0] = sp20 >> 8; sp40[1] = sp24 >> 8;
-        sp40[2] = (sp20 + sp28) >> 8; sp40[3] = (sp24 + sp2C) >> 8;
-        sub_0803BC14(sp30, sp40, 0x10);
-        *(struct V4 *)sp10 = *(struct V4 *)sp30;
-        i = 0;
-        if (*(s32 *)(a + 0x148) > 0) {
-            p = (void **)(a + 0xB8);
-            do {
-                if (*(s32 *)((u8 *)*p + 0x10) == 5 && (u8)sub_0802EF90(sp10) != 0) {
-                    sp50[0] = w[0];
-                    sp50[1] = w[1];
-                    sub_0802F4C8(sp58, p, sp50, 0);
-                    if ((u8)sub_0800DA3C(a, p, sp58) != 0) {
-                        sp50[1] = sp58[1] + 0x100 + (bb[5] << 7);
-                        *(u8 *)(a + 0x138 + i) = 1;
-                        *(s32 *)(a + 0x158) += 1;
-                    }
-                    w[0] = sp50[0];
-                    w[1] = sp50[1];
+    {
+        Rect *a = &o->area;
+        d = a->y - box.y;
+    }
+    if (d > 0) {
+        tile = ToTile(box.x, box.y, box.w, d);
+        for (i = 0; i < o->count; i++) {
+            Ent *e = &o->ents[i];
+            if (e->obj->type == 5 && sub_0802EF90(&tile)) {
+                Vec out;
+                Vec v;
+                v = o->pos;
+                sub_0802F4C8(&out, e, &v, 0);
+                if (sub_0800DA3C(o, e, &out)) {
+                    Size *s = &o->size;
+                    v.y = out.y + 0x100 + (s->h << 7);
+                    o->hit[i] = 1;
+                    o->cnt158++;
                 }
-                p += 1;
-                i++;
-            } while (i < *(s32 *)(a + 0x148));
+                o->pos.x = v.x;
+                o->pos.y = v.y;
+            }
         }
     }
-    sp90 = a + 0x190;
-    t3 = *(s32 *)(a + 0x194) + *(s32 *)(a + 0x19C);
-    t2 = (sp4 + spC) - t3;
-    if (t2 > 0) {
-        sp20 = sp0; sp24 = t3; sp28 = sp8; sp2C = t2;
-        sub_0803BCFC(sp40, 0, 0x10);
-        sp40[0] = sp20 >> 8; sp40[1] = sp24 >> 8;
-        sp40[2] = (sp20 + sp28) >> 8; sp40[3] = (sp24 + sp2C) >> 8;
-        sub_0803BC14(sp30, sp40, 0x10);
-        *(struct V4 *)sp10 = *(struct V4 *)sp30;
-        i = 0;
-        if (*(s32 *)(a + 0x148) > 0) {
-            p = (void **)(a + 0xB8);
-            q = p;
-            do {
-                if (*(s32 *)((u8 *)*q + 0x10) == 3 && (u8)sub_0802EF90(sp10) != 0) {
-                    sp60[0] = w[0];
-                    sp60[1] = w[1];
-                    sub_0802F4C8(sp68, p, sp60, 0);
-                    if ((u8)sub_0800DA98(a, p, sp68) != 0) {
-                        sp60[1] = sp68[1] - 0x100 - (bb[5] << 7);
-                        *(u8 *)(a + 0x138 + i) = 1;
-                        *(s32 *)(a + 0x14C) += 1;
-                        {
-                            s32 *v = *(s32 **)((u8 *)*q + 0x14);
-                            sp60[0] += v[0];
-                            sp60[1] += v[1];
-                        }
-                    }
-                    w[0] = sp60[0];
-                    w[1] = sp60[1];
+    area = &o->area;
+    d = (box.y + box.h) - (area->y + area->h);
+    if (d > 0) {
+        tile = ToTile(box.x, area->y + area->h, box.w, d);
+        for (i = 0; i < o->count; i++) {
+            Ent *e = &o->ents[i];
+            if (e->obj->type == 3 && sub_0802EF90(&tile)) {
+                Vec out;
+                Vec v;
+                v = o->pos;
+                sub_0802F4C8(&out, e, &v, 0);
+                if (sub_0800DA98(o, e, &out)) {
+                    Vec *dv;
+                    Size *s = &o->size;
+                    v.y = out.y - 0x100 - (s->h << 7);
+                    o->hit[i] = 1;
+                    o->cnt14C++;
+                    dv = e->obj->delta;
+                    v.x += dv->x;
+                    v.y += dv->y;
                 }
-                q += 1;
-                p += 1;
-                i++;
-            } while (i < *(s32 *)(a + 0x148));
+                o->pos.x = v.x;
+                o->pos.y = v.y;
+            }
         }
     }
-    t2 = *(s32 *)(sp90) - sp0;
-    if (t2 > 0) {
-        sp20 = sp0; sp24 = sp4; sp28 = t2; sp2C = spC;
-        sub_0803BCFC(sp40, 0, 0x10);
-        sp40[0] = sp20 >> 8; sp40[1] = sp24 >> 8;
-        sp40[2] = (sp20 + sp28) >> 8; sp40[3] = (sp24 + sp2C) >> 8;
-        sub_0803BC14(sp30, sp40, 0x10);
-        *(struct V4 *)sp10 = *(struct V4 *)sp30;
-        i = 0;
-        if (*(s32 *)(a + 0x148) > 0) {
-            p = (void **)(a + 0xB8);
-            do {
-                t3 = *(s32 *)((u8 *)*p + 0x10);
-                if (t3 == 1 && (u8)sub_0802EF90(sp10) != 0) {
-                    sp70[0] = w[0];
-                    sp70[1] = w[1];
-                    sub_0802F4C8(sp78, p, sp70, 1);
-                    if ((u8)sub_0800D96C(a, p, sp78) != 0) {
-                        sp70[0] = sp78[0] + 0x100 + (bb[4] << 7);
-                        *(u8 *)(a + 0x138 + i) = (u8)t3;
-                        *(s32 *)(a + 0x150) += 1;
-                    }
-                    w[0] = sp70[0];
-                    w[1] = sp70[1];
+    d = area->x - box.x;
+    if (d > 0) {
+        tile = ToTile(box.x, box.y, d, box.h);
+        for (i = 0; i < o->count; i++) {
+            Ent *e = &o->ents[i];
+            if (e->obj->type == 1 && sub_0802EF90(&tile)) {
+                Vec out;
+                Vec v;
+                v = o->pos;
+                sub_0802F4C8(&out, e, &v, 1);
+                if (sub_0800D96C(o, e, &out)) {
+                    Size *s = &o->size;
+                    v.x = out.x + 0x100 + (s->w << 7);
+                    o->hit[i] = 1;
+                    o->cnt150++;
                 }
-                p += 1;
-                i++;
-            } while (i < *(s32 *)(a + 0x148));
+                o->pos.x = v.x;
+                o->pos.y = v.y;
+            }
         }
     }
-    t3 = *(s32 *)(sp90) + *(s32 *)((u8 *)sp90 + 8);
-    t2 = (sp0 + sp8) - t3;
-    if (t2 > 0) {
-        sp20 = t3; sp24 = sp4; sp28 = t2; sp2C = spC;
-        sub_0803BCFC(sp40, 0, 0x10);
-        sp40[0] = sp20 >> 8; sp40[1] = sp24 >> 8;
-        sp40[2] = (sp20 + sp28) >> 8; sp40[3] = (sp24 + sp2C) >> 8;
-        sub_0803BC14(sp30, sp40, 0x10);
-        *(struct V4 *)sp10 = *(struct V4 *)sp30;
-        i = 0;
-        if (*(s32 *)(a + 0x148) > 0) {
-            p = (void **)(a + 0xB8);
-            do {
-                if (*(s32 *)((u8 *)*p + 0x10) == 2 && (u8)sub_0802EF90(sp10) != 0) {
-                    sp80[0] = w[0];
-                    sp80[1] = w[1];
-                    sub_0802F4C8(sp88, p, sp80, 1);
-                    if ((u8)sub_0800D9D4(a, p, sp88) != 0) {
-                        sp80[0] = sp88[0] - 0x100 - (bb[4] << 7);
-                        *(u8 *)(a + 0x138 + i) = 1;
-                        *(s32 *)(a + 0x154) += 1;
-                    }
-                    w[0] = sp80[0];
-                    w[1] = sp80[1];
+    d = (box.x + box.w) - (area->x + area->w);
+    if (d > 0) {
+        tile = ToTile(area->x + area->w, box.y, d, box.h);
+        for (i = 0; i < o->count; i++) {
+            Ent *e = &o->ents[i];
+            if (e->obj->type == 2 && sub_0802EF90(&tile)) {
+                Vec out;
+                Vec v;
+                v = o->pos;
+                sub_0802F4C8(&out, e, &v, 1);
+                if (sub_0800D9D4(o, e, &out)) {
+                    Size *s = &o->size;
+                    v.x = out.x - 0x100 - (s->w << 7);
+                    o->hit[i] = 1;
+                    o->cnt154++;
                 }
-                p += 1;
-                i++;
-            } while (i < *(s32 *)(a + 0x148));
+                o->pos.x = v.x;
+                o->pos.y = v.y;
+            }
         }
     }
 }

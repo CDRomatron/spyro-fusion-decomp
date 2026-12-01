@@ -21,6 +21,9 @@ extern u8 *D_02006950;
 extern Tri D_0805E338;
 extern u8 D_082D1C34[];
 extern u8 D_082D1C4C[];
+static inline void Init(void *o, s32 a1, s32 a2, s32 a3, u8 b4, u8 b5) {
+    sub_0801C5A0(o, a1, a2, a3, (Byte1){b4}, (Byte1){b5}, (Byte1){1});
+}
 void *sub_0801E850(u8 *arg0, s32 a1, s32 a2, s32 a3, Byte1 arg4, Byte1 arg5)
 {
     Tri spC;
@@ -31,7 +34,7 @@ void *sub_0801E850(u8 *arg0, s32 a1, s32 a2, s32 a3, Byte1 arg4, Byte1 arg5)
     Inner **pe;
     Inner *in;
     u8 *lit;
-    sub_0801C5A0(arg0, a1, a2, a3, arg4, arg5, (Byte1){1});
+    Init(arg0, a1, a2, a3, arg4.b, arg5.b);
     *(void **)(arg0 + 0) = &D_02003E28;
     *(s32 *)(arg0 + 0x268) = 0;
     *(s32 *)(arg0 + 0x26C) = 0;

@@ -1,10 +1,11 @@
 typedef struct { s32 f0, f1, f2, f3, f4, f5, f6, f7, f8; } Copy;
-typedef struct { Copy c; u8 *next; s32 a; s32 b; u8 *d; } Frame;
+typedef struct { s32 a, b; } Pair;
+typedef struct { Copy c; u8 *next; Pair ab; u8 *d; } Frame;
 typedef struct { s32 p0, p4, v8; } Ptr1C;
 typedef struct { s32 f00, f04, f08, f0C, f10, f14, f18; Ptr1C *p1C; s32 f20, f24; } O;
 
 u32 sub_08F72280(void *, u8 *, u8 **, Copy *);
-void sub_08F6EF5C(s32 *, void *);
+void sub_08F6EF5C(Pair *, void *);
 u8 sub_08F721AC(void *, u8 **, void *);
 s32 sub_08F72378(void *, u8 *, u8 *);
 
@@ -21,10 +22,10 @@ body:
   o->f24 = fr.c.f8;
   switch (fr.c.f8) {
     case 2: {
-      s32 a;
-      sub_08F6EF5C(&fr.a, (u8 *)o + 0xC);
-      a = fr.a;
-      o->f04 = a - (((s32)(r5 + (r5 >> 31))) >> 1);
+      Pair ab;
+      sub_08F6EF5C(&fr.ab, (u8 *)o + 0xC);
+      ab = fr.ab;
+      o->f04 = ab.a - (((s32)(r5 + (r5 >> 31))) >> 1);
       goto after;
     }
     case 0:

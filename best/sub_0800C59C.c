@@ -1,80 +1,137 @@
-s32 sub_0800027C(void *a, void *b, s32 c);
-void sub_0800D8D8(void *o, void *p);
-void sub_0800DB74(void *o, s32 a, s32 b, s32 c);
-void sub_0800DCE0(void *o, s32 a);
-void sub_0800DCFC(void *o, s32 a);
-void sub_0803BC14(s32 *a, s32 *b, s32 n);
-
+typedef struct { s32 x, y; } Vec2i;
+typedef struct { s32 x, y; u32 w, h; } Rect;
 typedef struct { s32 a, b, c; } S3;
+typedef struct { S3 head; s32 w; s32 h; } SetupArgs;
+typedef struct { u8 pad[4]; u8 w; u8 h; u8 pad2[2]; } Box;
+typedef struct {
+    u8 pad[0x80];
+    u8 arr[0x10];
+    s32 count;
+    s32 x94;
+    s32 x98;
+    s32 x9C;
+    s32 xA0;
+} Slots;
+typedef struct {
+    u8 *vt;
+    u8 pad04[3];
+    u8 f7lo:6, f7hi:2;
+    u8 pad08[0xC];
+    Slots q1;
+    Slots q2;
+    u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1;
+    u8 c0:1, c1:1, c2:1, c3:1, c4:1, c5:3;
+    u8 pad15E[0xE];
+    s32 x16C;
+    Box box;
+    Vec2i pos;
+    Vec2i pos2;
+    s32 x188;
+    s32 x18C;
+    u8 pad190[0x10];
+    S3 args;
+    s32 top;
+    s32 left;
+    s32 right;
+    s32 bottom;
+    s32 x1BC;
+} Ent;
 
-void sub_0800C59C(u8 *o, u8 *a1, u8 *a2) {
-    s32 sp[5];
+void sub_0800027C(void *a, s32 b, s32 c);
+void sub_0800D8D8(Ent *o, Rect *r);
+void sub_0800DB74(Ent *o, s32 a, s32 b, s32 c, s32 d);
+void sub_0800DCE0(Ent *o, s32 a);
+void sub_0800DCFC(Ent *o, s32 a);
+void sub_0803BC14(void *a, void *b, s32 n);
+
+static inline void ResetSlots(Slots *q)
+{
     s32 i;
-    u8 *q, *b1, *b2, *p170, *p178, *p17C;
-    u32 t3, t5;
-    volatile u8 *vq;
+    for (i = 0; i < q->count; i++)
+        q->arr[i] = 0;
+    q->count = 0;
+    q->x94 = 0;
+    q->xA0 = 0;
+    q->x98 = 0;
+    q->x9C = 0;
+}
 
-    p170 = o + 0x170;
-    p178 = o + 0x178;
-    p17C = o + 0x17C;
+static inline void ClearB0(Ent *o)
+{
+    o->b0 = 0;
+}
 
-    vq = (volatile u8 *)(o + 0x15C);
-    *vq &= ~1;
-    *vq = *vq & ~2 & ~4 & ~0x10 & ~0x40 & ~0x20 & ~8 & 0x7F;
-    vq = (volatile u8 *)(o + 0x15D);
-    *vq = *vq & ~1 & ~4 & ~2 & ~8 & ~0x10;
+static inline s32 Sub(s32 v, u8 d)
+{
+    return v - (d << 7);
+}
 
+static inline s32 Add(s32 v, u8 d)
+{
+    return v + (d << 7);
+}
+
+static inline void Zero2(s32 *a, s32 *b)
+{
+    *b = 0;
+    *a = 0;
+}
+
+void sub_0800C59C(Ent *o, SetupArgs *a, Vec2i *pos)
+{
+    Rect r;
+    Vec2i p;
+    Box *b;
+    ClearB0(o);
+    o->b1 = 0;
+    o->b2 = 0;
+    o->b4 = 0;
+    o->b6 = 0;
+    o->b5 = 0;
+    o->b3 = 0;
+    o->b7 = 0;
+    o->c0 = 0;
+    o->c2 = 0;
+    o->c1 = 0;
+    o->c3 = 0;
+    o->c4 = 0;
     {
-        u8 *v = *(u8 **)o;
-        sub_0800027C(o + *(s16 *)(v + 0x40), 0, *(s32 *)(v + 0x44));
+        u8 *vt = o->vt + 0x40;
+        sub_0800027C((u8 *)o + *(s16 *)vt, 0, *(s32 *)(vt + 4));
     }
     sub_0800DCFC(o, 0x7F);
     sub_0800DCE0(o, 0x7FF);
-    o[7] &= 0x3F;
-
-    *(s32 *)p178 = *(s32 *)a2;
-    *(s32 *)p17C = *(s32 *)(a2 + 4);
-    *(s32 *)(o + 0x180) = *(s32 *)p178;
-    *(s32 *)(o + 0x184) = *(s32 *)p17C;
-    *(s32 *)(o + 0x18C) = 0;
-    *(s32 *)(o + 0x188) = 0;
-
-    sp[0] = *(s32 *)(a1 + 0x10);
-    sub_0800DB74(o, -*(s32 *)(a1 + 0xC) / 2, -*(s32 *)(a1 + 0x10) / 2, *(s32 *)(a1 + 0x10));
-
-    *(s32 *)(o + 0x1AC) = *(s32 *)p17C - ((s32)p170[5] << 7);
-    *(s32 *)(o + 0x1B0) = *(s32 *)p178 - ((s32)p170[4] << 7);
-    *(s32 *)(o + 0x1B4) = *(s32 *)p178 + ((s32)p170[4] << 7);
-    *(s32 *)(o + 0x1B8) = *(s32 *)p17C + ((s32)p170[5] << 7);
-
-    t3 = (u32)p170[4] << 8;
-    t5 = (u32)p170[5] << 8;
-    sp[1] = *(s32 *)p178 - (t3 >> 1);
-    sp[2] = *(s32 *)p17C - (t5 >> 1);
-    sp[3] = t3;
-    sp[4] = t5;
-    sub_0803BC14(&sp[1], &sp[1], 0x10);
-    sub_0800D8D8(o, &sp[1]);
-
-    *(s32 *)(o + 0x16C) = 0;
-    *(S3 *)(o + 0x1A0) = *(S3 *)a1;
-    *(s32 *)(o + 0x1BC) = 0;
-
-    b1 = o + 0xB8;
-    for (i = 0; i < *(s32 *)(o + 0x148); i++)
-        *(u8 *)(o + 0x138 + i) = 0;
-    *(s32 *)(b1 + 0x90) = 0;
-    *(s32 *)(b1 + 0x94) = 0;
-    *(s32 *)(b1 + 0xA0) = 0;
-    *(s32 *)(b1 + 0x98) = 0;
-    *(s32 *)(b1 + 0x9C) = 0;
-
-    b2 = o + 0x14;
-    for (i = 0; i < *(s32 *)(o + 0xA4); i++)
-        *(u8 *)(o + 0x94 + i) = 0;
-    *(s32 *)(b2 + 0x90) = 0;
-    *(s32 *)(b2 + 0x94) = 0;
-    *(s32 *)(b2 + 0xA0) = 0;
-    *(s32 *)(b2 + 0x98) = 0;
-    *(s32 *)(b2 + 0x9C) = 0;
+    o->f7hi = 0;
+    p = *pos;
+    o->pos.x = p.x;
+    o->pos.y = p.y;
+    o->pos2 = o->pos;
+    Zero2(&o->x188, &o->x18C);
+    sub_0800DB74(o, -a->w / 2, -a->h / 2, a->w, a->h);
+    b = &o->box;
+    o->top = Sub(o->pos.y, b->h);
+    o->left = Sub(o->pos.x, b->w);
+    o->right = Add(o->pos.x, b->w);
+    o->bottom = Add(o->pos.y, b->h);
+    {
+        s32 x = o->pos.x;
+        u32 w = b->w << 8;
+        s32 y;
+        u32 h;
+        x -= w / 2;
+        y = o->pos.y;
+        h = b->h << 8;
+        y -= h / 2;
+        r.x = x;
+        r.y = y;
+        r.w = w;
+        r.h = h;
+    }
+    sub_0803BC14(&r, &r, 0x10);
+    sub_0800D8D8(o, &r);
+    o->x16C = 0;
+    o->args = a->head;
+    o->x1BC = 0;
+    ResetSlots(&o->q2);
+    ResetSlots(&o->q1);
 }

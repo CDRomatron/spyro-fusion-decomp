@@ -1,0 +1,40 @@
+typedef struct { s32 x, y; } Vec2i;
+typedef struct { s32 name; u8 *sub; s32 pad; } Ent;
+extern u8 D_080D8098[], D_02004B48[], D_080D265C[], D_0805E57C[], D_0200716C[];
+extern u8 D_0805E56C[], D_0805E574[], D_0805E584[], D_0805E594[], D_0805E5A4[];
+extern Ent D_08062884[];
+extern Vec2i D_0805E564;
+extern void sub_080192B8(void *, void *);
+extern void *sub_08036DBC(s32);
+extern s32 sub_08032E98(s32);
+extern s32 sub_0802D26C(void *, s32, void *, void *);
+extern void *sub_08014F20(void);
+extern s32 sub_08014E0C(void *);
+extern s32 sub_08014E08(void *);
+extern void sub_0801B4B8(u8 *, s32, s32);
+extern s32 sub_08019804(u8 *);
+extern s32 sub_08019BA8(void *, void *, Vec2i *);
+extern void sub_0801B2F4(s32, s32);
+extern void sub_08019650(u8 *, s32);
+
+u8 *sub_0802542C(u8 *o) {
+    s32 a, b;
+    Vec2i pos;
+    sub_080192B8(o, D_080D8098);
+    *(u8 **)o = D_02004B48;
+    *(s32 *)(o + 0x38) = sub_0802D26C(sub_08036DBC(0x128), sub_08032E98((s32)D_080D265C), D_0805E57C, D_0200716C);
+    a = sub_08014E0C(sub_08014F20());
+    b = sub_08014E08(sub_08014F20());
+    sub_0801B4B8(o, sub_0802D26C(sub_08036DBC(0x128), sub_08032E98(D_08062884[a].name), D_0805E56C, D_0200716C), 1);
+    sub_0801B4B8(o, sub_0802D26C(sub_08036DBC(0x128), sub_08032E98(*(s32 *)(D_08062884[a].sub + b * 36)), D_0805E574, D_0200716C), 1);
+    sub_0801B4B8(o, *(s32 *)(o + 0x38), 1);
+    *(s32 *)(o + 0x2C) = 1;
+    pos = D_0805E564;
+    sub_0801B2F4(sub_08019804(o), sub_08019BA8(sub_08036DBC(0x13C), D_0805E584, &pos));
+    pos.x += 0x3F;
+    sub_0801B2F4(sub_08019804(o), sub_08019BA8(sub_08036DBC(0x13C), D_0805E594, &pos));
+    pos.x += 0x3F;
+    sub_0801B2F4(sub_08019804(o), sub_08019BA8(sub_08036DBC(0x13C), D_0805E5A4, &pos));
+    sub_08019650(o, 0);
+    return o;
+}

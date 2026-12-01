@@ -11,11 +11,6 @@ extern G D_020000C8;
 s32 sub_08F6BB68(s32);
 void sub_08F6BB2C(s32, s32 *);
 
-static inline void OrFlag(s32 v)
-{
-  D_020000C8.flags |= v;
-}
-
 void sub_08F6EA60(Obj *o)
 {
   s32 *pb, *pa;
@@ -31,7 +26,7 @@ void sub_08F6EA60(Obj *o)
     {
       sub_08F6BB2C(i, &v0);
       zero = 0;
-      OrFlag(v0);
+      D_020000C8.flags = v0 | D_020000C8.flags;
       sub_08F6BB2C(i, pa);
       sub_08F6BB2C(i, pb);
       if (o->a[i] == 0x1FFF) o->a[i] = zero;

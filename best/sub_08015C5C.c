@@ -16,12 +16,16 @@ static inline SprFrame *GetFrame(s32 idx, SprSet *s)
 u32 sub_08015C5C(SprObj *o, s32 *pos, s32 tile, s32 pal)
 {
     u32 tiles = 0;
+    u32 *ptiles = &tiles;
     SprFrame *f = GetFrame(o->cur, o->set);
     u32 i;
     for (i = 0; i < f->count; i++) {
-        u8 shape = f->parts[i].shape;
-        SprSize *sz = &D_0805DE3C[shape];
+        u8 shape;
+        SprSize *sz;
         s32 x, y;
+        if (*ptiles >= f->count) break;
+        shape = f->parts[i].shape;
+        sz = &D_0805DE3C[shape];
         if (o->flipY)
             y = pos[1] - f->parts[i].y - sz->h;
         else
@@ -33,10 +37,10 @@ u32 sub_08015C5C(SprObj *o, s32 *pos, s32 tile, s32 pal)
                 x = pos[0] + f->parts[i].x;
             if (x > -sz->w && x <= 0xEF) {
                 sub_08034AE4(o->attr01 | (y & 0xFF) | ((shape << 12) & 0xC000) | ((x << 16) & 0x1FF0000) | (shape << 30),
-                             o->attr2 | ((pal << 12) & 0xF000) | (tile + tiles));
+                             o->attr2 | ((pal << 12) & 0xF000) | (tile + *ptiles));
             }
         }
-        tiles += D_0805DE9C[shape];
+        *ptiles += D_0805DE9C[shape];
     }
     return tiles;
 }

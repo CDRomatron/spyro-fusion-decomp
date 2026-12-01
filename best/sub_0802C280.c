@@ -24,13 +24,12 @@ void sub_0802C280(struct O *o)
   {
     s2[1] = z;
   }
-  if ((s2[2] != NULL) && (s2[2]->flag << 31))
+  if ((s[2] != NULL) && (s[2]->flag << 31))
   {
     s2[2] = z;
   }
-  if ((s2[3] != NULL) && (s2[3]->flag << 31))
+  if ((s[3] != NULL) && (s[3]->flag << 31))
   {
     s2[3] = z;
   }
 }
-

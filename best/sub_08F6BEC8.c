@@ -7,8 +7,8 @@ void sub_08F6BEC8(void) {
     s32 base = (s32)&D_03000000;
     s32 h = (s32)&D_020010FD;
     s32 end, a, rem, mask, prev;
-    end = base - 1;
     a = base + 0x34;
+    end = base - 1;
     rem = (end - a) & 0xF;
     if (a <= end) goto Lskip;
     if (rem == 0) goto Lfull;

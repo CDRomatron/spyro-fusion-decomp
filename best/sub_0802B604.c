@@ -1,113 +1,67 @@
-#define W(e,o) (*(s32 *)((u8 *)(e)+(o)))
-#define B(e,o) (*(u8 *)((u8 *)(e)+(o)))
-#define P(e,o) (*(u8 **)((u8 *)(e)+(o)))
-#define H16(e,o) (*(s16 *)((u8 *)(e)+(o)))
+typedef struct { s32 x, y; } Vec2;
+typedef void (*Method)(void *, u8);
+typedef struct { u8 pad[0x18]; s16 adj1; u8 p1[2]; Method fn1; s16 adj2; u8 p2[2]; Method fn2; } VT;
+typedef struct Node { u8 pad[8]; s32 id; s32 v0C; u8 pad2[0x18]; u8 b28; u8 b29; u8 pad3[6]; VT *vt; } Node;
+typedef struct {
+    u8 pad0[4];
+    s32 count;      /* 04 */
+    Node **nodes;   /* 08 */
+    Vec2 *pairs;    /* 0C */
+    u8 pad10[4];
+    s32 v14;        /* 14 */
+    u8 *base;       /* 18 */
+    Vec2 pos;       /* 1C */
+    s32 timer;      /* 24 */
+    u8 pad28;
+    u8 active;      /* 29 */
+    u8 flag;        /* 2A */
+} Chain;
 
 s32 sub_08000260(s32, s32);
-void sub_0800027C(u8 *, s32, s32);
-void sub_0802AF90(u8 *);
-void sub_0802B120(u8 *, s32);
-void sub_0802B1B0(u8 *, s32);
+void sub_0802AF90(Node *);
+void sub_0802B120(Node *, s32);
+void sub_0802B1B0(Node *, s32);
 
-void sub_0802B604(u8 *o) {
-    u8 *base, *obj, *vt, *root;
-    s32 r7, r9, r10, sp0;
-    s32 n, i;
-    s32 off;
-    s32 *pairs;
+#define UPDATE(NODE)                                                        \
+    if (o->flag != 0 && (NODE)->id != id) {                                 \
+        void *self;                                                         \
+        Method fn;                                                          \
+        sub_0802B120(NODE, id);                                             \
+        sub_0802B1B0(NODE, v0C);                                            \
+        (NODE)->vt->fn1((u8 *)(NODE) + (NODE)->vt->adj1, b28);              \
+        self = (u8 *)(NODE) + (NODE)->vt->adj2;                             \
+        fn = (NODE)->vt->fn2;                                               \
+        fn(self, *(u8 *)&b29);                                              \
+    } else {                                                                \
+        sub_0802AF90(NODE);                                                 \
+    }
 
-    if (B(o, 0x29) == 0) return;
-    base = P(o, 0x18);
-    root = P(base, 0x1C0);
-    r7 = W(root, 8);
-    r9 = W(root, 0xC);
-    r10 = B(root, 0x28);
-    sp0 = B(root, 0x29);
+void sub_0802B604(Chain *o) {
+    Node *root;
+    s32 id, v0C;
+    u8 b28;
+    s32 b29;
+    s32 i;
 
-    if (sub_08000260(W(o, 0x24), W(o, 0x14)) == 0) {
-        n = W(o, 4) - 1;
-        for (i = n; i > 0; i--) {
-            s32 poff = i * 8;
-            s32 pbase = (s32)P(o, 0xC);
-            s32 *src;
-            off = i * 4;
-            pairs = (s32 *)(poff + pbase);
-            src = pairs - 2;
-            {
-                s32 hi = src[1], lo = src[0];
-                pairs[0] = lo;
-                pairs[1] = hi;
-            }
-            if (B(o, 0x2A) != 0) {
-                obj = *(u8 **)(off + (s32)P(o, 8));
-                if (W(obj, 8) != r7) {
-                    sub_0802B120(obj, r7);
-                    sub_0802B1B0(*(u8 **)(off + (s32)P(o, 8)), r9);
-                    obj = *(u8 **)(off + (s32)P(o, 8));
-                    vt = P(obj, 0x30);
-                    sub_0800027C(obj + H16(vt, 0x18), r10, W(vt, 0x1C));
-                    obj = *(u8 **)(off + (s32)P(o, 8));
-                    vt = P(obj, 0x30);
-                    sub_0800027C(obj + H16(vt, 0x20), *(u8 *)&sp0, W(vt, 0x24));
-                } else {
-                    obj = *(u8 **)(off + (s32)P(o, 8));
-                    sub_0802AF90(obj);
-                }
-            } else {
-                obj = *(u8 **)(off + (s32)P(o, 8));
-                sub_0802AF90(obj);
-            }
+    if (o->active == 0)
+        return;
+    root = *(Node **)(o->base + 0x1C0);
+    id = root->id;
+    v0C = root->v0C;
+    b28 = root->b28;
+    b29 = root->b29;
+    if (sub_08000260(o->timer, o->v14) == 0) {
+        for (i = o->count - 1; i > 0; i--) {
+            o->pairs[i] = o->pairs[i - 1];
+            UPDATE(o->nodes[i])
         }
-        pairs = (s32 *)P(o, 0xC);
-        pairs[0] = W(o, 0x1C);
-        pairs[1] = W(o, 0x20);
-        base = P(o, 0x18);
-        W(o, 0x1C) = W(base, 0x178);
-        W(o, 0x20) = W(base, 0x17C);
-        if (B(o, 0x2A) != 0) {
-            obj = P(o, 8);
-            if (W(obj, 8) != r7) {
-                sub_0802B120(obj, r7);
-                sub_0802B1B0(P(o, 8), r9);
-                obj = P(o, 8);
-                vt = P(obj, 0x30);
-                sub_0800027C(obj + H16(vt, 0x18), r10, W(vt, 0x1C));
-                obj = P(o, 8);
-                vt = P(obj, 0x30);
-                sub_0800027C(obj + H16(vt, 0x20), *(u8 *)&sp0, W(vt, 0x24));
-            } else {
-                obj = P(o, 8);
-                sub_0802AF90(obj);
-            }
-        } else {
-            obj = P(o, 8);
-            sub_0802AF90(obj);
-        }
+        o->pairs[0] = o->pos;
+        o->pos = *(Vec2 *)(o->base + 0x178);
+        UPDATE(o->nodes[0])
     } else {
-        n = W(o, 4) - 1;
-        for (i = n; i >= 0; i--) {
-            u8 *arr3 = P(o, 8);
-            off = i * 4;
-            if (B(o, 0x2A) != 0) {
-                obj = *(u8 **)(off + (s32)arr3);
-                if (W(obj, 8) != r7) {
-                    sub_0802B120(obj, r7);
-                    sub_0802B1B0(*(u8 **)(off + (s32)P(o, 8)), r9);
-                    obj = *(u8 **)(off + (s32)P(o, 8));
-                    vt = P(obj, 0x30);
-                    sub_0800027C(obj + H16(vt, 0x18), r10, W(vt, 0x1C));
-                    obj = *(u8 **)(off + (s32)P(o, 8));
-                    vt = P(obj, 0x30);
-                    sub_0800027C(obj + H16(vt, 0x20), *(u8 *)&sp0, W(vt, 0x24));
-                } else {
-                    obj = *(u8 **)(off + (s32)P(o, 8));
-                    sub_0802AF90(obj);
-                }
-            } else {
-                obj = *(u8 **)(off + (s32)P(o, 8));
-                sub_0802AF90(obj);
-            }
+        for (i = o->count - 1; i >= 0; i--) {
+            UPDATE(o->nodes[i])
         }
     }
-    W(o, 0x24) = W(o, 0x24) + 1;
+    o->timer++;
 }

@@ -23,14 +23,14 @@ s32 sub_08F6DDAC(void *o, s32 arg1)
   } s;
   s32 cx;
   s32 cy;
+  s32 range;
   s32 t;
   s32 mode;
   s32 list;
+  s32 adj = arg1;
   RectDD *rc = *((RectDD **) (((u8 *) o) + 0x14));
   u32 seed = *((u32 *) (((u8 *) o) + 0xC));
   Vec2 *d = &s.delta;
-  s32 range = 0x100;
-  s32 adj = arg1;
   if (adj < 0)
   {
     adj = adj + 3;
@@ -42,24 +42,20 @@ s32 sub_08F6DDAC(void *o, s32 arg1)
       s.pos.x = rc->x;
       s.pos.y = rc->y + rc->h;
       break;
-
     case 1:
       s.pos.x = rc->x;
       s.pos.y = rc->y;
       break;
-
     case 2:
       s.pos.x = rc->x + rc->w;
       s.pos.y = rc->y;
       break;
-
     case 3:
       s.pos.x = rc->x + rc->w;
       s.pos.y = rc->y + rc->h;
       break;
-
   }
-
+  range = 0x100;
   {
     RectDD *r2 = *((RectDD **) (((u8 *) o) + 0x14));
     s32 xx = r2->x;
@@ -93,4 +89,3 @@ s32 sub_08F6DDAC(void *o, s32 arg1)
   *((s32 *) (*((s32 *) (((u8 *) o) + 8)))) = (*((s32 *) (*((s32 *) (((u8 *) o) + 8))))) + 1;
   return t;
 }
-

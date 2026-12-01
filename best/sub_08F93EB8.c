@@ -32,7 +32,7 @@ typedef struct
 } Res2;
 extern u8 D_0200E8F4[];
 u32 sub_08F93D48(Obj *, u8 *, u8 **, TextState *);
-Res2 sub_08F8F60C(Rect *);
+void sub_08F8F60C(Res2 *, Rect *);
 s32 sub_08F93C74(Obj *, u8 **, TextState *);
 void sub_08F93E40(Obj *, u8 *);
 inline static s32 LineH(Font *f)
@@ -62,7 +62,7 @@ u8 *sub_08F93EB8(Obj *o, u8 *str)
     o->st.f20 = st.f20;
     switch (st.f20)
     {
- do { case 2: res = sub_08F8F60C(&o->st.r); o->st.x = res.a - (w / 2); break; case 0: o->st.x = o->st.r.x; break; case 1: o->st.x = (o->st.r.x + o->st.r.w) - w; break; } while (0);
+ do { case 2: { Res2 tmp; sub_08F8F60C(&res, &o->st.r); tmp = res; o->st.x = tmp.a - (w / 2); break; } case 0: o->st.x = o->st.r.x; break; case 1: o->st.x = (o->st.r.x + o->st.r.w) - w; break; } while (0);
     }
 
     esc = D_0200E8F4;

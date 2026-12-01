@@ -1,85 +1,74 @@
-#define B(e,o) (*(u8 *)((u8 *)(e)+(o)))
-#define W(e,o) (*(s32 *)((u8 *)(e)+(o)))
-#define H(e,o) (*(u16 *)((u8 *)(e)+(o)))
-typedef struct { s32 a, b, c; } Stack;
+typedef struct { u8 pad[0x3C]; u8 strict; } GaxDbg;
+typedef struct { u8 pad[0xD]; u8 index; u8 pad2[0x48 - 0xE]; } GaxVoice;
+typedef struct {
+    u8 pad[0x20];
+    GaxVoice *voices;   /* 20 */
+    u8 *song;           /* 24 */
+    s32 v28;            /* 28 */
+    s32 vol[3];         /* 2C */
+    s32 v38[3];         /* 38 */
+    s32 sum;            /* 44 */
+} GaxChan;
+typedef struct {
+    u8 pad0[4];
+    GaxDbg *dbg;        /* 04 */
+    u8 pad8[0x10];
+    GaxChan *ch[2];     /* 18 */
+    s32 cur;            /* 20 */
+    u16 *rate;          /* 24 */
+    u8 pad28[0x34];
+    u8 b5C;             /* 5C */
+    u8 pad5D[0x23];
+    u8 *ptr;            /* 80 */
+    u32 left;           /* 84 */
+} GaxState;
 
-extern u8 *D_0200AEBC;
+extern GaxState *D_0200AEBC;
 extern u8 D_08FB3C84[];
 extern u8 D_08FB3C90[];
 s32 sub_08000254(s32, s32);
 void sub_08037184(void);
 void sub_080386CC(u8 *, u8 *);
 
+static inline void *GaxAlloc(u32 size) {
+    u8 *p;
+    if ((u32)D_0200AEBC->ptr & 3) {
+        u8 *a = (u8 *)(((u32)D_0200AEBC->ptr + 4) & ~3);
+        u32 d = a - D_0200AEBC->ptr;
+        D_0200AEBC->ptr = a;
+        D_0200AEBC->left -= d;
+    }
+    if (D_0200AEBC->dbg->strict && size > D_0200AEBC->left)
+        sub_080386CC(D_08FB3C84, D_08FB3C90);
+    D_0200AEBC->left -= size;
+    p = D_0200AEBC->ptr;
+    D_0200AEBC->ptr = p + size;
+    return p;
+}
+
 void sub_08037280(u8 *song) {
-    volatile Stack sp;
-    s32 count = B(song, 0);
-    u8 **pg;
-    u8 *g = D_0200AEBC;
-    s32 p, aligned, d, size, left;
-    u8 *ch;
-    s32 i, j, off, sum, v;
-    u8 *pA4, *pB0;
+    s32 count = song[0];
+    s32 i, sum;
+    s32 *pa, *pb;
 
-    p = W(g, 0x80);
-    if (p & 3) {
-        aligned = (p + 4) & ~3;
-        d = aligned - p;
-        W(g, 0x80) = aligned;
-        W(g, 0x84) = W(g, 0x84) - d;
-    }
-    if (B(W(g, 4), 0x3C) != 0 && (u32)W(g, 0x84) < 0x4C)
-        sub_080386CC(D_08FB3C84, D_08FB3C90);
-
-    pg = &D_0200AEBC;
-
-    left = W(*pg, 0x84) - 0x4C;
-    W(*pg, 0x84) = left;
-    p = W(*pg, 0x80);
-    W(*pg, 0x80) = p + 0x4C;
-    W(*pg, 0x18 + W(*pg, 0x20) * 4) = p;
-
-    size = count * 9 * 8;
-    aligned = (p + 0x50) & ~3;
-    W(*pg, 0x80) = aligned;
-    W(*pg, 0x84) = left - (aligned - (p + 0x4C));
-
-    if (B(W(*pg, 4), 0x3C) != 0 && (u32)size > (u32)W(*pg, 0x84))
-        sub_080386CC(D_08FB3C84, D_08FB3C90);
-
-    left = W(*pg, 0x84) - size;
-    W(*pg, 0x84) = left;
-    p = W(*pg, 0x80);
-    W(*pg, 0x80) = p + size;
-    ch = *(u8 **)(*pg + 0x18 + W(*pg, 0x20) * 4);
-    W(ch, 0x20) = p;
-    W(ch, 0x24) = (s32)song;
-
-    for (i = 0; i < count; i++) {
-        ch = *(u8 **)(*pg + 0x18 + W(*pg, 0x20) * 4);
-        B(W(ch, 0x20) + i * 0x48, 0x0D) = i;
-    }
-
-    if (B(*pg, 0x5C) != 0) {
-        ch = *(u8 **)(*pg + 0x18 + W(*pg, 0x20) * 4);
-        W(ch, 0x28) = W(song, 0xA0);
-        pA4 = song + 0xA4;
-        pB0 = song + 0xB0;
+    D_0200AEBC->ch[D_0200AEBC->cur] = GaxAlloc(0x4C);
+    D_0200AEBC->ch[D_0200AEBC->cur]->voices = GaxAlloc(count * sizeof(GaxVoice));
+    D_0200AEBC->ch[D_0200AEBC->cur]->song = song;
+    for (i = 0; i < count; i++)
+        D_0200AEBC->ch[D_0200AEBC->cur]->voices[i].index = i;
+    if (D_0200AEBC->b5C) {
         sum = 0;
-        for (j = 0; j <= 2; j++) {
-            off = j * 4;
-            ch = *(u8 **)(*pg + 0x18 + W(*pg, 0x20) * 4);
-            sp.a = off;
-            sp.b = (s32)pB0;
-            sp.c = (s32)(ch + 0x2C + off);
-            W(ch + 0x2C + off, 0) = sub_08000254(*(s32 *)pA4 * H(W(*pg, 0x24), 2), 0x3E8) * 2;
-            pA4 += 4;
-            W(ch + 0x38 + off, 0) = *(s32 *)pB0;
-            v = *(s32 *)pB0;
-            pB0 += 4;
-            sum += v;
+        D_0200AEBC->ch[D_0200AEBC->cur]->v28 = *(s32 *)(song + 0xA0);
+        pa = (s32 *)(song + 0xA4);
+        pb = (s32 *)(song + 0xB0);
+        for (i = 0; i <= 2; i++) {
+            GaxState *g = D_0200AEBC;
+            s32 *dst = &g->ch[g->cur]->vol[i];
+            *dst = sub_08000254(*pa++ * g->rate[1], 1000) * 2;
+            g->ch[g->cur]->v38[i] = *pb;
+            sum += *pb++;
         }
-        ch = *(u8 **)(*pg + 0x18 + W(*pg, 0x20) * 4);
-        W(ch, 0x44) = sum;
+        D_0200AEBC->ch[D_0200AEBC->cur]->sum = sum;
     }
     sub_08037184();
 }
