@@ -1,0 +1,59 @@
+struct Obj {
+    u8 pad0[0x4];
+    u8 *unk4;
+    u8 pad8[0x10];
+    s32 unk18;
+    s32 unk1C;
+    u8 pad20[4];
+    s32 unk24;
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+};
+extern s32 D_020071FC;
+extern void *D_0200699C[];
+void _08036DBC(s32);
+void _080368EC(void);
+s32 sub_0801523C(void);
+void sub_0801B4B8(struct Obj *, s32, s32);
+void sub_0801B494(struct Obj *);
+
+u8 sub_0800C454(struct Obj *o, u8 i)
+{
+    return o->unk4[i];
+}
+
+void sub_0800C460(struct Obj *o, s32 n)
+{
+    o->unk1C = o->unk30 * n;
+    o->unk18 = 0;
+    _08036DBC(0x7C);
+    sub_0801B4B8(o, sub_0801523C(), 1);
+}
+
+void sub_0800C484(struct Obj *o)
+{
+    s32 i;
+
+    if (o->unk2C == 0) {
+        if (o->unk24 != 0) {
+            for (i = 0; i < o->unk24; i++)
+                _080368EC();
+            if (o->unk28 != 0) {
+                o->unk28 = o->unk28 - 1 - o->unk24;
+                if (o->unk28 <= 0)
+                    o->unk24 = 0;
+            }
+        }
+    } else {
+        o->unk2C--;
+    }
+    sub_0801B494(o);
+    o->unk18++;
+    D_020071FC++;
+}
+
+void *sub_0800C3DC(u8 i)
+{
+    return D_0200699C[i];
+}

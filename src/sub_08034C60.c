@@ -1,0 +1,7 @@
+extern s32 D_02009FE0, D_02009FE4, D_02009FE8, D_02009FEC;
+void sub_08034C60(void) {
+    D_02009FE0 = 0;
+    D_02009FE4 = 0;
+    D_02009FE8 = 0;
+    D_02009FEC = 1;
+}

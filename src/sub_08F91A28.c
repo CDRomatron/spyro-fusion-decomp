@@ -1,0 +1,52 @@
+extern u8 D_020000C8[];
+void sub_08F97A50(s32, s32);
+void sub_08F97710(void);
+void sub_08F93228(s32, u8 *);
+inline u8 *inline_fn(u8 *arg0, int arg1)
+{
+  return arg0 + arg1;
+}
+
+void sub_08F91A28(s32 a, u8 *b)
+{
+  u8 *new_var;
+  u32 v;
+  s32 i;
+  u8 *p;
+  u32 aa, bb, cc;
+  s32 idx;
+  if ((b[0] & 2) == 0)
+  {
+    goto end;
+  }
+  idx = 11;
+  aa = D_020000C8[8];
+  bb = (D_020000C8[9] << 8) | aa;
+  cc = (D_020000C8[10] << 16) | bb;
+  v = (D_020000C8[idx] << 24) | cc;
+  if (v == 0)
+  {
+    goto end;
+  }
+  sub_08F97A50(4, 0x40);
+  {
+    u8 *base = (u8 *) 0x06000000;
+    *((vu32 *) inline_fn(base, 0x14)) = 0xFFFFFFFF;
+    i = 0;
+    loop:
+    {
+      s32 off = i * 4;
+      new_var = inline_fn(base, 0x18);
+      p = inline_fn(new_var, off);
+    }
+    *((vu32 *) p) = 0xFFFFFFFF;
+    i++;
+    if (i <= 3)
+    {
+      goto loop;
+    }
+  }
+  sub_08F97710();
+  end:
+  sub_08F93228(a, b);
+}

@@ -1,0 +1,16 @@
+extern void sub_08F94A24(u8 *);
+extern void sub_08F8F918(u8 *);
+extern void sub_08F8F998(u8 *);
+extern void sub_08F94FD4(u8 *);
+extern void sub_08F950B0(u8 *, u8 *, s32);
+
+void sub_08F8F8D4(u8 *o) {
+    sub_08F94A24(o);
+    if (o[0xBC] != 0) {
+        sub_08F8F918(o);
+        sub_08F8F998(o);
+        sub_08F94FD4(o);
+        sub_08F950B0(o, o + 0x120, 4);
+        sub_08F950B0(o, o + 0x124, 1);
+    }
+}
