@@ -7,7 +7,7 @@ void sub_080182B4(void);
 void sub_0801B4DC(void *, void *);
 void *sub_08036DBC(s32);
 void *sub_080192B8(void *, void *);
-void sub_0801B4B8(void *, void *, s32);
+extern void sub_0801B4B8(u8 *, s32, u8);
 
 typedef struct { u8 pad[0x30]; void *child; s32 f34; s32 f38; } O2EB;
 

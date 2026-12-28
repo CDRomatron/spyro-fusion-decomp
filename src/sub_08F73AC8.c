@@ -36,7 +36,7 @@ void sub_08F73E6C(Obj29A *o, s32 v) {
 void sub_08F6BE5C(s32, s32);
 void sub_08F6D038(s32);
 static inline u16 AndU16(u16 v, s32 m) { return v & m; }
-void sub_08F73AC8(void) {
+void sub_08F73AC8(s32 arg0) {
     u16 old, ie;
     old = *(vu16 *)0x04000208;
     *(vu16 *)0x04000208 = 0;

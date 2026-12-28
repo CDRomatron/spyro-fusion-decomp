@@ -71,7 +71,7 @@ inline static void SetRect(Rect *r, s32 x, s32 y, s32 w, s32 h)
   r->h = h;
 }
 
-s32 sub_08F742D0(Obj *o)
+u8 sub_08F742D0(Obj *o)
 {
   FrameBox *b;
   s32 new_var;

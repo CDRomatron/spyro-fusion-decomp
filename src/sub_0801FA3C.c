@@ -8,7 +8,7 @@ s32 sub_0801D3AC(u8 *);
 void sub_08014900(s32, s32);
 
 void sub_0801FA34(void) { sub_0802A268(); }
-void sub_0801FA3C(void) { sub_0802A284(); }
+void sub_0801FA3C(void *arg0) { sub_0802A284(); }
 void sub_0801FA5C(u8 *o) {
     sub_0800BAB4(*(s32*)(o + 0x274), o + 0x178,
                  *(s32*)(*(void**)(o + 0x1BC) + 0xC),

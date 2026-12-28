@@ -2,13 +2,13 @@ s32 sub_08F6DD30(s32, void *, void *, void *, void *, s32);
 void sub_08F6E008(void);
 s32 sub_08F6EB24(u8 *);
 void sub_08F6EB58(u8 *, s32, s32);
-void sub_08F71694(u8 *, s32, s32);
+extern void sub_08F71694(u8 *, s32, u8);
 s32 sub_08F71FC8(s32, void *, void *, void *, void *);
 void *sub_08F76138(s32);
 extern u8 D_03000F1C;
 extern u8 D_03002368[];
 
-u8 *sub_08F743EC(u8 *arg0) {
+s32 sub_08F743EC(u8 *arg0, s32 arg1, s32 arg2) {
     s32 i;
 
     sub_08F6E008();

@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK sub_08005E7C();                             /* extern */
 M2C_UNK sub_08005F18(s32, s32);                     /* extern */
 
-void *sub_080175B8(void *arg0) {
+s32 sub_080175B8(void *arg0, s32 arg1) {
     sub_08005E7C();
     M2C_FIELD(arg0, s32 *, 0) = 0x02003200;
     M2C_FIELD(arg0, s32 *, 0x70) = 0x1E;

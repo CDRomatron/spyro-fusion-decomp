@@ -1,7 +1,7 @@
 typedef struct { s32 x, y, w, h; } Rect;
 typedef struct { s32 x, y; } Vec2;
 
-s32 sub_0800386C(Rect *a, Vec2 *b) {
+u8 sub_0800386C(Rect *a, Vec2 *b) {
     s32 r;
     r = 0;
     {

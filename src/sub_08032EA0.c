@@ -5,7 +5,7 @@ s32 sub_08017A94(s32);
 void sub_0801B3EC(void);
 void sub_0801B470(void *);
 void sub_0801B494(void *);
-void sub_0801B4B8(void *, s32, s32);
+extern void sub_0801B4B8(u8 *, s32, u8);
 void sub_0801B590(void *, s32);
 void sub_0801B5D0(void *);
 void sub_0801B5F8(s32);

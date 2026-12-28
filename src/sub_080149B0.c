@@ -1,4 +1,4 @@
-u8 sub_080149B0(u8 *arg0, s32 arg1) {
+u8 sub_080149B0(s32 arg0, s32 arg1) {
     u8 *p = arg0 + 0x1CC;
     return p[arg1];
 }

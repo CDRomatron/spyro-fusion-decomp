@@ -4,10 +4,10 @@ s32 sub_0800D8EC(void *);
 s32 sub_0800D90C(void *);
 s32 sub_0801D008(void *);
 s32 sub_0801D06C(void *);
-void sub_0801D400(void *, s32, s32);
+extern void sub_0801D400(u8 *, s32, u8);
 s32 sub_0801D4DC(void *, s32);
 void sub_08030268(void *, s32);
-void sub_08030204(void *, s32, s32);
+extern void sub_08030204(u8 *, u8 *, u8);
 void sub_08030244(void *, s32);
 
 void sub_0801CDD8(u8 *arg0)

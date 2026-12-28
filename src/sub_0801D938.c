@@ -14,7 +14,7 @@ void sub_0801D938(u8 *o) {
     if (v == (s32)&D_080E8678) *dst = 0;
 }
 
-void sub_0801D400(void *, s32, s32);
+extern void sub_0801D400(u8 *, s32, u8);
 void sub_0801D8F8(u8 *o) {
     void *p;
     s32 *dst;

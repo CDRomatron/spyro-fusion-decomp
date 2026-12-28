@@ -2,7 +2,7 @@
 /* sub_08F93790 */
 extern s32 sub_08F93734(void *);
 extern void sub_08F93754(void *, s32);
-void sub_08F93790(void *o) {
+void sub_08F93790(void *o, void *arg1) {
     s32 r = sub_08F93734(o);
     if (r != 0) sub_08F93754(o, r);
 }

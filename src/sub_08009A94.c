@@ -1,5 +1,5 @@
 extern void *sub_08036DAC(s32);
-extern void sub_0801926C(void *, u16, u16);
+extern void sub_0801926C(void *, s32, s32);
 struct Obj { u16 **table; s32 count; };
 void sub_08009A94(struct Obj *o, u16 *data)
 {

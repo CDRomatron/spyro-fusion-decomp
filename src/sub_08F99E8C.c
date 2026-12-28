@@ -1,4 +1,6 @@
 /* identical to sub_0803A458 (matched), with its names changed by decompdecomp */
+/* identical to sub_08F77E40 (matched), with its names changed by decompdecomp */
+/* identical to sub_08F99E8C (matched), with its names changed by decompdecomp */
 typedef struct { u16 key; s16 slope; u8 val; u8 pad[3]; } EnvPt;
 typedef struct { u8 count; u8 hold; u8 loopTo; u8 loopFrom; EnvPt pts[1]; } Env;
 typedef struct { u8 pad0[0xE]; s16 fE; u8 pad10[6]; u8 pad16; u8 f17; u8 pad18[6]; s16 f1E; u8 pad20[0x20]; s32 f40; } Voice;

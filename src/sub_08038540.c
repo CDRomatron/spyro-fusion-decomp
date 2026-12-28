@@ -5,7 +5,7 @@ extern u8 D_08FB3CC0[];
 extern u8 D_08FB3CCC[];
 void sub_080386CC(void *, void *);
 typedef struct { u16 a; s16 b; s32 c; s32 d; s16 e; } Rec;
-void sub_08038898(Rec *r) {
+void GAX2_new_fx(Rec *r) {
     if (r == NULL) {
         sub_080386CC(D_08FB3CC0, D_08FB3CCC);
         return;

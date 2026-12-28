@@ -49,7 +49,7 @@ extern s32 sub_08029C8C(void);
 extern void sub_08029B0C(s32, u32, u32);
 extern void sub_08005588(u8 *);
 extern void sub_0801D400(u8 *, s32, u8);
-extern void sub_0801D3C8(u8 *, s32, s32);
+extern void sub_0801D3C8(u8 *, s32, u8);
 void sub_08005938(u8 *o) {
     sub_0801D438(o, 0xC);
     sub_08029B0C(sub_08029C8C(), 0x080E8870, 0x100);

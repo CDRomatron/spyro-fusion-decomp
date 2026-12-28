@@ -1,6 +1,6 @@
 extern void sub_0801B4DC(void *, s32);
 extern s32 sub_080192B8(s32, u32);
-extern void sub_0801B4B8(void *, s32, s32);
+extern void sub_0801B4B8(u8 *, s32, u8);
 extern s32 sub_08036DBC(s32);
 extern u8 D_080D84BC[];
 

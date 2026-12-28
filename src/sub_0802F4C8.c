@@ -5,7 +5,7 @@ extern s32 sub_0800025C(s32, s32);
 extern Vec2 sub_0802F410(void *, Vec2 *, Rect *, s32, s32);
 extern Vec2 sub_0802F478(void *, Vec2 *, Rect *, s32, s32);
 
-Vec2 *sub_0802F4C8(Vec2 *arg0, Rect **arg1, Vec2 *arg2, u8 arg3) {
+void *sub_0802F4C8(Vec2 *arg0, Rect **arg1, Vec2 *arg2, u8 arg3) {
     Rect *r = *arg1;
     s32 w = r->x1 - r->x0;
     s32 h = r->y1 - r->y0;

@@ -1,4 +1,4 @@
-s32 sub_08005EDC(void *, u8);
+extern s32 sub_08005EDC(void *, s32);
 s32 sub_08005F04(void *);
 void sub_08005F08(void *, s32);
 void sub_08005F14(void *, s32);

@@ -6,8 +6,8 @@ u8 sub_0801CF3C(void *);
 s32 sub_0801D3AC(void *);
 void sub_0801C974(void *);
 void sub_0801EE9C(void *);
-void sub_0803BCFC(void *, s32, s32);
-void sub_0803BC14(void *, void *, s32);
+void memset(void *, s32, s32);
+void memcpy(void *, void *, s32);
 
 void sub_0801F098(struct Obj *o)
 {
@@ -15,10 +15,10 @@ void sub_0801F098(struct Obj *o)
     Info copy;
     Info in;
     if (!(D_020071FC & 3) && sub_0801CF3C(o)) {
-        sub_0803BCFC(&in, 0, 12);
+        memset(&in, 0, 12);
         in.a = sub_0801D3AC(o);
         *(s32 *)((u8 *)&in + 4) = 1;
-        sub_0803BC14(&copy, &in, 12);
+        memcpy(&copy, &in, 12);
         e = o->vt;
         e += 43;
         e->fn((u8 *)o + e->delta, &copy);

@@ -26,7 +26,7 @@ void sub_08030354(Obj54 *o, s32 x) {
     else o->a1C0->unk18 = o->unk1D0;
 }
 
-void sub_08030308(Obj08 *o, s32 arg1) {
+void sub_08030308(Obj08 *o, s32 arg1, s32 arg2) {
     o->unk1C4 = D_020071FC + arg1;
     {
         A54 *a = o->a1C0;

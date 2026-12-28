@@ -1,5 +1,5 @@
 extern u32 sub_08000278(void *, s32);
-extern void sub_0801D400(void *, s32, s32);
+extern void sub_0801D400(u8 *, s32, u8);
 extern s32 sub_0802C3CC(void *);
 extern s32 sub_0802C3B4(void);
 typedef struct { u8 *ptr; } Obj;

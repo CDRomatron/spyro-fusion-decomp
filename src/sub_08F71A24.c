@@ -1,3 +1,5 @@
+/* identical to sub_08F93B38 (matched), with its names changed by decompdecomp */
+/* identical to sub_08F71A24 (matched), with its names changed by decompdecomp */
 s32 sub_08F718B4(void *, s32);
 void sub_08F71884(void *, s32, s32);
 void sub_08F719E4(void *, s32);

@@ -7,7 +7,7 @@ s32 sub_08011244(s32 a)
     return sub_08016A6C(a) != 1;
 }
 
-s32 sub_08011524(u16);
+extern s32 sub_08011524(s32);
 typedef struct { u16 id; u16 pad; u32 x; } Item8;
 typedef struct { u16 count; u16 pad; Item8 *items; } ItemList;
 s32 sub_08011214(u8 *p, s32 v)

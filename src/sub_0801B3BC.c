@@ -8,7 +8,7 @@ typedef struct {
     s32 count;
 } Vec0801B3BC;
 
-Vec0801B3BC *sub_0801B3BC(Vec0801B3BC *a, s32 n) {
+s32 sub_0801B3BC(Vec0801B3BC *a, s32 n) {
     a->vt = D_02003758;
     a->cap = n;
     a->count = 0;

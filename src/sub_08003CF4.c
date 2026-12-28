@@ -1,6 +1,6 @@
 extern void sub_0800032C(void *, void *);
 extern void sub_0802B0DC(void *, void *, s32);
-extern void sub_0803BCFC(void *, s32, s32);
+extern void memset(void *, s32, s32);
 extern u32 D_0803C940[3];
 extern u8 D_0829AAFC[];
 extern u8 D_082BFA38[];
@@ -27,7 +27,7 @@ void sub_08003CF4(struct Obj3CF4 *o) {
         sub_0802B0DC(*(void **)((u8 *)o->p1E8 + 0x1C0), &D_082BFA38, 0);
     }
     sub_0802B0DC(o->p1C0, &D_0829AAFC, 0);
-    sub_0803BCFC(sp0, 0, 0xC);
+    memset(sp0, 0, 0xC);
     sub_0800032C(o->p1BC, sp0);
     spC = *(struct W3 *)&D_0803C940;
     sub_0800032C(o->p1BC + 0x18, &spC);

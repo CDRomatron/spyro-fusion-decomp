@@ -7,7 +7,7 @@ extern u8 D_0200E790[];
 extern u8 D_0200E796[];
 extern u8 D_0200E7A0[];
 
-s32 sub_08F6D658(s32, u8);
+extern s32 sub_08F6D658(s32, s32);
 s32 sub_08F6EB3C(void *);
 void sub_08F7070C(void *, s32);
 void sub_08F70730(void *, s32);

@@ -1,5 +1,5 @@
-extern void sub_0803BCFC(void *, s32, s32);
-extern void sub_0803BC14(void *, void *, s32);
+extern void memset(void *, s32, s32);
+extern void memcpy(void *, void *, s32);
 extern s32 D_02000008;
 extern s32 D_0200000C;
 extern u8 D_02000010[];
@@ -20,12 +20,12 @@ struct Init9944 {
 void sub_08009944(void) {
     struct Init9944 s;
     u8 *dst = D_02006954;
-    sub_0803BCFC(&s, 0, 0x18);
+    memset(&s, 0, 0x18);
     s.a = D_08291D5C;
     s.b = D_02000008;
     s.c = D_0200000C;
     s.d = D_0805D9D8;
     s.e = D_02000010;
     s.f = D_02000C94;
-    sub_0803BC14(dst, &s, 0x18);
+    memcpy(dst, &s, 0x18);
 }

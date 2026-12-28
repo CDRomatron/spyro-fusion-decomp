@@ -3,7 +3,7 @@ void sub_0802CECC(void) { sub_0800DC88(); }
 
 void sub_0801D438(u8 *, s32);
 void sub_0801D9AC(u8 *, s32);
-void sub_0801D400(u8 *, s32, s32);
+extern void sub_0801D400(u8 *, s32, u8);
 void sub_0802CE98(u8 *o)
 {
     sub_0801D438(o, 1);

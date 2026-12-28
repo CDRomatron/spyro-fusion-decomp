@@ -1,4 +1,6 @@
 /* identical to sub_08038834 (matched), with its names changed by decompdecomp */
+/* identical to sub_08F77388 (matched), with its names changed by decompdecomp */
+/* identical to sub_08F993D4 (matched), with its names changed by decompdecomp */
 void sub_08F9A7C0(void *src, void *dst, u32 control);
 
 void sub_08F993D4(u8 *dest, s32 size) {

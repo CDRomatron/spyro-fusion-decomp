@@ -1,0 +1,11 @@
+/* identical to sub_0802E470 (matched), with its names changed by decompdecomp */
+extern u8 D_030012F8;
+extern s32 D_030012FC;
+extern s32 D_03001300;
+
+void sub_08F8E0C0(void) {
+    if (D_030012F8 != 0) {
+        D_03001300 = D_030012FC;
+        D_030012F8 = 0;
+    }
+}

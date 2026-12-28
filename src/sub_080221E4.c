@@ -1,7 +1,0 @@
-extern u8 D_020044B8[];
-void sub_080038E0(void *, s32, s32, u8);
-void **sub_080221E4(void **o, s32 a, s32 b, u8 c) {
-    sub_080038E0(o, a, b, c);
-    *o = D_020044B8;
-    return o;
-}

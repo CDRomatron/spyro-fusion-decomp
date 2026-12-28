@@ -9,7 +9,7 @@ void sub_08F74E8C(void);
 Flags6E3A8 *sub_08F74E74(void);
 void sub_08F74E58(void);
 
-void sub_08F6E3A8(void) {
+void sub_08F6E3A8(void *arg0) {
     Flags6E3A8 *p;
     sub_08F74E8C();
     p = sub_08F74E74();

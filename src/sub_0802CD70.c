@@ -5,8 +5,8 @@ void sub_0801D438(u8 *, s32);
 void sub_0801D9AC(u8 *, s32);
 void sub_0801D3A0(u8 *, s32);
 s32 sub_0801D3AC(u8 *);
-void sub_0801D400(u8 *, s32, s32);
-void sub_0801D3C8(u8 *, s32, s32);
+extern void sub_0801D400(u8 *, s32, u8);
+extern void sub_0801D3C8(u8 *, s32, u8);
 void sub_08030308(u8 *, s32, s32);
 
 void sub_0802CD70(u8 *arg0, s32 *arg1) {

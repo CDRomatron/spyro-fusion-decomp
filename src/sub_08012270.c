@@ -25,7 +25,7 @@ void sub_08012280(u8 *a, s32 b) {
     sub_0801B2F4(*(u8 **)(a + 4), v);
 }
 
-extern s32 sub_08014BE8(s32, s32, s32, s32);
+extern s32 sub_08014BE8(u8 *, s32, s32, u8);
 extern void sub_08014CA8(s32, s32);
 extern s32 sub_08014F20(void);
 

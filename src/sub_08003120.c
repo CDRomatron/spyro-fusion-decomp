@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void sub_08003120(void) {
+void sub_08003120(void *arg0) {
 
 }

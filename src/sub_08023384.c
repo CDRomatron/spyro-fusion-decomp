@@ -2,7 +2,7 @@ extern s32 sub_08036DBC(s32);
 extern void sub_0801B5D0();
 extern void sub_0801B668(void *);
 extern s32 sub_08022F78();
-extern void sub_0801B4B8(void *, s32, s32);
+extern void sub_0801B4B8(u8 *, s32, u8);
 extern s32 sub_0801B69C();
 extern s32 sub_08023344(s32, s32, s32);
 extern s32 sub_080162D8(s32, void *);

@@ -34,7 +34,7 @@ inline static void FindLineEnd(Obj20E08 *o, u8 *start, u8 **end, TextState *st)
   *end = p;
 }
 
-u8 *sub_08020E08(Obj20E08 *o, u8 *str)
+void *sub_08020E08(Obj20E08 *o, u8 *str)
 {
   TextState st = o->st;
   u8 *q;

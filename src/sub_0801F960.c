@@ -4,7 +4,7 @@ s32 sub_08014BC0(void);
 u8 sub_08007348(s32, s32);
 void sub_08007324(s32, s32);
 void sub_08014F20(void);
-void sub_0801F960(void) {
+void sub_0801F960(u8 *arg0) {
     s32 a;
     u32 f;
     u8 v;

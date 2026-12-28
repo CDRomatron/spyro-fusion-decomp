@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void sub_08025128(void *arg0, s8 arg1) {
+void sub_08025128(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s8 *, 4) = arg1;
 }

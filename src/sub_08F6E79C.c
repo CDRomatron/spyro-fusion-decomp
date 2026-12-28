@@ -11,7 +11,7 @@ u8 sub_08F73994(u8 *);
 s32 sub_08F74C2C(s32, s32, s32);
 extern u8 D_03002368[];
 
-s32 sub_08F6E79C(u8 *arg0, u8 *arg1) {
+u8 sub_08F6E79C(u8 *arg0, s32 arg1) {
     u8 *d;
     s32 v, r;
 

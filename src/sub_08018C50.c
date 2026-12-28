@@ -4,7 +4,7 @@ typedef struct
   s32 aux;
 } Tab30;
 extern s32 sub_08000260(s32, s32);
-extern void sub_08018BE4(u8 *, u16);
+extern void sub_08018BE4(void *, s32);
 void sub_08018C50(u8 *o, s32 arg1)
 {
   u16 *q;

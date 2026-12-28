@@ -40,7 +40,7 @@ void sub_0801B128(Obj *, s32, Vec *);
 s32 sub_080162D8(void *, s32);
 Spr *sub_0802B460(void *, s32, Vec *);
 void sub_0801B2F4(s32, Spr *);
-void sub_0801B4B8(Obj *, Spr *, s32);
+extern void sub_0801B4B8(u8 *, s32, u8);
 
 static inline void ToPix(Vec *d, Vec *s)
 {

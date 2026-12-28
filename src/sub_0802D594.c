@@ -24,7 +24,7 @@ typedef struct {
 extern Font *sub_0800C3DC(u8);
 extern u8 *sub_08036DAC(s32);
 extern void *sub_08036DBC(s32);
-extern void sub_0803BE84(void *, u8 *, s32);
+extern void strncpy(void *, u8 *, s32);
 extern Font D_0200716C;
 
 void sub_0802D594(TextBox *box, u8 *s)
@@ -51,7 +51,7 @@ void sub_0802D594(TextBox *box, u8 *s)
                 sum += font->widths[s[j]];
             len = j - i;
             cur->text = sub_08036DAC(len + 1);
-            sub_0803BE84(cur->text, &s[i], len);
+            strncpy(cur->text, &s[i], len);
             cur->text[len] = 0;
             cur->x = (0xF0 - sum) / 2;
             h = font->height;

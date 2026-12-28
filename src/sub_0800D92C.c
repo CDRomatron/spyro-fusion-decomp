@@ -17,7 +17,7 @@ u32 sub_0800DA98(u8 *arg0, void *arg1, Vec2 *pos) {
     return ret;
 }
 
-s32 sub_0800D92C(u8 *o) {
+u8 sub_0800D92C(u8 *o) {
     s32 r = 0;
     if (*(s32 *)(o + 0xB4) != 0 || *(s32 *)(o + 0x158) != 0)
         r = 1;

@@ -1,4 +1,4 @@
-s16 sub_080390C4(s32, s16);
+extern s32 speech_asl(u16, s32);
 extern u16 D_08FB3FF4[];
 static inline s16 Clamp16(s32 v)
 {
@@ -21,7 +21,7 @@ void sub_08039450(u16 *src, s16 idx, s16 sh, s16 *dst)
     s16 rr;
     s32 six = 6;
     a = Clamp16(six - sh);
-    rr = sub_080390C4(1, Clamp16((s16)a - 1));
+    rr = speech_asl(1, Clamp16((s16)a - 1));
     for (cnt = 12; cnt != -1; cnt--) {
         s32 q = *s++;
         s32 y;

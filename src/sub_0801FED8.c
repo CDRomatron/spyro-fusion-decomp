@@ -7,7 +7,7 @@ void sub_0802B308(u8 *o, s32 flags) {
 
 extern u8 sub_0800D94C(s32);
 extern void *sub_0801E6C8(void *);
-u32 sub_0801FED8(s32 arg0) {
+u8 sub_0801FED8(u8 *arg0) {
     u32 r = 0;
     if (((u8 *)sub_0801E6C8((void *)arg0))[8] & 2) {
         u8 v = sub_0800D94C(arg0);

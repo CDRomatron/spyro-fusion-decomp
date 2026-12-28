@@ -3,7 +3,7 @@ extern Vec3i D_0805E320;
 extern Vec3i D_0805E32C;
 u32 sub_08000278();
 void sub_0800032C();
-void sub_0801D400();
+extern void sub_0801D400(u8 *, s32, u8);
 static inline u32 VCall(u8 *o){ u8 *e = *(u8**)o + 0xC8; return sub_08000278(o + *(s16*)e, *(s32*)(e+4)); }
 static inline s32 TooHigh(u8 *o){ s32 f = 0; if (*(s32*)(o+0x260) > 0xD7) f = 1; return f; }
 static inline s32 TooLow(u8 *o){ s32 f = 0; if (*(s32*)(o+0x260) <= 0x13) f = 1; return f; }

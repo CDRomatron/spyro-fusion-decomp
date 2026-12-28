@@ -6,7 +6,7 @@ static inline u32 GetType(void *p) {
 }
 #define CHK(l, x) (GetType(sub_0800E40C((l), (x))) == 0xE)
 
-s32 sub_08008B68(void) {
+s32 sub_08008B68(void *arg0) {
     s32 count = 0;
     {
         u8 *list = *(u8 **)((u8 *)sub_08011F28(1) + 4);

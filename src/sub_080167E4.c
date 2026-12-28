@@ -1,6 +1,6 @@
 void sub_0802FB48(u8 *);
 void sub_0800DBAC(u8 *);
-s32 sub_08014BE8(s32, s32, s32, s32);
+extern s32 sub_08014BE8(u8 *, s32, s32, u8);
 s32 sub_08014E08(void);
 s32 sub_08014E0C(void);
 s32 sub_08014F20(void);

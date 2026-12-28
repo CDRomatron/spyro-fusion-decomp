@@ -1,4 +1,4 @@
-void sub_0801D3C8(void *, s32, s32);
+extern void sub_0801D3C8(u8 *, s32, u8);
 void sub_0801D438(void *, s32);
 void sub_0801D9AC(void *, s32);
 

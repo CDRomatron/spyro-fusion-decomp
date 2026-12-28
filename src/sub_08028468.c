@@ -1,7 +1,7 @@
 extern u8 D_02004D78[];
 void sub_0803530C(u8 *o, s32 a1, s32 a2, s32 a3, s32 p4, s32 p5, s32 z, s32 p6);
 
-u8 *sub_08028468(u8 *o, s32 a1, s32 a2, s32 a3, s32 p4, s32 p5, s32 p6)
+void *sub_08028468(u8 *o, s32 a1, s32 a2, s32 a3, s32 p4, s32 p5, s32 p6)
 {
     sub_0803530C(o, a1, a2, a3, p4, p5, 0, p6);
     *(void **)o = D_02004D78;

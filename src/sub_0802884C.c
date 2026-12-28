@@ -10,7 +10,7 @@ u32 sub_0803BDF4(u32, u32);
 s32 sub_08036DBC(s32);
 void *sub_0802D210(void *, void *, void *, void *, void *);
 void sub_0802D15C(void *, void *);
-void sub_0801B4B8(void *, void *, s32);
+extern void sub_0801B4B8(u8 *, s32, u8);
 void sub_080284BC(void *);
 
 void *sub_0802884C(u8 *o) {

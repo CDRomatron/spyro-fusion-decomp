@@ -13,7 +13,7 @@ typedef struct {
 } Ctx;
 extern u8 sub_0802F5BC(void **);
 extern Itm *sub_0802F5B4(void **);
-s32 sub_0801CF3C(Ctx *c) {
+u8 sub_0801CF3C(Ctx *c) {
     s32 i;
     Ent *e;
     for (i = 0; i < c->count; i++) {

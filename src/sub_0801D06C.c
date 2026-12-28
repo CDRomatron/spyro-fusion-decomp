@@ -6,7 +6,7 @@ typedef struct
   s32 d;
 } Box;
 extern s32 sub_0800D624(void *o, Box b, s32 e);
-extern void sub_0803BC14(void *dst, const void *src, u32 n);
+extern void memcpy(void *dst, const void *src, u32 n);
 s32 sub_0801D06C(u8 *o)
 {
   Box v[2];
@@ -25,7 +25,7 @@ s32 sub_0801D06C(u8 *o)
   v[0].a = x + w;
   v[0].c = 0x100;
   h = sizeof(Box);
-  sub_0803BC14(&v[1], &v[0], h);
+  memcpy(&v[1], &v[0], h);
   return sub_0800D624(o, v[1], 2) ^ 1;
 }
 

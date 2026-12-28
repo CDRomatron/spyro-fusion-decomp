@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK sub_08031ABC();                             /* extern */
 
-void sub_08036DAC(void) {
-    sub_08031ABC();
+s32 sub_08036DAC(s32 arg0) {
+    return sub_08031ABC();
 }

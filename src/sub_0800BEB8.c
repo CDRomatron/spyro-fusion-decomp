@@ -8,7 +8,7 @@ extern u8 D_020028D8[];
 void sub_0800C000(s32 *arg0);
 void sub_0800BF40(u8 *arg0);
 void sub_0800BEE0(u8 *arg0);
-s32 sub_0800BEB8(void)
+s32 sub_0800BEB8(void *arg0)
 {
   int new_var;
   s32 r;

@@ -4,7 +4,7 @@ extern u8 D_0805E048[];
 s32 sub_08005F04(s32);
 void sub_08016C1C(void *, s32);
 void sub_0802FB48(void *);
-void sub_080302B4(void *, void *, s32);
+extern void sub_080302B4(u8 *, s32 *, u8);
 typedef struct { s32 a, b, c; } S3;
 typedef struct { u8 pad[0x1DC]; s32 f; } O16D7C;
 void sub_08016D7C(O16D7C *o) {

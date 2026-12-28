@@ -1,6 +1,6 @@
 extern u8 D_0300098C[];
 void sub_08F9618C(void);
-void *sub_08F91A8C(u8 *o) {
+void *sub_08F91A8C(u8 *o, s32 arg1) {
     sub_08F9618C();
     *(void **)(o + 0x2C) = &D_0300098C;
     *(s32 *)(o + 0x30) = 0;

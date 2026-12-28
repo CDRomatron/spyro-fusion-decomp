@@ -1,0 +1,84 @@
+s32 sub_0803461C(void *, u16);
+
+typedef struct {
+    u32 f0;
+    volatile u32 f4;
+    u8 pad8[0xE];
+    u16 f16;
+    u8 f18;
+    u8 pad19[4];
+    u8 f1D;
+    u8 f1E;
+    u8 pad1F[9];
+    u8 *p28;
+    u8 pad2C[0x1C];
+    u8 f48;
+    u8 pad49;
+    u8 f4A;
+} Obj;
+
+s32 sub_08034814(Obj *o) {
+    s32 flags;
+    u16 r1;
+    s32 i;
+    u32 v;
+    switch (o->f18) {
+    case 0xE0:
+    reset:
+        r1 = 0;
+        o->f18 = 0xE1;
+        o->f4 = 0;
+        o->f0 = 0x100000;
+        goto call;
+    case 0xE7:
+    case 0xE8:
+        i = 3;
+        flags = o->f1E;
+        goto special;
+    default:
+        flags = o->f1E;
+        for (i = 3; i > 0; i--) {
+            v = *(vu16 *)(0x04000120 + i * 2);
+            if (((flags >> i) & 1) && v != o->f4) goto reset;
+        }
+        o->f18++;
+        o->f4 = (u16)o->f0;
+        if (o->f0 == 0) {
+            u32 w = o->p28[0xAC] | (o->p28[0xAD] << 8);
+            o->f4 = w;
+            o->f0 = w << 5;
+        }
+        o->f0 = o->f0 >> 5;
+        break;
+    }
+common:
+    r1 = (u16)o->f0;
+call:
+    return sub_0803461C(o, r1);
+special:
+    do {
+        v = *(vu16 *)(0x04000120 + i * 2);
+        if (((flags >> i) & 1) && v != o->f4) goto fail;
+    } while (--i);
+    o->f18++;
+    if (o->f18 != 0xE9) {
+        u32 w = o->p28[0xAE] | (o->p28[0xAF] << 8);
+        o->f0 = w;
+        o->f4 = w;
+        goto common;
+    }
+    goto end;
+fail:
+    o->f1E = 0;
+    o->f18 = 0;
+    o->f1D = 0;
+    o->f4A = 0xF;
+    o->f48 = 0;
+    o->f16 = 0;
+    *(vu16 *)0x04000134 = 0;
+    *(vu16 *)0x04000128 = 0x2003;
+    *(vu16 *)0x0400012A = 0;
+    return 0x71;
+end:
+    return 0;
+}

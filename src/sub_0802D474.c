@@ -2,7 +2,7 @@ typedef struct { s32 x, y; } Pair;
 typedef struct { s16 delta; s16 idx; void (*fn)(); } VtEntry;
 extern void *sub_0802C9A4(void);
 extern s32 sub_0802CE18(u8 *);
-extern s32 sub_0800D92C(u8 *);
+extern u8 sub_0800D92C(u8 *);
 extern void sub_080070F0(s32);
 extern void sub_0801C77C(u8 *);
 void sub_0802CED4(u8 *o) {

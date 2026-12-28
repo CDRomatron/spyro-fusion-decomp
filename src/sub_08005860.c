@@ -21,7 +21,7 @@ typedef struct { s32 x, y, z; } Vec3;
 extern Vec3 *sub_0801D318(void);
 extern void sub_0801D438(u8 *, s32);
 extern void sub_0801D400(u8 *, s32, u8);
-extern void sub_0801D3C8(u8 *, s32, s32);
+extern void sub_0801D3C8(u8 *, s32, u8);
 void sub_0800578C(u8 *o) {
     *(Vec3 *)(o + 0x1A0) = *sub_0801D318();
     sub_0801D438(o, 1);

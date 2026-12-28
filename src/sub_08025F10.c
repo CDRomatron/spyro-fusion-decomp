@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK sub_08028E1C();                             /* extern */
 
-s32 *sub_08025F10(s32 *arg0) {
+s32 sub_08025F10(s32 *arg0, s32 arg1) {
     sub_08028E1C();
     *arg0 = 0x02004C00;
     return arg0;

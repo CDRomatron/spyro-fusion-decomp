@@ -22,7 +22,7 @@ void sub_08F8EC04(void) {
 extern void sub_0801B470(void);
 extern void sub_08011C2C(void);
 extern u8 *D_02006F84;
-void sub_08028DBC(void) {
+void sub_08028DBC(u8 *arg0) {
     u8 *p, *q;
     s16 off;
     sub_0801B470();

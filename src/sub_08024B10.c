@@ -1,6 +1,6 @@
 /* identical to sub_08000798 (matched), with its names changed by decompdecomp */
 void sub_0802FB48(void);
-void sub_08024B10(void) { sub_0802FB48(); }
+void sub_08024B10(u8 *arg0) { sub_0802FB48(); }
 
 void sub_080070F0(void);
 void sub_08007130(s32);

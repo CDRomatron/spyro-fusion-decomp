@@ -6,7 +6,7 @@ extern s32 sub_08036DBC(s32);
 extern s32 sub_080162D8(s32, s32);
 extern void sub_0802B460(u8 *, s32, s32);
 extern void sub_08000314(s32, s32);
-u8 *sub_080036A0(u8 *o, s32 a1, s32 a2, s32 a3, Byte1 a4)
+u8 *sub_080036A0(u8 *o, s32 a1, s32 a2, s8 a3, Byte1 a4)
 {
     u8 b3 = (u8)a3;
     u8 b4 = a4.b;

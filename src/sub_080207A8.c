@@ -12,7 +12,7 @@ s32 sub_080207C0(u8 *o) {
     return r;
 }
 
-s32 sub_080207A8(u8 *o) {
+u8 sub_080207A8(u8 *o) {
     s32 r = 0;
     if (*(s32 *)(o + 0x288) <= 9) r = 1;
     return r;

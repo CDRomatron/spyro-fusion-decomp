@@ -21,7 +21,7 @@ M2C_UNK sub_08014958(s32, s32);                     /* extern */
 M2C_UNK sub_080149D8(s32, s32);                     /* extern */
 M2C_UNK sub_080149E4(s32, s32, s32);                /* extern */
 s32 sub_08014BD0();                                 /* extern */
-s32 sub_08014BE8(s32, s32, s32, s32);               /* extern */
+extern s32 sub_08014BE8(u8 *, s32, s32, u8);               /* extern */
 M2C_UNK sub_08014DA4(s32, s32);                     /* extern */
 M2C_UNK sub_08014DA8(s32, s32);                     /* extern */
 M2C_UNK sub_08014DF4(s32, s32);                     /* extern */
