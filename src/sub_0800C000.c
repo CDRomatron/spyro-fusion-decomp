@@ -13,7 +13,7 @@ void sub_0800BC48(u8 *o) {
     updateChildObjects(o);
 }
 
-s32 sub_0800BC18(u8 *o) {
+s32 findFreeObjectSlot(u8 *o) {
     s32 r = -1;
     s32 i = 0;
     if (*(s32 *)(o + 0x18) == 0) {

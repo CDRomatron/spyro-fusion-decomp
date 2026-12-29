@@ -1,6 +1,6 @@
 void sub_08F78DB8(void *);
 struct Pt { s32 x, y; };
-extern struct Pt D_030015C4;
+extern struct Pt gSpriteDefaultScale;
 struct O74248 {
     u32 vt;
     struct Pt a;
@@ -15,9 +15,9 @@ struct O74248 *initMpSprite(struct O74248 *o, s32 arg1, struct Pt *p) {
     sub_08F78DB8(o);
     o->vt = 0x03000EEC;
     o->a = *p;
-    x = D_030015C4.x;
+    x = gSpriteDefaultScale.x;
     o->b.x = x;
-    y = D_030015C4.y;
+    y = gSpriteDefaultScale.y;
     o->b.y = y;
     o->c.x = x;
     o->c.y = y;

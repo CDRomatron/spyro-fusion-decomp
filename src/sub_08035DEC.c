@@ -1,4 +1,4 @@
-extern u8 D_0200A0DC;
+extern u8 gLinkIsMaster;
 extern s32 D_0200A0E0, gLinkLocalPlayerId;
 extern u16 gLinkSendValue;
 
@@ -17,11 +17,11 @@ static inline s32 GetId(void)
 void sub_08035DEC(void)
 {
     u8 parent = ((SIOCNT >> 2) ^ 1) & 1;
-    D_0200A0DC = parent;
+    gLinkIsMaster = parent;
     gLinkLocalPlayerId = GetId();
     D_0200A0E0 = 8;
     gLinkSendValue = 0xFFFF;
-    if (D_0200A0DC) {
+    if (gLinkIsMaster) {
         *(vu32 *)0x0400010C = 0;
         *(vu32 *)0x0400010C = 0xC10000;
     } else {

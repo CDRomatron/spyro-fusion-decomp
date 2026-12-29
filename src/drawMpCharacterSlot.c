@@ -14,7 +14,7 @@ typedef struct {
 
 typedef struct { u8 pad[0xC]; s32 arr[8]; } Tab;
 extern Tab gMpMatchState;
-extern u8 D_030015C4[];
+extern u8 gSpriteDefaultScale[];
 extern u8 gMpLabelFont[];
 extern u8 D_0200E550[];
 
@@ -53,7 +53,7 @@ void drawMpCharacterSlot(Obj *o) {
         Vec v = {0, 0};
         v.x = o->x;
         v.y = o->y - 0x1A;
-        sub_08F7065C(o->spr0, &v, D_030015C4, D_030015C4, 0);
+        sub_08F7065C(o->spr0, &v, gSpriteDefaultScale, gSpriteDefaultScale, 0);
     }
     {
         Vec z = {0, 0};
@@ -61,7 +61,7 @@ void drawMpCharacterSlot(Obj *o) {
     }
     pos.x = o->x;
     pos.y = o->y;
-    sub_08F7065C(o->spr1, &pos, D_030015C4, D_030015C4, 0);
+    sub_08F7065C(o->spr1, &pos, gSpriteDefaultScale, gSpriteDefaultScale, 0);
     if (!o->flag) {
         s32 cur = sub_08F6BC2C();
         s32 idx = o->idx;
@@ -83,11 +83,11 @@ void drawMpCharacterSlot(Obj *o) {
         Drawable *c = o->child;
         Vec t = pos;
         t.y += 0x20;
-        c->vt->fn((u8 *)c + c->vt->delta, &t, D_030015C4, D_030015C4, 0);
+        c->vt->fn((u8 *)c + c->vt->delta, &t, gSpriteDefaultScale, gSpriteDefaultScale, 0);
     }
     if (gMpMatchState.arr[o->idx]) {
         Vec t = pos;
         t.y += 0x20;
-        sub_08F7065C(o->spr2, &t, D_030015C4, D_030015C4, 0);
+        sub_08F7065C(o->spr2, &t, gSpriteDefaultScale, gSpriteDefaultScale, 0);
     }
 }

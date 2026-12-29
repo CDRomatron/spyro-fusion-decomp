@@ -1,6 +1,6 @@
 typedef struct { s32 x; s32 y; } Vec2;
-s32 sub_08025140(void *);
-s32 sub_0802512C(void *);
+s32 getCameraLeft(void *);
+s32 getCameraTop(void *);
 void sub_08023254(s32, Vec2 *);
 
 void sub_080238D8(u8 *arg0) {
@@ -20,10 +20,10 @@ void sub_080238D8(u8 *arg0) {
         sp4 = P[3];
         pos = (Vec2){0, 0};
         r4 = *(s32 *)(arg0 + 0x178);
-        r4 = r4 - sub_08025140(P);
+        r4 = r4 - getCameraLeft(P);
         pos.x = (*(u8 **)(arg0 + 0x1C0))[0x28] ? r4 + ox : r4 - ox;
         r4 = *(s32 *)(arg0 + 0x17C);
-        r4 = r4 - sub_0802512C(*(void **)0x02006F84);
+        r4 = r4 - getCameraTop(*(void **)0x02006F84);
         yv = (*(u8 **)(arg0 + 0x1C0))[0x29] ? r4 + oy : r4 - oy;
         pp = &pos;
         pp->y = yv;

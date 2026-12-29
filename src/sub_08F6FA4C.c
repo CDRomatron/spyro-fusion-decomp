@@ -15,7 +15,7 @@ extern s32 gFrameCounter;
 extern void *D_0200699C[];
 void _08036DBC(s32);
 void _080368EC(void);
-s32 sub_0801523C(void);
+s32 initTimedScreen(void);
 void addScreenObject(struct Obj *, s32, s32);
 void updateChildObjects(struct Obj *);
 
@@ -29,7 +29,7 @@ void startTimedScreen(struct Obj *o, s32 n)
     o->unk1C = o->unk30 * n;
     o->unk18 = 0;
     _08036DBC(0x7C);
-    addScreenObject(o, sub_0801523C(), 1);
+    addScreenObject(o, initTimedScreen(), 1);
 }
 
 void sub_0800C484(struct Obj *o)

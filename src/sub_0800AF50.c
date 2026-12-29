@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_0800AF50(s32 *arg0) {
+u8 sub_0800AF50(s32 *arg0) {
     s32 temp_r1;
 
     temp_r1 = *arg0;

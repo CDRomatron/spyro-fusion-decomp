@@ -2,7 +2,7 @@
 void sub_08F93C00(void *);
 void sub_08F93C38(void *, void *);
 void sub_08F93C50(void *, s32);
-void sub_08F93EB8(void *, void *);
+void renderTextLines(void *, void *);
 void sub_08F9AEA4(void *, s32);
 
 typedef struct { void *vt; u8 pad[0x24]; } Ctx;
@@ -13,8 +13,8 @@ void sub_08F96B2C(u8 *o) {
         sub_08F93C00(&c);
         sub_08F93C38(&c, o + 0x114);
         sub_08F93C50(&c, *(s32 *)(o + 0x10C));
-        sub_08F93EB8(&c, *(void **)(o + 0x110));
-        sub_08F93EB8(&c, o + 4);
+        renderTextLines(&c, *(void **)(o + 0x110));
+        renderTextLines(&c, o + 4);
         sub_08F9AEA4(&c, 2);
     }
 }

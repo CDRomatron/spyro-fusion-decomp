@@ -12,10 +12,10 @@ extern struct List *D_03000ED0[];
 void sub_08F8F228(s32);
 s32 mpRand(void);
 s32 sub_08F925F4(void *);
-void sub_08F8D314(s32);
+void resetMpLinkChannels(s32);
 void sub_08F9269C(struct Chan *);
-void sub_08F92674(struct Chan *);
-void sub_08F8E2A4(u16);
+void resetMpLinkChannel(struct Chan *);
+void enqueueMpLinkSendWord(u16);
 u8 sub_08F8EB18(s32, u16 *);
 void sub_08F8EB64(void);
 u8 sub_08F8EB8C(void);
@@ -61,24 +61,24 @@ static inline s32 Checksum(void)
 static inline void SendInput(void)
 {
     s32 keys = (u16)D_030020EC[1] & 0x3FF;
-    sub_08F8E2A4(((Checksum() << 10) & 0x7C00) | keys);
+    enqueueMpLinkSendWord(((Checksum() << 10) & 0x7C00) | keys);
 }
 static inline void SendInput2(void)
 {
     s32 keys = D_030020EC[1] & 0x3FF;
-    sub_08F8E2A4(((Checksum() << 10) & 0x7C00) | keys);
+    enqueueMpLinkSendWord(((Checksum() << 10) & 0x7C00) | keys);
 }
 static inline void ResetAll(void)
 {
     struct List **tbl = D_03000ED0;
     s32 z = 0;
-    sub_08F92674(&D_03000DE8[0]);
+    resetMpLinkChannel(&D_03000DE8[0]);
     ListClear(tbl[0], z);
-    sub_08F92674(&D_03000DE8[1]);
+    resetMpLinkChannel(&D_03000DE8[1]);
     ListClear(tbl[1], z);
-    sub_08F92674(&D_03000DE8[2]);
+    resetMpLinkChannel(&D_03000DE8[2]);
     ListClear(tbl[2], z);
-    sub_08F92674(&D_03000DE8[3]);
+    resetMpLinkChannel(&D_03000DE8[3]);
     ListClear(tbl[3], z);
     D_03000EB8 = 1;
     D_03000EBC = z;
@@ -90,7 +90,7 @@ static inline void ResetAll(void)
     D_03000EE4 = z;
 }
 
-#define SEND() { s32 keys = (u16)D_030020EC[1] & 0x3FF; s32 k; x = mpRand(); for (k = 0; k < D_03000EB8; k++) x ^= D_03000DE8[k].crc; sub_08F8E2A4((((D_03000EC8 ^ x) << 10) & 0x7C00) | keys); }
+#define SEND() { s32 keys = (u16)D_030020EC[1] & 0x3FF; s32 k; x = mpRand(); for (k = 0; k < D_03000EB8; k++) x ^= D_03000DE8[k].crc; enqueueMpLinkSendWord((((D_03000EC8 ^ x) << 10) & 0x7C00) | keys); }
 #define SendInput() SEND()
 #define SendInput2() SEND()
 void _call_via_r1_08F8F284(s32, Callback);
@@ -170,7 +170,7 @@ SendInput();
             if (++D_03000EE0 == D_03000EE4 * 5) {
                 if (D_03000EA8)
                     D_03000EA8(D_03000EAC);
-                sub_08F8D314(mpGetPlayerCount());
+                resetMpLinkChannels(mpGetPlayerCount());
                 goto end;
             }
         } else if (!sub_08F8EB98() || !mpGetPlayerCount()) {

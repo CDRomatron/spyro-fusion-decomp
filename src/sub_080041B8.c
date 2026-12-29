@@ -3,7 +3,7 @@ typedef struct { s32 x, y; } Vec2s;
 extern u8 D_080DD138[];
 void *allocateObject(s32);
 void *initLevelObjectBase(u8 *, u8 *, Vec2s, Byte1, Byte1, s32);
-void sub_08012028(void *, s32);
+void setObjectState(void *, s32);
 typedef struct { u8 pad[0x38]; s16 delta; s16 idx; void (*fn)(void *, s32); } VT41;
 void sub_080041B8(u8 *o) {
     Vec2s pos;
@@ -28,6 +28,6 @@ void sub_080041B8(u8 *o) {
         p = *(void **)((u8 *)v + 0x1C0);
         vt = *(VT41 **)((u8 *)p + 0x30);
         vt->fn((u8 *)p + vt->delta, 0);
-        sub_08012028(v, 2);
+        setObjectState(v, 2);
     }
 }

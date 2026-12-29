@@ -11,9 +11,9 @@ extern struct List *D_02006D00[];
 void sub_0800021C(s32);
 s32 getRandomNumber(void);
 s32 updateInput(void *);
-void sub_08017B50(s32);
+void resetLinkState(s32);
 void sub_080184B4(struct Chan *);
-void sub_08018508(struct Chan *);
+void resetLinkChannel(struct Chan *);
 void sub_08035C4C(u16);
 u8 sub_080364C0(s32, u16 *);
 void sub_0803650C(void);
@@ -71,13 +71,13 @@ static inline void ResetAll(void)
 {
     struct List **tbl = D_02006D00;
     s32 z = 0;
-    sub_08018508(&D_02006C18[0]);
+    resetLinkChannel(&D_02006C18[0]);
     ListClear(tbl[0], z);
-    sub_08018508(&D_02006C18[1]);
+    resetLinkChannel(&D_02006C18[1]);
     ListClear(tbl[1], z);
-    sub_08018508(&D_02006C18[2]);
+    resetLinkChannel(&D_02006C18[2]);
     ListClear(tbl[2], z);
-    sub_08018508(&D_02006C18[3]);
+    resetLinkChannel(&D_02006C18[3]);
     ListClear(tbl[3], z);
     D_02006CE8 = 1;
     D_02006CEC = z;
@@ -92,7 +92,7 @@ static inline void ResetAll(void)
 #define SEND() { s32 keys = (u16)gInput[1] & 0x3FF; s32 k; x = getRandomNumber(); for (k = 0; k < D_02006CE8; k++) x ^= D_02006C18[k].crc; sub_08035C4C((((D_02006CF8 ^ x) << 10) & 0x7C00) | keys); }
 #define SendInput() SEND()
 #define SendInput2() SEND()
-s32 updateLink(void)
+u8 updateLink(void *arg0)
 {
     u16 v;
     s32 i;
@@ -162,7 +162,7 @@ s32 updateLink(void)
             if (++D_02006D10 == D_02006D14 * 5) {
                 if (D_02006CD8)
                     D_02006CD8(D_02006CDC);
-                sub_08017B50(getLinkPlayerCount());
+                resetLinkState(getLinkPlayerCount());
                 goto end;
             }
         } else if (!sub_08036540() || !getLinkPlayerCount()) {

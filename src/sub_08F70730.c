@@ -38,7 +38,7 @@ typedef struct {
     u8 f5 : 1;
     u8 f6 : 2;
 } BfObj33b;
-void sub_08F70730(BfObj33b *o, s32 a) {
+void sub_08F70730(BfObj33b *o, s8 a) {
     s32 v = (u8)a;
     sub_08F7413C(o, v);
     o->f5 = v;

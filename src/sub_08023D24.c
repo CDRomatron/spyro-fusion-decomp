@@ -80,7 +80,7 @@ void sub_0801B634(void *);
 void sub_0801B668(void *);
 void sub_0801B6D8(void *, s32);
 void sub_0801B6E8(void *, s32);
-void sub_080239F4(void *, s32, s32);
+void updateAttachedObject(void *, s32, s32);
 void sub_08024828(void *, s32);
 void sub_08024964(void *, s32);
 void sub_08024A38(void *, s32);
@@ -375,10 +375,10 @@ void sub_08023D24(Obj *o, Msg *m)
         o->vt[25].fn((u8 *)o + o->vt[25].delta, m->arg);
         break;
     case 0x2F:
-        sub_080239F4(o, m->arg, 13);
+        updateAttachedObject(o, m->arg, 13);
         break;
     case 0x30:
-        sub_080239F4(o, m->arg, 10);
+        updateAttachedObject(o, m->arg, 10);
         break;
     case 0x31:
         if (o->child) {

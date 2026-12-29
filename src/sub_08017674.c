@@ -6,7 +6,7 @@ s32 getRandomNumber(void);
 s32 modulo(s32, s32);
 void *allocateObject(s32);
 void *initLevelObjectBase(void *, void *, Vec2i, Byte1, Byte1, s32);
-void sub_08012028(void *, s32);
+void setObjectState(void *, s32);
 extern Blk44 D_0805E098;
 
 static inline void SetY(Vec2i *v, Fx y) { v->y = y; }
@@ -21,5 +21,5 @@ void sub_08017674(u8 *o)
     d = D_0805E098;
     n = initLevelObjectBase(allocateObject(0x1E4), &d, pos, (Byte1){0}, (Byte1){0}, 0);
     if (n)
-        sub_08012028(n, 2);
+        setObjectState(n, 2);
 }

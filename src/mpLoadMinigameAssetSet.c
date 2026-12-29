@@ -3,11 +3,11 @@ s32 sub_08F72764(s32, s32);
 void *sub_08F76148(s32);
 void sub_08F76158(s32, void *, s32);
 s32 sub_08F6CFF0(s32);
-void sub_08F6CF14(void *, s32);
+void unpackCompressedData(void *, s32);
 void sub_08F6D5B4(void *);
 extern void *D_03000644;
 extern void *D_0300065C;
-extern void *D_03003110[];
+extern void *gMpPlayerSpriteBases[];
 extern void *gMpSpriteDataBase;
 
 static inline void LoadRes(s32 archive, s32 index, void **dst)
@@ -23,7 +23,7 @@ static inline void LoadObj(s32 archive, s32 index, void **dst)
 {
     s32 data = sub_08F72754(archive, index);
     *dst = sub_08F76148(sub_08F6CFF0(data));
-    sub_08F6CF14(*dst, data);
+    unpackCompressedData(*dst, data);
     *(s32 *)*dst = 0x8000;
     sub_08F6D5B4(*dst);
 }
@@ -68,10 +68,10 @@ void mpLoadMinigameAssetSet(s32 archive, s32 playerCount)
         {
         s32 data = sub_08F72754(archive, i + 1);
         s32 size = sub_08F6CFF0(data);
-        void **base = D_03003110;
+        void **base = gMpPlayerSpriteBases;
         void **dst = &base[i];
         *dst = sub_08F76148(size);
-        sub_08F6CF14(*dst, data);
+        unpackCompressedData(*dst, data);
         *(s32 *)*dst = 0x8000;
         sub_08F6D5B4(*dst);
         }
@@ -83,7 +83,7 @@ void mpLoadMinigameAssetSet(s32 archive, s32 playerCount)
         s32 size = sub_08F6CFF0(data);
         void **dst = &gMpSpriteDataBase;
         *dst = sub_08F76148(size);
-        sub_08F6CF14(*dst, data);
+        unpackCompressedData(*dst, data);
         *(s32 *)*dst = 0x8000;
         sub_08F6D5B4(*dst);
     }

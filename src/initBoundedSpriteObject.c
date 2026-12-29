@@ -52,7 +52,7 @@ extern void initSpriteAnimation(void *d, u32 s);
 extern void sub_08027AF4(void *out, void *o);
 extern void sub_08016214(void *p, u32 v);
 extern void sub_08016234(void *p, u32 v);
-extern void sub_08026F20(void *o);
+extern void resetBoundedSpriteAnimations(void *o);
 extern void sub_08027C54(void *o);
 
 /**
@@ -99,7 +99,7 @@ Obj *initBoundedSpriteObject(Obj *obj, s32 paramA, s32 paramB, Vec4 *bounds)
   sub_08016214(&obj->anim1, 2);
   sub_08016214(&obj->anim2, 2);
   sub_08016234(&obj->anim2, 1);
-  sub_08026F20(obj);
+  resetBoundedSpriteAnimations(obj);
   sub_08027C54(obj);
   return obj;
 }

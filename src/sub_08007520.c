@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK sub_08001FB4(s32, s32);                     /* extern */
-M2C_UNK sub_0800744C(s32);                          /* extern */
+M2C_UNK clearBothCardBitsets(s32);                          /* extern */
 
 s32 sub_08007520(s32 arg0) {
     sub_08001FB4(arg0, 0xC8);
     sub_08001FB4(arg0 + 8, 0xC8);
-    sub_0800744C(arg0);
+    clearBothCardBitsets(arg0);
     return arg0;
 }

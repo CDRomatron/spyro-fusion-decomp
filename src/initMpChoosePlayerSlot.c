@@ -2,7 +2,7 @@ extern u8 D_0300092C[];
 extern s32 D_030006B8[];
 extern u8 D_02010C88[];
 extern u8 D_02010F70[];
-extern s32 D_0200E4F0[];
+extern s32 gMpPlayerIconAnimIds[];
 
 void sub_08F78DB8(void);
 s32 initMpSpriteAnimation(void *, s32);
@@ -59,7 +59,7 @@ void *initMpChoosePlayerSlot(u8 *o, u8 *src, s32 a2, s32 a3, s32 a4, s32 a5, s32
         *(s32 *)(*(u8 **)(o + 0x14) + *(s32 *)(o + 0x0C) * 4) =
             sub_08F6F18C(o, *(s32 *)(*(u8 **)(o + 0x14) + *(s32 *)(o + 0x0C) * 4));
     }
-    base2 = D_0200E4F0;
+    base2 = gMpPlayerIconAnimIds;
     playMpSpriteAnimation(p64, base2[*(s32 *)(*(u8 **)(o + 0x14) + *(s32 *)(o + 0x0C) * 4)], 0);
     sub_08F70794(p64, 1);
     playMpSpriteAnimation(p9C, (s32)D_02010F70, 2);

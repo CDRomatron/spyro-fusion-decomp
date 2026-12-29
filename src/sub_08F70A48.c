@@ -3,7 +3,7 @@ extern void initMultiplayerMatchScreen(void *);
 extern void *allocateMpObject(s32);
 extern void *sub_08F6DD30(void *, void *, void *, void *, void *, s32);
 extern void addMpScreenObject(u8 *, void *, u8);
-extern s32 sub_08F6EB24(u8 *);
+extern s32 getMpMatchPlayerCount(u8 *);
 extern void sub_08F6EB58(u8 *, s32, s32);
 extern void sub_08F72C48(u8 *);
 extern s32 mpGetObjectType(u8 *);
@@ -22,7 +22,7 @@ loop:
     sub_08F6EB58(gMpMatchState, i, *(s32 *)(gMpMatchState + 0x2C + i * 4) + 0xC);
     i++;
 check:
-    if (i < sub_08F6EB24(gMpMatchState)) goto loop;
+    if (i < getMpMatchPlayerCount(gMpMatchState)) goto loop;
     j = 0;
     if (j >= p->count) goto done;
 loop2:

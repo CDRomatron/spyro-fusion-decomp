@@ -1,4 +1,4 @@
-extern u8 D_0200A0DC;
+extern u8 gLinkIsMaster;
 extern volatile s32 D_0200A0E0;
 extern volatile s32 gLinkTransferCount;
 void processLinkQueues(void);
@@ -8,7 +8,7 @@ void processLinkQueues(void);
 
 void linkTimerInterrupt(void)
 {
-    u8 mode = D_0200A0DC;
+    u8 mode = gLinkIsMaster;
 
     if (mode != 0) {
         if (D_0200A0E0 > 0) {

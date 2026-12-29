@@ -6,7 +6,7 @@ extern s32 sub_08000D54(void *, s32, s32);
 extern s32 sub_08001004(void *, s32, s32, s32);
 extern s32 initLayerBlendEffect(void *, s32 *);
 extern void addScreenObject(u8 *, s32, u8);
-extern u8 *D_02006F84;
+extern u8 *gCamera;
 
 /**
  * Creates screen objects for the current level's three layer slots.
@@ -34,12 +34,12 @@ void createLevelLayerObjects(u8 *screen) {
             for (entryIndex = 0; entryIndex < *(s32 *)(levelData + 0x20); entryIndex++) {
                 if (*(s32 *)(*(u8 **)(levelData + 0x1C) + entryIndex * 12) == layer) {
                     if (*(s32 *)(*(u8 **)(levelData + 0x1C) + entryIndex * 12 + 4) & 4) {
-                        sub_080251F0((s32)D_02006F84, layer);
+                        sub_080251F0((s32)gCamera, layer);
                         addScreenObject(screen, sub_08000D54(allocateObject(0x3CC), layer,
                             *(s32 *)(*(u8 **)(levelData + 0x1C) + entryIndex * 12 + 8)), 1);
                     }
                     if (*(s32 *)(*(u8 **)(levelData + 0x1C) + entryIndex * 12 + 4) & 2) {
-                        sub_080251F0((s32)D_02006F84, layer);
+                        sub_080251F0((s32)gCamera, layer);
                         {
                             s32 value = *(s32 *)(*(u8 **)(levelData + 0x1C) + entryIndex * 12 + 8);
                             s32 hi = value >> 16;

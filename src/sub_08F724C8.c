@@ -1,5 +1,5 @@
 void sub_08F6C32C(void);
-s32 sub_08F6CCE0(void);
+s32 getMultibootLinkLocalPlayerId(void);
 s32 sub_08F6CDB8(void);
 void sub_08F6D094(void);
 extern void *initMpMenu(void *, void *, u8);
@@ -34,7 +34,7 @@ u8 *sub_08F724C8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     sub_08F6D094();
 
     if (*(u8 *)(arg0 + 0x50) == 0) {
-        a = sub_08F6CCE0();
+        a = getMultibootLinkLocalPlayerId();
         b = sub_08F6CDB8();
         c = sub_08F72788(*(s32 *)(arg0 + 0x40));
         sub_08F74ECC(a, b, c, sub_08F7278C(*(s32 *)(arg0 + 0x40)));

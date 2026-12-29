@@ -1,6 +1,6 @@
 /* identical to sub_08F724C8 (matched), with its names changed by decompdecomp */
 void sub_08F8E158(void);
-s32 sub_08F8EB0C(void);
+s32 getMpLinkLocalPlayerId(void);
 s32 mpGetPlayerCount(void);
 void sub_08F8EEC0(void);
 extern void *mpInitMenu(void *, void *, u8);
@@ -35,7 +35,7 @@ u8 *mpInitSendingDataScreen(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     sub_08F8EEC0();
 
     if (*(u8 *)(arg0 + 0x50) == 0) {
-        a = sub_08F8EB0C();
+        a = getMpLinkLocalPlayerId();
         b = mpGetPlayerCount();
         c = sub_08F94250(*(s32 *)(arg0 + 0x40));
         sub_08F96F04(a, b, c, sub_08F94254(*(s32 *)(arg0 + 0x40)));

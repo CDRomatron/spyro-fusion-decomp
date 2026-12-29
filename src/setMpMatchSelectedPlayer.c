@@ -8,4 +8,4 @@ void *sub_08F6EB40(EB *o, s32 i) {
 }
 void setMpMatchSelectedPlayer(EB *o, s32 v) { o->v5C = v; }
 s32 *sub_08F6EB34(EB *o) { return o->arr; }
-s32 sub_08F6EB28(EB *o, s32 i) { return o->arr[i]; }
+s32 getMpMatchPlayerId(EB *o, s32 i) { return o->arr[i]; }

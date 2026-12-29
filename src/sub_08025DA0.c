@@ -8,7 +8,7 @@ typedef struct { s32 x, y; } Vec2;
 Vec2 *sub_08018AB0(s32);
 Vec2 *sub_08018AAC(s32);
 typedef struct { u8 pad[0x24]; s32 a24, a28, a2C; } O20C;
-void sub_0802520C(O20C *o, s32 x, s32 y) {
+void setCameraPosition(O20C *o, s32 x, s32 y) {
     Vec2 *v;
     s32 t;
     v = sub_08018AB0(o->a2C);

@@ -32,7 +32,7 @@ extern u8 sub_08036540();
 extern s32 waitForVBlank();
 extern s32 getSoundPlayer();
 extern s32 playSound();
-extern s32 handleLevelCompletion(), loadRequestedScreen(), sub_08012E40(), sub_08012ED8(), sub_08012F5C();
+extern s32 handleLevelCompletion(), loadRequestedScreen(), sub_08012E40(), sub_08012ED8(), launchMultibootTransfer();
 extern s32 sub_08013044(), sub_08013104(), sub_080133A8(), sub_080133E4(), sub_080133E8();
 extern s32 sub_08013418(), sub_080134D4(), sub_0801353C(), sub_080135A4(), sub_08013618();
 extern s32 sub_080136B8(), sub_08013728(), sub_0801379C(), sub_08013854(), sub_0801388C();
@@ -194,7 +194,7 @@ void sub_0801245C(Obj *o)
         case 42:
         {
             s32 a = D_02000E14[sub_08014BB4(getGameProgress())];
-            sub_08012F5C(o, a, D_0805DD84[sub_08014BB4(getGameProgress())]);
+            launchMultibootTransfer(o, a, D_0805DD84[sub_08014BB4(getGameProgress())]);
             break;
         }
         case 46:

@@ -12,7 +12,7 @@ void sub_08F6C084(void) {
     D_030011C0 = 0;
 }
 
-s32 sub_08F6CCE0(void) { return gMultibootLinkLocalPlayerId; }
+s32 getMultibootLinkLocalPlayerId(void) { return gMultibootLinkLocalPlayerId; }
 
 s32 sub_08F6CDB8(void) { return gMultibootLinkPlayerCount; }
 

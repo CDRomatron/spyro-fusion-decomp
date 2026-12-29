@@ -17,7 +17,7 @@ void sub_08014CA8(struct Tbl *t, s32 i) {
     if (isCurrentLevelType0(t, i)) t->e[i].state = 2;
 }
 
-s32 sub_08014C8C(struct Tbl *t, s32 i) {
+u8 sub_08014C8C(struct Tbl *t, s32 i) {
     s32 r = 0;
     if (t->e[i].state > 1) r = 1;
     return r;

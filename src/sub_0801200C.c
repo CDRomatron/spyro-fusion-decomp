@@ -1,9 +1,9 @@
-extern s32 sub_08011F28(s32);
+extern s32 getObjectListByType(s32);
 extern void sub_080123A0(s32, s32);
 extern void sub_0800DB58(s32, s32);
 
 void sub_0801200C(s32 a, s32 b) {
-    sub_080123A0(sub_08011F28(b), a);
+    sub_080123A0(getObjectListByType(b), a);
     sub_0800DB58(a, b);
 }
 

@@ -8,8 +8,8 @@ typedef struct {
     CamVec offset;
     s32 state;
 } Cam;
-extern void *D_02006F84;
-void sub_08006DE8(Cam *camera);
+extern void *gCamera;
+void applyCameraShake(Cam *camera);
 void sub_08006EF4();
 void sub_08006F00();
 void sub_08006F10();
@@ -18,7 +18,7 @@ void sub_08007008();
 void sub_08007038();
 void sub_08007068();
 void sub_08007078();
-void sub_0802520C(void *a, s32 x, s32 y);
+void setCameraPosition(void *a, s32 x, s32 y);
 
 static inline void CamVec_Add(CamVec *v, s32 x, s32 y)
 {
@@ -83,7 +83,7 @@ void updateCamera(Cam *camera)
         sub_08007078(camera);
     }
     if (camera->f14 > 0)
-        sub_08006DE8(camera);
+        applyCameraShake(camera);
     else
-        sub_0802520C(D_02006F84, camera->pos.x, camera->pos.y);
+        setCameraPosition(gCamera, camera->pos.x, camera->pos.y);
 }

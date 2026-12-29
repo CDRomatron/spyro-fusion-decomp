@@ -1,4 +1,4 @@
-extern u8 *D_020069F4;
+extern u8 *gObjectListTable;
 void sub_080122D4(u32 a, u8 *obj);
 void sub_0801B248(u8 *obj);
 void sub_0800E3C4(u8 *obj);
@@ -8,26 +8,26 @@ static inline void Call(u8 *obj) {
 }
 
 void sub_08011C2C(void) {
-    u8 *obj = *(u8 **)D_020069F4;
+    u8 *obj = *(u8 **)gObjectListTable;
 
-    sub_080122D4(*(u32 *)((u8 *)D_020069F4 + 0x2C), obj);
+    sub_080122D4(*(u32 *)((u8 *)gObjectListTable + 0x2C), obj);
     Call(obj);
     sub_0801B248(obj);
-    sub_080122D4(*(u32 *)((u8 *)D_020069F4 + 0x1C), obj);
-    sub_080122D4(*(u32 *)((u8 *)D_020069F4 + 0x0C), obj);
-    sub_080122D4(*(u32 *)((u8 *)D_020069F4 + 0x20), obj);
+    sub_080122D4(*(u32 *)((u8 *)gObjectListTable + 0x1C), obj);
+    sub_080122D4(*(u32 *)((u8 *)gObjectListTable + 0x0C), obj);
+    sub_080122D4(*(u32 *)((u8 *)gObjectListTable + 0x20), obj);
     Call(obj);
     sub_0801B248(obj);
-    sub_080122D4(*(u32 *)((u8 *)D_020069F4 + 0x04), obj);
-    sub_080122D4(*(u32 *)((u8 *)D_020069F4 + 0x08), obj);
-    sub_080122D4(*(u32 *)((u8 *)D_020069F4 + 0x28), obj);
-    sub_080122D4(*(u32 *)((u8 *)D_020069F4 + 0x30), obj);
+    sub_080122D4(*(u32 *)((u8 *)gObjectListTable + 0x04), obj);
+    sub_080122D4(*(u32 *)((u8 *)gObjectListTable + 0x08), obj);
+    sub_080122D4(*(u32 *)((u8 *)gObjectListTable + 0x28), obj);
+    sub_080122D4(*(u32 *)((u8 *)gObjectListTable + 0x30), obj);
     sub_0800E3C4(obj);
     Call(obj);
     sub_0801B248(obj);
-    sub_080122D4(*(u32 *)((u8 *)D_020069F4 + 0x24), obj);
-    sub_080122D4(*(u32 *)((u8 *)D_020069F4 + 0x10), obj);
-    sub_080122D4(*(u32 *)((u8 *)D_020069F4 + 0x14), obj);
+    sub_080122D4(*(u32 *)((u8 *)gObjectListTable + 0x24), obj);
+    sub_080122D4(*(u32 *)((u8 *)gObjectListTable + 0x10), obj);
+    sub_080122D4(*(u32 *)((u8 *)gObjectListTable + 0x14), obj);
     Call(obj);
     sub_0801B248(obj);
 }

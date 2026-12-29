@@ -1,7 +1,7 @@
 extern void sub_08F759B8(s32, s32);
 extern s32 sub_08F6EB20(u8 *);
-extern s32 sub_08F6EB24(u8 *);
-extern s32 sub_08F6EB28(s32, s32);
+extern s32 getMpMatchPlayerCount(u8 *);
+extern s32 getMpMatchPlayerId(s32, s32);
 extern void sub_08F75678(void);
 extern u8 gMpMatchState[];
 
@@ -20,7 +20,7 @@ void sub_08F6FFE0(s32 a, s32 b) {
     sub_08F759B8(4, 0x40);
     h = (Hdr *)0x06000000;
     h->fC = sub_08F6EB20(gMpMatchState);
-    h->f10 = sub_08F6EB24(gMpMatchState);
+    h->f10 = getMpMatchPlayerCount(gMpMatchState);
     i = 0;
 loop1:
     h->a[i] = -1;
@@ -33,10 +33,10 @@ loop1:
         goto test2;
 loop2:
         *p++ = *(s32 *)(gMpMatchState + 0x1C + n * 4);
-        h->b[n] = sub_08F6EB28((s32)gMpMatchState, n);
+        h->b[n] = getMpMatchPlayerId((s32)gMpMatchState, n);
         n++;
 test2:
-        if (n < sub_08F6EB24(gMpMatchState)) goto loop2;
+        if (n < getMpMatchPlayerCount(gMpMatchState)) goto loop2;
     }
     sub_08F75678();
 }

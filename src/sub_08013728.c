@@ -9,7 +9,7 @@ void sub_08034DB8(s32);
 s32 allocateObject(s32);
 void sub_0800027C(void *, s32, void *);
 void updateInput(void *);
-void *sub_08019D24(s32, void *);
+void *initWorldLevelMessageScreen(s32, void *);
 
 void sub_08013728(u8 *o, s32 arg1, struct ThreeWords *arg2) {
     struct VObjD4 *v;
@@ -29,7 +29,7 @@ void sub_08013728(u8 *o, s32 arg1, struct ThreeWords *arg2) {
         *(s32 *)(o + 0xC) = 0;
     }
     updateInput(gInput);
-    *(void **)(o + 0xC) = sub_08019D24(allocateObject(0x18), &D_02000E5C);
+    *(void **)(o + 0xC) = initWorldLevelMessageScreen(allocateObject(0x18), &D_02000E5C);
     *(s32 *)(o + 4) = 0x17;
     sub_08034DB8(8);
 }

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK sub_08F92864(void *);                       /* extern */
 M2C_UNK spawnRandomObjectNearRectCenter(void *);                       /* extern */
-M2C_UNK sub_08F929C4(void *);                       /* extern */
+M2C_UNK updateMpTargetScoring(void *);                       /* extern */
 M2C_UNK aimObjectAtPowerupPlayer(void *);                       /* extern */
 M2C_UNK updateMultiplayerMatchFrame();                             /* extern */
 M2C_UNK sub_08F94FD4(void *);                       /* extern */
@@ -30,7 +30,7 @@ void sub_08F927EC(void *arg0) {
     if (M2C_FIELD(arg0, u8 *, 0xBC) != 0) {
         sub_08F92864(arg0);
         if (M2C_FIELD(arg0, s32 *, 0x70) != 0) {
-            sub_08F929C4(arg0);
+            updateMpTargetScoring(arg0);
             sub_08F95524(0x03002158, M2C_FIELD(arg0, s32 *, 0x100));
         } else {
             spawnRandomObjectNearRectCenter(arg0);

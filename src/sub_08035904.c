@@ -1,6 +1,6 @@
 s32 sub_08000278(void *, s32);
 s32 sub_0800E42C(s32, void *, void *);
-void sub_08023CC4(void *, void *);
+void resolveObjectPosition(void *, void *);
 s32 sub_08012058(s32, s32);
 
 void sub_08035904(u8 *o, u8 *arg1) {
@@ -18,7 +18,7 @@ void sub_08035904(u8 *o, u8 *arg1) {
             s32 tmp = *(s32 *)(o + 0x300);
             if (tmp != 0) v = tmp;
         }
-        sub_08023CC4(sp0, o);
+        resolveObjectPosition(sp0, o);
         q = arg1 + 4;
         res = sub_0800E42C(v, sp0, q);
         if (res != 0) {

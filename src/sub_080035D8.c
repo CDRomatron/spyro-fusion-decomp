@@ -3,7 +3,7 @@ typedef struct { s32 x, y; } Vec2s;
 s32 getRandomNumber(void);
 void *allocateObject(s32 size);
 void *initLevelObjectBase(void *p, void *d, Vec2s pos, Byte1 a, Byte1 b, s32 c);
-void sub_08012028(void *, s32);
+void setObjectState(void *, s32);
 extern u8 D_080DD348[];
 extern u8 D_080DD31C[];
 
@@ -14,5 +14,5 @@ void sub_080035D8(u8 *o) {
         r = initLevelObjectBase(allocateObject(0x1E4), D_080DD348, pos, (Byte1){(s32)r}, (Byte1){(s32)r}, (s32)r);
     else
         r = initLevelObjectBase(allocateObject(0x1E4), D_080DD31C, pos, (Byte1){(s32)r}, (Byte1){(s32)r}, (s32)r);
-    if (r != NULL) sub_08012028(r, 2);
+    if (r != NULL) setObjectState(r, 2);
 }

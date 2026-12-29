@@ -19,7 +19,7 @@ s32 sub_08F8DA58();
 u16 mpRandomBelow(s32 *, s32);
 s32 mpGetObjectPlayerId(s32);
 u8 *sub_08F903FC(s32);
-void sub_08F90B80(s32);
+void mpPaddleReleaseHeldSprite(s32);
 void sub_08F93790(void *, void *);
 extern void mpAddScreenChild(u8 *, s32, u8);
 void mpSetPlayerScore(void *, s32, s32);
@@ -60,7 +60,7 @@ loop:
                         *effectSlot = effect;
                         mpAddScreenChild(obj, effect, 1);
                     }
-                    sub_08F90B80(entry);
+                    mpPaddleReleaseHeldSprite(entry);
                     if (mpGetWinner(gUnknown_03002158) == -1) {
                         s32 playerId = mpGetObjectPlayerId(entry);
                         mpSetPlayerScore(gUnknown_03002158, playerId, mpGetPlayerScore(gUnknown_03002158, mpGetObjectPlayerId(entry)) - 1);

@@ -29,13 +29,13 @@ typedef struct { u8 b; } __attribute__((packed)) Byte1;
 extern u8 D_080DD240[];
 void *allocateObject(s32);
 void *initLevelObjectBase(void *, void *, s32, s32, Byte1, Byte1, s32);
-void sub_08012028(void *, s32);
+void setObjectState(void *, s32);
 void sub_080168D0(u8 *p) {
     s32 x = *(s32 *)(p + 0x178);
     s32 y = *(s32 *)(p + 0x17C);
     void *o = initLevelObjectBase(allocateObject(0x1E4), D_080DD240, x, y, (Byte1){0}, (Byte1){0}, 0);
     if (o)
-        sub_08012028(o, 2);
+        setObjectState(o, 2);
     *(s32 *)(p + 0x1E0) = *(s32 *)(p + 0x1E4);
 }
 

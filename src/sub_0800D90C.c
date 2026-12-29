@@ -24,7 +24,7 @@ s32 sub_0800D92C(u8 *o) {
     return r;
 }
 
-s32 sub_0800D90C(u8 *o) {
+u8 sub_0800D90C(u8 *o) {
     s32 r = 0;
     if (*(s32 *)(o + 0xAC) != 0 || *(s32 *)(o + 0x150) != 0)
         r = 1;

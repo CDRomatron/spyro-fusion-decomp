@@ -1,4 +1,4 @@
-s32 sub_08F6CCE0(void);
+s32 getMultibootLinkLocalPlayerId(void);
 s32 sub_08F6CDB8(void);
 void *allocateMpObject(s32);
 s32 sub_08F6F5F4(void *, s32, s32);
@@ -8,7 +8,7 @@ s32 sub_08F71208(void *, s32, s32);
 s32 sub_08F743EC(void *, s32, s32);
 s32 sub_08F74818(void *, s32, s32);
 s32 sub_08F6FF40(u32 p, u32 type) {
-    s32 a = sub_08F6CCE0();
+    s32 a = getMultibootLinkLocalPlayerId();
     s32 b = sub_08F6CDB8();
     switch (type) {
     case 2: return sub_08F6F5F4(allocateMpObject(0xBC), a, b);

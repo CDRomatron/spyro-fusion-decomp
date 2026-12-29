@@ -1,4 +1,4 @@
-s32 sub_0801E2D0(void *arg0) {
+s8 sub_0801E2D0(void *arg0) {
     s32 var_r2;
     var_r2 = 0;
     if ((*((s32 *)((s8 *)arg0 + 0x2F8))) == 0) {

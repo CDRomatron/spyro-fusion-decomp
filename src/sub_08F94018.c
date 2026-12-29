@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08F8E1C0();                             /* extern */
+M2C_UNK initMpLinkConnection();                             /* extern */
 M2C_UNK sub_08F8EEC0();                             /* extern */
 M2C_UNK sub_08F93144(void *, s32);                  /* extern */
 s32 sub_08F95DA0();                                 /* extern */
@@ -36,7 +36,7 @@ void sub_08F94018(void *arg0, s32 arg1) {
     sub_08F8EEC0();
     sub_08F8EEC0();
     sub_08F8EEC0();
-    sub_08F8E1C0();
+    initMpLinkConnection();
     sub_08F95F6C(sub_08F95DA0(), *(s32 *)0x0200F48C);
     sub_08F93144(arg0, arg1);
 }

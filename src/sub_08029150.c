@@ -1,7 +1,7 @@
 extern u8 *D_02006FD0;
 extern s32 D_02006FD4;
 void sortObjectEntriesByKey(void);
-void sub_08029300(void);
+void processSortedObjectPairs(void);
 struct S150 { u32 unk0; u32 unk4; u8 unk8; };
 void sub_08029150(void) {
     s32 n, off;
@@ -29,5 +29,5 @@ void sub_08029150(void) {
     if (n < *cnt) goto loop;
     end:
     sortObjectEntriesByKey();
-    sub_08029300();
+    processSortedObjectPairs();
 }

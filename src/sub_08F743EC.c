@@ -1,6 +1,6 @@
 s32 sub_08F6DD30(s32, void *, void *, void *, void *, s32);
 void initMultiplayerMatchScreen(void);
-s32 sub_08F6EB24(u8 *);
+s32 getMpMatchPlayerCount(u8 *);
 void sub_08F6EB58(u8 *, s32, s32);
 extern void addMpScreenObject(u8 *, s32, u8);
 s32 sub_08F71FC8(s32, void *, void *, void *, void *);
@@ -22,7 +22,7 @@ loop:
     sub_08F6EB58(gMpMatchState, i, *(s32 *)(gMpMatchState + 0x2C + i * 4) * 2 + 0x14);
     i++;
 test:
-    if (i < sub_08F6EB24(gMpMatchState)) goto loop;
+    if (i < getMpMatchPlayerCount(gMpMatchState)) goto loop;
 
     return arg0;
 }

@@ -3,7 +3,7 @@ typedef struct { s16 off; s16 pad; s32 val; } VTableEntry;
 typedef struct { u8 b; } __attribute__((packed)) Byte1;
 typedef struct { u8 lo:6; u8 hi:2; } Bits7;
 extern u8 D_02005EF8[];
-extern s32 D_02006F84;
+extern s32 gCamera;
 extern s32 D_02000EDC;
 void sub_0800027C(void *, s32, s32);
 s8 sub_0800389C(s32 *, s32);
@@ -30,7 +30,7 @@ static inline void SetupSpriteCallbacks(u8 *obj, u8 param3, u8 param4) {
     sub_0800027C(SPRITE_PTR + entry->off, param4, entry->val);
     sprite = SPRITE_PTR;
     entry = (VTableEntry *)(*(u8 **)(sprite + 0x30) + 0x38);
-    sub_0800027C(sprite + entry->off, sub_080251E4(D_02006F84), entry->val);
+    sub_0800027C(sprite + entry->off, sub_080251E4(gCamera), entry->val);
     ((Bits7 *)(obj + 7))->hi = *(s32 *)(SPRITE_PTR + 0x24);
 }
 

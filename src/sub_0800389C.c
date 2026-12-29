@@ -1,4 +1,4 @@
-s32 sub_0800389C(void *arg0, void *arg1) {
+u8 sub_0800389C(void *arg0, void *arg1) {
     s32 r2, r3, r6 = 0, r5 = 0;
     r2 = *(s32 *)arg0;
     r3 = *(s32 *)arg1;

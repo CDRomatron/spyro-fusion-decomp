@@ -2,7 +2,7 @@ typedef struct { s32 x, y; } V2;
 void *allocateObject(s32);
 void initCameraLayers(void *, s32);
 extern u8 D_02004B18[];
-extern void *D_02006F84;
+extern void *gCamera;
 extern V2 D_0805E55C;
 
 typedef struct {
@@ -34,7 +34,7 @@ static inline void Obj44_Init(Obj44 *o) {
 }
 
 void sub_08025370(s32 arg) {
-    void **p = &D_02006F84;
+    void **p = &gCamera;
     Obj44 *o = allocateObject(0x44);
     Obj44_Init(o);
     *p = o;

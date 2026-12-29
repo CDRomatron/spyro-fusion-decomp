@@ -14,14 +14,14 @@ void sub_08F6DBD8(void *p) {
 }
 
 typedef struct { s32 a, b; } AB;
-AB *sub_08F6D96C(s32);
+AB *getObjectVelocity(s32);
 u16 sub_08F6D428(s32);
 void sub_08F6DBE4(s32, s32);
 void sub_08F6DC70(s32 o, s32 lim) {
-    AB *p1 = sub_08F6D96C(o);
-    AB *p2 = sub_08F6D96C(o);
-    AB *p3 = sub_08F6D96C(o);
-    AB *p4 = sub_08F6D96C(o);
+    AB *p1 = getObjectVelocity(o);
+    AB *p2 = getObjectVelocity(o);
+    AB *p3 = getObjectVelocity(o);
+    AB *p4 = getObjectVelocity(o);
     u16 v = sub_08F6D428(p1->a * p2->a + p3->b * p4->b);
     if (v > lim) sub_08F6DBE4(o, lim);
 }

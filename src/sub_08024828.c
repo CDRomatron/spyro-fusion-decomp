@@ -34,7 +34,7 @@ struct SCC { u8 p[8]; void *p8; };
 struct BCC { void *p0; void *p4; };
 struct XCC { u8 p[4]; void *p4; };
 
-PairCC *sub_08023CC4(PairCC *dst, u8 *arg1) {
+PairCC *resolveObjectPosition(PairCC *dst, u8 *arg1) {
     PairCC tmp, res;
     void *obj = *(void **)(arg1 + 0x1C0);
     struct SCC *a = obj;

@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK sub_08F78FB8();                             /* extern */
 
-void sub_08F78F6C(void) {
+void sub_08F78F6C(void *arg0, s32 arg1) {
     sub_08F78FB8();
 }

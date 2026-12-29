@@ -9,15 +9,15 @@ typedef struct {
 } O734EC;
 u8 isBallApproachingPaddle(O734EC *, void *);
 Vec2i *getObjectPosition(void *);
-Vec2i *sub_08F6D96C(void *);
+Vec2i *getObjectVelocity(void *);
 void sub_08F6DBE4(void *, s32);
 
 void pullBallToPaddle(O734EC *o, void *a1) {
     if (isBallApproachingPaddle(o, a1)) {
         s32 dx = o->pos.x - getObjectPosition(a1)->x;
         s32 dy = o->pos.y - getObjectPosition(a1)->y;
-        sub_08F6D96C(a1)->x = dx / 16;
-        sub_08F6D96C(a1)->y = dy / 16;
+        getObjectVelocity(a1)->x = dx / 16;
+        getObjectVelocity(a1)->y = dy / 16;
         if ((o->f5C & 0xFFFF00) == 0x3C00)
             sub_08F6DBE4(a1, 0x40);
         else

@@ -14,7 +14,7 @@ extern u8 sub_0800D92C(u8 *);
 extern void sub_080070F0(s32);
 extern void sub_0801C77C(u8 *);
 
-void setTextLabelText(u8 *o) {
+void setTextLabelText(u8 *o, void *arg1) {
     copyString(o + 4);
 }
 

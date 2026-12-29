@@ -18,7 +18,7 @@ typedef struct {
 extern u8 D_02010264[];
 s32 sub_08F73B40(void);
 void sub_08F73D9C(s32, void *, s32);
-Vec *sub_08F6D96C(Actor *);
+Vec *getObjectVelocity(Actor *);
 Vec *getObjectPosition(Actor *);
 s32 sub_08F72D3C(s32);
 u8 isBallTouchingPaddle(Bouncer *, Vec *);
@@ -39,8 +39,8 @@ static inline s32 Min(s32 a, s32 b)
 
 #define APPROACH(speed, axis)                                                      \
     {                                                                              \
-        Vec *vel = sub_08F6D96C(o);                                                \
-        s32 a = ABS(sub_08F6D96C(o)->speed);                                       \
+        Vec *vel = getObjectVelocity(o);                                                \
+        s32 a = ABS(getObjectVelocity(o)->speed);                                       \
         s32 d = getObjectPosition(o)->axis - pos.axis;                                  \
         s32 sign = 1;                                                              \
         s32 base;                                                                  \
@@ -60,31 +60,31 @@ u8 deflectBall(Bouncer *self, Actor *o)
 
     sub_08F73D9C(sub_08F73B40(), D_02010264, 0x100);
     pos = self->pos;
-    sub_08F6D96C(o);
-    sub_08F6D96C(o);
+    getObjectVelocity(o);
+    getObjectVelocity(o);
 
     switch (self->dir) {
     case 0:
-        sub_08F6D96C(o)->y = NEG_ABS(sub_08F6D96C(o)->y);
+        getObjectVelocity(o)->y = NEG_ABS(getObjectVelocity(o)->y);
         APPROACH(y, x);
         break;
     case 1:
-        sub_08F6D96C(o)->x = ABS(sub_08F6D96C(o)->x);
+        getObjectVelocity(o)->x = ABS(getObjectVelocity(o)->x);
         APPROACH(x, y);
         break;
     case 2:
-        sub_08F6D96C(o)->y = ABS(sub_08F6D96C(o)->y);
+        getObjectVelocity(o)->y = ABS(getObjectVelocity(o)->y);
         APPROACH(y, x);
         break;
     case 3:
-        sub_08F6D96C(o)->x = NEG_ABS(sub_08F6D96C(o)->x);
+        getObjectVelocity(o)->x = NEG_ABS(getObjectVelocity(o)->x);
         APPROACH(x, y);
         break;
     }
 
     while (isBallTouchingPaddle(self, getObjectPosition(o))) {
-        getObjectPosition(o)->x += sub_08F6D96C(o)->x;
-        getObjectPosition(o)->y += sub_08F6D96C(o)->y;
+        getObjectPosition(o)->x += getObjectVelocity(o)->x;
+        getObjectPosition(o)->y += getObjectVelocity(o)->y;
     }
 
     sub_08F6DCF8(o, sub_08F72C40(self));

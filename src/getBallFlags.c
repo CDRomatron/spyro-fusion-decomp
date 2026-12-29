@@ -7,13 +7,13 @@ u32 sub_08F6CFF0(u32 *p) {
 }
 
 void multibootResetLink(void);
-extern u8 D_03001604;
+extern u8 gMultibootLinkActive;
 void sub_08F6CDA4(void) {
     multibootResetLink();
-    D_03001604 = 1;
+    gMultibootLinkActive = 1;
 }
 
-s32 sub_08F6D96C(s32 x) {
+s32 getObjectVelocity(s32 x) {
     return x + 0x50;
 }
 

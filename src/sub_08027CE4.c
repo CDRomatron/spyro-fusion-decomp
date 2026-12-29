@@ -2,7 +2,7 @@ typedef struct { s32 x, y, z; } Vec3;
 typedef struct { s32 x, y; } Pair;
 struct VEnt { s16 adj; s16 pad2; Vec3 (*fn)(void *); };
 extern void sub_080278E0(u8 *);
-extern void sub_08027288(u8 *, Vec3 *);
+extern void updatePlayerHorizontalMovement(u8 *, Vec3 *);
 extern void sub_08026FFC(u8 *);
 extern void sub_0802709C(u8 *);
 extern void sub_08027A20(u8 *, Vec3 *);
@@ -19,7 +19,7 @@ void sub_08027CE4(u8 *o) {
         sub_080278E0(o);
     } else {
         Pair *dst;
-        sub_08027288(o, &v);
+        updatePlayerHorizontalMovement(o, &v);
         sub_08026FFC(o);
         sub_0802709C(o);
         sub_08027A20(o, &v);

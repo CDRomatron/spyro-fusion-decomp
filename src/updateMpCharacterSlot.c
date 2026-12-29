@@ -23,7 +23,7 @@ void sub_08F73D9C(s32, void *, s32);
 void sub_08F73F98(void *, s32);
 void sub_08F73FFC(Anim *);
 void playMpSpriteAnimation(Anim *, s32, s32);
-extern s32 D_0200E4F0[];
+extern s32 gMpPlayerIconAnimIds[];
 extern u8 D_02010228[];
 extern G368 gMpMatchState;
 
@@ -46,12 +46,12 @@ void updateMpCharacterSlot(Obj *o)
         } else {
             if (HAS(flags, 0x20)) {
                 o->choices[o->idx] = sub_08F6F1B0(o, o->choices[o->idx]);
-                playMpSpriteAnimation(&o->anim[1], D_0200E4F0[o->choices[o->idx]], 0);
+                playMpSpriteAnimation(&o->anim[1], gMpPlayerIconAnimIds[o->choices[o->idx]], 0);
                 sub_08F73D9C(sub_08F73B40(), D_02010228, 0x100);
             }
             if (HAS(flags, 0x10)) {
                 o->choices[o->idx] = sub_08F6F18C(o, o->choices[o->idx]);
-                playMpSpriteAnimation(&o->anim[1], D_0200E4F0[o->choices[o->idx]], 0);
+                playMpSpriteAnimation(&o->anim[1], gMpPlayerIconAnimIds[o->choices[o->idx]], 0);
                 sub_08F73D9C(sub_08F73B40(), D_02010228, 0x100);
             }
         }

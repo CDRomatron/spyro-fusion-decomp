@@ -6,7 +6,7 @@ typedef struct
 extern void *allocateObject(s32);
 extern void *sub_08009A14(void *, s32, s32, u8, Byte1);
 extern void *sub_08030624(void *, s32, s32, s32, Byte1, Byte1);
-extern void sub_08012028(s32, s32);
+extern void setObjectState(s32, s32);
 extern u8 D_082DC694[];
 extern u8 D_08291CE4[];
 
@@ -108,7 +108,7 @@ void createMenuItemObjects(u8 *obj, s32 arg1)
 
     {
       u8 *slotsBase = obj + (0xEE * 2);
-      sub_08012028(*((s32 *) inline_fn(slotsBase, i)), 7);
+      setObjectState(*((s32 *) inline_fn(slotsBase, i)), 7);
     }
   }
 

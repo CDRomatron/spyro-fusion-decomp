@@ -13,7 +13,7 @@ s32 getSoundPlayer(void);
 s32 sub_08029C98(void);
 extern u8 D_02006D18[];
 
-s32 sub_08018F98(void) {
+s32 sub_08018F98(s32 arg0) {
     s32 r5;
     u8 r4;
     s32 base;

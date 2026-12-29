@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08F6CCE0();                             /* extern */
+M2C_UNK getMultibootLinkLocalPlayerId();                             /* extern */
 
 s32 sub_08F6BC2C(void) {
-    return sub_08F6CCE0();
+    return getMultibootLinkLocalPlayerId();
 }

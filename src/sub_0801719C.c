@@ -4,7 +4,7 @@ typedef struct { s32 x, y; } Vec2i;
 void *allocateObject(s32);
 void setScriptProgress(void *, s32);
 s32 getScriptProgress(void *);
-void sub_08012028(void *, s32);
+void setObjectState(void *, s32);
 void *initLevelObjectBase(void *, void *, Vec2i, Byte1, Byte1, s32);
 void sub_0802162C(void *);
 extern u8 gScriptController[];
@@ -22,7 +22,7 @@ void sub_0801719C(u8 *o)
     if (r != NULL) {
         if (*(*(u8 **)(o + 0x1C0) + 0x28) != 0)
             sub_0802162C(r);
-        sub_08012028(r, 2);
+        setObjectState(r, 2);
         setScriptProgress(gScriptController, getScriptProgress(gScriptController) / 2);
     }
 }

@@ -1,11 +1,11 @@
 typedef struct { s16 delta; s16 pad; s32 fn; } VEnt;
 typedef struct { VEnt *vt; } VObj;
-extern VObj *D_02006F84;
+extern VObj *gCamera;
 s32 divide(s32, s32);
 void updateCamera(s32);
 void sub_08000278(void *, s32);
 void sub_0800C484(void *);
-void sub_08011B48(void);
+void updateDisplayObjects(void);
 void sub_08029150(void);
 void sub_0803113C(void);
 void sub_08028A88(void *);
@@ -30,11 +30,11 @@ void updateMinigameScene(Obj288 *o)
         else
             o->x44 = divide(o->count, 45);
         updateCamera(o->x34);
-        v = D_02006F84;
+        v = gCamera;
         e = (VEnt *)((u8 *)v->vt + 0x10);
         sub_08000278((u8 *)v + e->delta, e->fn);
         sub_0800C484(o);
-        sub_08011B48();
+        updateDisplayObjects();
         sub_08029150();
         sub_0803113C();
     } else {

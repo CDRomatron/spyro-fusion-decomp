@@ -5,7 +5,7 @@ extern s32 getObjectPosition(void *);
 extern u8 isWithinDistance(u8 *, s32, s32);
 extern void sub_08F6DCC4(void *, s32);
 extern Info *getBallFlags(void *);
-extern s32 sub_08F6EB24(void *);
+extern s32 getMpMatchPlayerCount(void *);
 extern void sub_08F7180C(Msg *);
 extern u8 gMpMatchState[];
 extern Msg D_0200E4B8;
@@ -24,7 +24,7 @@ void sub_08F71C68(u8 *this, void *arg1)
   case 4:
   {
     s32 n = getBallFlags(arg1)->n;
-    if (n < sub_08F6EB24(gMpMatchState))
+    if (n < getMpMatchPlayerCount(gMpMatchState))
     {
       Msg m = D_0200E4B8;
       m.c = n;

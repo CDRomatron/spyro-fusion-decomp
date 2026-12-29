@@ -4,7 +4,7 @@ extern s32 D_03000EA8, D_03000EAC, D_03000EB0, D_03000EB4;
 extern List *D_03000ED0[4];
 void *mpAllocateObject(s32);
 void *sub_08F98190(s32);
-void sub_08F8EC38(s32);
+void initMpLinkCommunication(s32);
 void sub_08F8DBE4(void);
 
 static inline List *NewList(s32 n)
@@ -34,6 +34,6 @@ void sub_08F8DB14(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4)
     p[1] = NewList(n);
     p[2] = NewList(n);
     p[3] = NewList(n);
-    sub_08F8EC38(a0);
+    initMpLinkCommunication(a0);
     sub_08F8DBE4();
 }

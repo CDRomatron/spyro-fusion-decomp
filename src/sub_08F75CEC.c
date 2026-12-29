@@ -1,7 +1,7 @@
 extern void *D_03000674[2];
 extern void *D_03000644;
 extern void *D_0300065C;
-extern void *D_03003110[4];
+extern void *gMpPlayerSpriteBases[4];
 extern void *gMpSpriteDataBase;
 void sub_08F76150(void *);
 
@@ -18,8 +18,8 @@ void sub_08F75CEC(s32 n) {
     i = 0;
     if (i < n) {
 loop:
-        if (D_03003110[i]) sub_08F76150(D_03003110[i]);
-        D_03003110[i] = 0;
+        if (gMpPlayerSpriteBases[i]) sub_08F76150(gMpPlayerSpriteBases[i]);
+        gMpPlayerSpriteBases[i] = 0;
         i++;
         if (i < n) goto loop;
     }

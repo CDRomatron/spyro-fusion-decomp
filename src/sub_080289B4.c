@@ -1,4 +1,4 @@
-extern s32 D_02006F84;
+extern s32 gCamera;
 extern s32 gObjPaletteCache;
 extern s32 gBgPaletteCache;
 extern s32 gObjTileAllocator;
@@ -20,7 +20,7 @@ void *allocateObject(s32);
 s32 sub_08011E2C(void);
 void *sub_0800715C(s32, s32);
 void sub_08007130(s32);
-void sub_0802520C(s32, s32, s32);
+void setCameraPosition(s32, s32, s32);
 void sub_08024C30(s32);
 void sub_0803113C(void);
 void sub_0801206C(void);
@@ -56,8 +56,8 @@ void sub_080289B4(void *arg0, s32 arg1)
     a = allocateObject(0x44);
     *p34 = sub_0800715C((s32)a, sub_08011E2C());
     sub_08007130(4);
-    sub_0802520C(D_02006F84, *(s32 *)((u8 *)*p34 + 4), *(s32 *)((u8 *)*p34 + 8));
-    sub_08024C30(D_02006F84);
+    setCameraPosition(gCamera, *(s32 *)((u8 *)*p34 + 4), *(s32 *)((u8 *)*p34 + 8));
+    sub_08024C30(gCamera);
     sub_0803113C();
     sub_0801206C();
     applyDisplayControl();

@@ -15,9 +15,9 @@ extern void sub_0803039C(Obj *);
 extern void updateLevelObjectMovement(Obj *);
 extern void sub_08030470(RectI *, Obj *);
 extern s32 sub_0800389C(s32, RectI *);
-extern s32 sub_0802512C(s32);
+extern s32 getCameraTop(s32);
 extern void setObjectSortY(Obj *, s32);
-extern s32 D_02000EDC, D_02006F84;
+extern s32 D_02000EDC, gCamera;
 
 /**
  * Updates a level object after movement: rebuilds its world/screen bounds,
@@ -81,7 +81,7 @@ void updateLevelObject(Obj *obj) {
     if ((s8)visible != 0) {
         s32 topY = *posY;
         u32 objHeight = base[5] << 8;
-        s32 cameraY = sub_0802512C(D_02006F84);
+        s32 cameraY = getCameraTop(gCamera);
         setObjectSortY(obj, 0x84F - ((s32)(topY - (objHeight >> 1) - cameraY) >> 8));
     }
 }

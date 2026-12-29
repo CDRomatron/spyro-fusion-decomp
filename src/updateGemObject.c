@@ -35,7 +35,7 @@ s32 getRandomNumber(void);
 u8 sub_0800D90C(GemObject *obj);
 u8 sub_0800D8EC(GemObject *obj);
 void sub_0800027C(u8 *obj, s32 arg1, s32 arg2);
-void sub_08023ADC(GemObject *obj);
+void updateGemObjectDisplay(GemObject *obj);
 
 /**
  * Updates a gem object: handles collection (adds gem, spawns sparkle, tracks count),
@@ -78,5 +78,5 @@ void updateGemObject(GemObject *o)
         GemSpriteInfo *e = ((GemSprite *)s)->info;
         sub_0800027C(s + e->x18, sgn, e->x1C);
     }
-    sub_08023ADC(o);
+    updateGemObjectDisplay(o);
 }

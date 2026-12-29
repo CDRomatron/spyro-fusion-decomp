@@ -1,4 +1,4 @@
-void sub_0803676C(s32, s32);
+void decompressData(s32, s32);
 u32 sub_08036848(s32);
 s32 sub_08036DAC(s32);
 void _call_via_r3(void *, s32 *, s32 *, s32);
@@ -44,7 +44,7 @@ void sub_080188E8(u8 *arg0, u8 *arg1, s32 arg2)
   *((u8 *) (new_var + 0x35)) = b15;
   r = sub_08036DAC((sub_08036848(*((s32 *) arg1)) >> 3) << 3);
   *((s32 *) (new_var + 0x2C)) = r;
-  sub_0803676C(r, *((s32 *) arg1));
+  decompressData(r, *((s32 *) arg1));
   sub_080312D4(*((s32 *) (new_var + 0x64)), *((s32 *) (arg1 + 8)));
   dp = (s32 *) 0x0805E0D0;
   d1 = dp[1];

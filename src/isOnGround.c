@@ -1,4 +1,4 @@
-s32 isOnGround(u8 *o) {
+u8 isOnGround(u8 *o) {
     s32 r = 0;
     if (*(s32 *)(o + 0xA8) != 0 || *(s32 *)(o + 0x14C) != 0)
         r = 1;

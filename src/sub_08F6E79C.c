@@ -1,7 +1,7 @@
 void _call_via_r2_08F6D45C(u8 *, s32, s32);
 void sub_08F6E968(u8 *);
 s32 sub_08F6EB20(u8 *);
-s32 sub_08F6EB70(u8 *, s32);
+s32 getMpMatchPlayerScore(u8 *, s32);
 s32 getPlayerLives(u8 *, s32);
 void appendToMpObjectList(u8 *, s32);
 s32 sub_08F72C40(u8 *);
@@ -16,7 +16,7 @@ u8 sub_08F6E79C(u8 *arg0, s32 arg1) {
     s32 v, r;
 
     d = gMpMatchState;
-    if (sub_08F6EB70(d, sub_08F72C40(arg1)) == 0 || getPlayerLives(d, sub_08F72C40(arg1)) == 0) {
+    if (getMpMatchPlayerScore(d, sub_08F72C40(arg1)) == 0 || getPlayerLives(d, sub_08F72C40(arg1)) == 0) {
         v = sub_08F72C40(arg1);
         if (v == sub_08F6EB20(d)) sub_08F6E968(arg0);
         sub_08F73958(arg1);

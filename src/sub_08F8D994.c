@@ -1,9 +1,9 @@
-void sub_08F8EB0C(void);
+void getMpLinkLocalPlayerId(void);
 void sub_08F8EBD0(void);
 extern s32 D_03000EB8;
 extern u8 *D_03000ED0[];
 
-void sub_08F8DA58(void) { sub_08F8EB0C(); }
+void sub_08F8DA58(void) { getMpLinkLocalPlayerId(); }
 
 s32 sub_08F8DA60(void) {
     s32 r = 0;

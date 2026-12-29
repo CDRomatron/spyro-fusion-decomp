@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *sub_08F6D96C(s32);                            /* extern */
+void *getObjectVelocity(s32);                            /* extern */
 M2C_UNK sub_08F74924(void *);                       /* extern */
 
 void sub_08F744AC(void *arg0) {
@@ -31,7 +31,7 @@ void sub_08F744AC(void *arg0) {
         temp_r0 = M2C_FIELD(arg0, s32 *, 0x74) - 1;
         M2C_FIELD(arg0, s32 *, 0x74) = temp_r0;
         if (temp_r0 <= 0) {
-            temp_r0_2 = sub_08F6D96C(temp_r1);
+            temp_r0_2 = getObjectVelocity(temp_r1);
             __repair_store_0 = (s32) M2C_FIELD(arg0, s32 *, 0x6C);
             __repair_store_1 = (s32) M2C_FIELD(arg0, s32 *, 0x70);
             M2C_FIELD(temp_r0_2, s32 *, 0) = __repair_store_0;

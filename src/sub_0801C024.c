@@ -1,5 +1,5 @@
-s32 sub_0802512C(void *);
-s32 sub_08025140(void *);
+s32 getCameraTop(void *);
+s32 getCameraLeft(void *);
 static inline s32 MakeV(s16 h, u8 b) { return (h << 8) + (b << 7); }
 static inline s32 Adj(s32 base, s32 d, u8 flag) { s32 t = base - d; if (flag) t = base + d; return t; }
 
@@ -16,13 +16,13 @@ void *sub_0801C024(void *arg0) {
     r10 = MakeV(*(s16 *)(p + 2), r1);
     pa = (s32 *)(o + 0x26C);
     r4 = *(s32 *)(o + 0x178);
-    r4 = r4 - sub_08025140(*(void **)0x02006F84);
+    r4 = r4 - getCameraLeft(*(void **)0x02006F84);
     pp = (u8 **)(o + 0x1C0);
     v = Adj(r4, r5, (*pp)[0x28]);
     *pa = v;
     pb = (s32 *)(o + 0x270);
     r4 = *(s32 *)(o + 0x17C);
-    r2 = r4 - sub_0802512C(*(void **)0x02006F84);
+    r2 = r4 - getCameraTop(*(void **)0x02006F84);
     v = Adj(r2, r10, (*pp)[0x29]);
     *pb = v;
     *pa >>= 8;

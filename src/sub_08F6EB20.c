@@ -13,7 +13,7 @@ void pushOamEntry(s32 a, s32 b) {
 
 s32 sub_08F6EB20(u8 *a) { return *(s32 *)(a + 0x54); }
 
-s32 sub_08F6EB24(u8 *a) { return *(s32 *)(a + 0x58); }
+s32 getMpMatchPlayerCount(u8 *a) { return *(s32 *)(a + 0x58); }
 
 extern s32 sub_08F6F150(void *, s32);
 s32 sub_08F6F1B0(u8 *arg0, s32 arg1) {

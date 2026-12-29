@@ -3,7 +3,7 @@ extern s32 D_02006CD8, D_02006CDC, D_02006CE0, D_02006CE4;
 extern List *D_02006D00[4];
 void *allocateObject(s32);
 void *sub_08036DAC(s32);
-void sub_080365E0(s32);
+void initLinkCommunication(s32);
 void sub_08018420(void);
 
 static inline List *NewList(s32 n)
@@ -33,6 +33,6 @@ void sub_08018350(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4)
     p[1] = NewList(n);
     p[2] = NewList(n);
     p[3] = NewList(n);
-    sub_080365E0(a0);
+    initLinkCommunication(a0);
     sub_08018420();
 }

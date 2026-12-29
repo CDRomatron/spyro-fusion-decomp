@@ -12,7 +12,7 @@ typedef struct Obj {
 } Obj;
 extern void sub_08000278(void *, s32);
 extern u8 canMoveUpward(Obj *);
-extern void sub_0801D3C8(Obj *, s32, s32);
+extern void sub_0801D3C8(u8 *, s32, u8);
 extern void applyObjectStateById(Obj *, s32, s32);
 extern void sub_0801D438(Obj *, s32);
 extern u8 *getPlayerControlState(Obj *);

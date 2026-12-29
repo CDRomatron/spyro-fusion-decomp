@@ -12,7 +12,7 @@ void *sub_08002490(void *arg0, void *unused, s32 arg2, s32 arg3) {
 }
 
 extern void sub_08002D8C(void *, s32);
-extern void sub_08002E2C(void *);
+extern void spawnPairedLevelObjects(void *);
 extern s32 sub_080099B4(s32);
 
 void sub_080031C0(u8 *arg0) {
@@ -28,7 +28,7 @@ void sub_080031C0(u8 *arg0) {
         }
     } else {
 block_5:
-        sub_08002E2C(arg0);
+        spawnPairedLevelObjects(arg0);
     }
     if ((sub_080099B4(*(s32 *)(arg0 + 0x1E8)) << 0x18) != 0 &&
         (sub_080099B4(*(s32 *)(arg0 + 0x1EC)) << 0x18) != 0) {

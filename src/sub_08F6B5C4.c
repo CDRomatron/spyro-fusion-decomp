@@ -12,10 +12,10 @@ extern struct List *D_030011A8[];
 void sub_08F6D3FC(s32);
 s32 sub_08F6D402(void);
 s32 sub_08F708D4(void *);
-void sub_08F6B4E8(s32);
+void resetMultibootLinkChannels(s32);
 void sub_08F7097C(struct Chan *);
 void sub_08F70954(struct Chan *);
-void sub_08F6C478(u16);
+void enqueueMultibootLinkSendWord(u16);
 u8 sub_08F6CCEC(s32, u16 *);
 void sub_08F6CD38(void);
 u8 sub_08F6CD60(void);
@@ -61,12 +61,12 @@ static inline s32 Checksum(void)
 static inline void SendInput(void)
 {
     s32 keys = (u16)D_03002494[1] & 0x3FF;
-    sub_08F6C478(((Checksum() << 10) & 0x7C00) | keys);
+    enqueueMultibootLinkSendWord(((Checksum() << 10) & 0x7C00) | keys);
 }
 static inline void SendInput2(void)
 {
     s32 keys = D_03002494[1] & 0x3FF;
-    sub_08F6C478(((Checksum() << 10) & 0x7C00) | keys);
+    enqueueMultibootLinkSendWord(((Checksum() << 10) & 0x7C00) | keys);
 }
 static inline void ResetAll(void)
 {
@@ -90,7 +90,7 @@ static inline void ResetAll(void)
     D_030011BC = z;
 }
 
-#define SEND() { s32 keys = (u16)D_03002494[1] & 0x3FF; s32 k; x = sub_08F6D402(); for (k = 0; k < D_03001190; k++) x ^= D_030010C0[k].crc; sub_08F6C478((((D_030011A0 ^ x) << 10) & 0x7C00) | keys); }
+#define SEND() { s32 keys = (u16)D_03002494[1] & 0x3FF; s32 k; x = sub_08F6D402(); for (k = 0; k < D_03001190; k++) x ^= D_030010C0[k].crc; enqueueMultibootLinkSendWord((((D_030011A0 ^ x) << 10) & 0x7C00) | keys); }
 #define SendInput() SEND()
 #define SendInput2() SEND()
 s32 sub_08F6B5C4(void)
@@ -167,7 +167,7 @@ SendInput();
             if (++D_030011B8 == D_030011BC * 5) {
                 if (D_03001180)
                     sub_08F6D458(D_03001184, D_03001180);
-                sub_08F6B4E8(sub_08F6CDB8());
+                resetMultibootLinkChannels(sub_08F6CDB8());
                 goto end;
             }
         } else if (!sub_08F6CD6C() || !sub_08F6CDB8()) {

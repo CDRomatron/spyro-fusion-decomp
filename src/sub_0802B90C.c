@@ -37,13 +37,13 @@ void sub_0802B90C(void *arg0, s32 arg1) {
 }
 
 /* sub_0802B898 */
-extern s32 sub_0802512C(s32);
-extern s32 sub_08025140(s32);
-extern s32 D_02006F84;
+extern s32 getCameraTop(s32);
+extern s32 getCameraLeft(s32);
+extern s32 gCamera;
 void sub_0802B898(s32 *o) {
-    s32 *p = &D_02006F84;
-    s32 a = o[0] - sub_08025140(*p);
-    s32 b = o[1] - sub_0802512C(*p);
+    s32 *p = &gCamera;
+    s32 a = o[0] - getCameraLeft(*p);
+    s32 b = o[1] - getCameraTop(*p);
     o[0] = a >> 8;
     o[1] = b >> 8;
 }

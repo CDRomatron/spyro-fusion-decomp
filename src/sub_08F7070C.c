@@ -25,7 +25,7 @@ typedef struct {
     u8 g5 : 1;
     u8 g6 : 2;
 } BfObj33;
-void sub_08F7070C(BfObj33 *o, s32 a) {
+void sub_08F7070C(BfObj33 *o, s8 a) {
     s32 v = (u8)a;
     sub_08F74134(o, v);
     o->g4 = v;

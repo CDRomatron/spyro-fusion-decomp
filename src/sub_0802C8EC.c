@@ -2,7 +2,7 @@ extern u32 sub_08000278(void *, s32);
 extern s32 sub_0800D8EC(void *);
 extern s32 sub_0800D90C(void *);
 extern u8 *getPlayerControlState(void *);
-extern void sub_0802CA6C(void *);
+extern void handlePlayerVerticalInput(void *);
 
 static inline u32 CallAt(u8 *arg0, u8 *base, s32 off) {
     u8 *q = base + off;
@@ -22,7 +22,7 @@ void sub_0802C8EC(void *arg0) {
             CallAt(arg0, *(u8 **)arg0, 0x130);
         }
     }
-    sub_0802CA6C(arg0);
+    handlePlayerVerticalInput(arg0);
     if ((getPlayerControlState(arg0)[8] >> 1) & 1) {
         CallAt(arg0, *(u8 **)arg0, 0x160);
     }

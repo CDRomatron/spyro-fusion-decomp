@@ -38,7 +38,7 @@ struct Obj18508 {
     u8 unk2E;
 };
 extern void sub_08F925A4(struct Sub14 *);
-extern void sub_08F92674(struct Obj18508 *);
+extern void resetMpLinkChannel(struct Obj18508 *);
 struct Obj18508 *sub_08F92648(struct Obj18508 *o) {
     s32 n = 0x10;
     o->unk4 = 0;
@@ -47,12 +47,12 @@ struct Obj18508 *sub_08F92648(struct Obj18508 *o) {
     o->unk10 = n;
     o->buf = D_08F98190(n * 2);
     sub_08F925A4(&o->sub);
-    sub_08F92674(o);
+    resetMpLinkChannel(o);
     return o;
 }
 
 extern void sub_08F925CC(struct Sub14 *, s32);
-void sub_08F92674(struct Obj18508 *o) {
+void resetMpLinkChannel(struct Obj18508 *o) {
     o->unk4 = 0;
     o->unk8 = 0;
     o->unkC = 0;

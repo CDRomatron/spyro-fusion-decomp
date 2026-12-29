@@ -1,6 +1,6 @@
 void sub_08034044(void *);
 s32 sub_08034994(void *);
-extern void sub_0801A098(u8 *, u8);
+extern void buildMultibootPacket(u8 *, u8);
 void sub_0801A194(void *);
 s32 sub_0801A1CC(void *);
 s32 sub_0801A1F8(void *);
@@ -56,7 +56,7 @@ void sub_0801A288(u8 *o)
         sub_08034044(o + 0x38);
         if (sub_08034994(o + 0x38)) {
             *(s32 *)(o + 0x28) = 5;
-            sub_0801A098(o, 1);
+            buildMultibootPacket(o, 1);
             sub_0801A194(o);
         }
     }

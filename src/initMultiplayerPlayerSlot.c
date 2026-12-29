@@ -1,7 +1,7 @@
 typedef struct { s32 a, b, c, d; } Blk4;
 typedef struct { s32 a, b; } Pair;
 typedef struct { u8 b0:1; u8 b1:1; u8 b2:1; u8 b3:1; u8 rest:4; u8 x[3]; } Flags;
-extern s32 D_03003110[];
+extern s32 gMpPlayerSpriteBases[];
 extern s32 gMpSpriteDataBase;
 extern u8 D_03000E74[];
 s32 getMpSpriteDataPtr(s32, s32);
@@ -24,7 +24,7 @@ u8 *initMultiplayerPlayerSlot(u8 *obj, s32 playerId, s32 slotIndex, u8 *setupDat
     s32 y;
     Flags *flags;
     u8 *q;
-    sub_08F74C50(obj, 1, getMpSpriteDataPtr(D_03003110[playerId], 1));
+    sub_08F74C50(obj, 1, getMpSpriteDataPtr(gMpPlayerSpriteBases[playerId], 1));
     *(u32 *)(obj + 0x00) = (u32)D_03000E74;
     *(s32 *)(obj + 0x4C) = playerId;
     *(s32 *)(obj + 0x50) = slotIndex;

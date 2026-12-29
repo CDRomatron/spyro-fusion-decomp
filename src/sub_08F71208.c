@@ -7,7 +7,7 @@ void *sub_08F720D0(s32, void *, void *, void *, void *);
 void *sub_08F712D8(s32, void *, void *, void *, void *, void *);
 extern void addMpScreenObject(u8 *, s32, u8);
 s32 allocateMpObject(s32);
-s32 sub_08F6EB24(void *);
+s32 getMpMatchPlayerCount(void *);
 void sub_08F6EB58(void *, s32, s32);
 
 s32 sub_08F71208(void *arg, s32 arg1, s32 arg2) {
@@ -26,6 +26,6 @@ body:
     sub_08F6EB58(gMpMatchState, i, v * 2 + 0x14);
     i++;
 test:
-    if (i < sub_08F6EB24(gMpMatchState)) goto body;
+    if (i < getMpMatchPlayerCount(gMpMatchState)) goto body;
     return s;
 }

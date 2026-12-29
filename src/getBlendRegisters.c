@@ -16,7 +16,7 @@ void sub_08022BBC(s32, s32);
 s32 sub_08022BC0(void);
 void sub_08031C4C(void);
 void sub_08031C74(void);
-void sub_0803676C(s32, s32);
+void decompressData(s32, s32);
 void SoftResetExram(s32);
 void sub_0803144C(void) {
     s32 r5 = sub_08022BC0();
@@ -27,7 +27,7 @@ void sub_0803144C(void) {
     sub_08018F98();
     sub_08031C4C();
     if (r5 == 0x17 || (0x300 & ~*(u16 *)0x04000130) == 0x300) {
-        sub_0803676C(0x02000000, (s32)0x08979BC8);
+        decompressData(0x02000000, (s32)0x08979BC8);
         SoftResetExram(0xFE);
     }
 }

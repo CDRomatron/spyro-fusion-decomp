@@ -14,18 +14,18 @@ typedef struct {
     s32 f2C;
     s32 f30;
 } S;
-extern S *D_020069F4;
+extern S *gObjectListTable;
 
 void sub_0801206C(void) {
-    sub_0801232C(D_020069F4->f8);
-    sub_0801232C(D_020069F4->fC);
-    sub_0801232C(D_020069F4->f10);
-    sub_0801232C(D_020069F4->f14);
-    sub_0801232C(D_020069F4->f18);
-    sub_0801232C(D_020069F4->f1C);
-    sub_0801232C(D_020069F4->f20);
-    sub_0801232C(D_020069F4->f24);
-    sub_0801232C(D_020069F4->f28);
-    sub_0801232C(D_020069F4->f2C);
-    sub_0801232C(D_020069F4->f30);
+    sub_0801232C(gObjectListTable->f8);
+    sub_0801232C(gObjectListTable->fC);
+    sub_0801232C(gObjectListTable->f10);
+    sub_0801232C(gObjectListTable->f14);
+    sub_0801232C(gObjectListTable->f18);
+    sub_0801232C(gObjectListTable->f1C);
+    sub_0801232C(gObjectListTable->f20);
+    sub_0801232C(gObjectListTable->f24);
+    sub_0801232C(gObjectListTable->f28);
+    sub_0801232C(gObjectListTable->f2C);
+    sub_0801232C(gObjectListTable->f30);
 }

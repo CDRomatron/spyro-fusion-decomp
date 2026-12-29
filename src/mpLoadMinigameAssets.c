@@ -1,4 +1,4 @@
-void sub_08F8ED40(void *dst, u32 *src);
+void decompressBiosData(void *dst, u32 *src);
 u32 sub_08F8EE1C(u32 *arg0);
 void sub_08F8F2E4(void *h);
 u32 *sub_08F9421C(void *p, s32 i);
@@ -25,7 +25,7 @@ extern s32 *D_03002E68;
     s32 **tab = base; \
     s32 **dst = expr; \
     *dst = sub_08F98190(size); \
-    sub_08F8ED40(*dst, data); \
+    decompressBiosData(*dst, data); \
     **dst = 0x8000; \
     sub_08F8F2E4(*dst); \
 }

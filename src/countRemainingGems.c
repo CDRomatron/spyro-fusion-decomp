@@ -1,4 +1,4 @@
-extern s32 sub_08011F28(s32);
+extern s32 getObjectListByType(s32);
 extern void *getObjectListItem(void *, s32);
 typedef struct { u32 pad; u32 type; } LevelObjectInfo;
 typedef struct { s32 count; s32 index; } GemCountContext;
@@ -12,7 +12,7 @@ s32 countRemainingGems(u8 *player) {
     GemCountContext context;
     context.count = 0;
     {
-        u8 *list = *(u8 **)((u8 *)sub_08011F28(1) + 4);
+        u8 *list = *(u8 **)((u8 *)getObjectListByType(1) + 4);
         s32 objectCount = *(s32 *)(list + 0xC); s32 remainder;
         context.index = 0;
         if (context.count >= objectCount) goto list1_done;
@@ -38,7 +38,7 @@ list1_main:
 list1_done:
     }
     {
-        u8 *list = *(u8 **)((u8 *)sub_08011F28(1) + 8);
+        u8 *list = *(u8 **)((u8 *)getObjectListByType(1) + 8);
         s32 objectCount = *(s32 *)(list + 0xC); s32 remainder;
         context.index = 0;
         if (context.index >= objectCount) goto list2_done;

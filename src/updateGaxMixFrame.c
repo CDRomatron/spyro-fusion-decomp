@@ -4,7 +4,7 @@ typedef struct Sub { u8 pad0[0x0C]; u16 f0C; u8 pad1[4]; u16 f12; u8 pad2[0x24];
 typedef struct Ent { u8 pad0[0x12]; u8 f12; u8 pad1[4]; u8 f17; u8 f18; u8 f19; u8 pad2[0x2E]; s32 f48; } Ent;
 typedef struct Obj { u8 pad0[4]; Sub *f04; u8 pad1[0x10]; Ent *ents[1]; u8 pad2[4]; s32 f20; Frame *f24; Frame *f28; Frame *f2C; s32 f30; s32 f34; u8 pad3[0x10]; s32 f48; u8 pad4[8]; s32 f54; u8 pad5[2]; u8 f5A; u8 pad6[2]; u8 f5D; u8 f5E; u8 pad7[0x15]; u16 f74; } Obj;
 void CpuFastSet(s32 *, void *, s32);
-void sub_08038C94(Ent *, s32);
+void advanceGaxVoiceState(Ent *, s32);
 void sub_08038F78(Ent *, s32);
 void updateGaxMixMode(void);
 static inline void MemZero(void *dst, s32 size) {
@@ -26,7 +26,7 @@ void updateGaxMixFrame(void) {
     if (GOBJ->f04->f12 > 0xFF) GOBJ->f04->f12 = 0xFF;
     GOBJ->ents[GOBJ->f20]->f17 = GOBJ->f04->f12;
     state = GOBJ; state->f74 = state->f04->f0C; state->ents[state->f20]->f12 = 1;
-    if (GOBJ->f5A == 0) sub_08038C94(GOBJ->ents[GOBJ->f20], GOBJ->ents[GOBJ->f20]->f48);
+    if (GOBJ->f5A == 0) advanceGaxVoiceState(GOBJ->ents[GOBJ->f20], GOBJ->ents[GOBJ->f20]->f48);
     if (GOBJ->f28 != NULL) {
         GOBJ->f5E = 1; GOBJ->f2C = GOBJ->f24;
         sub_08038F78(GOBJ->ents[GOBJ->f20], GOBJ->f30 + GOBJ->f2C->step * GOBJ->f48);

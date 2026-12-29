@@ -18,7 +18,7 @@ struct O96
   s32 x290;
 };
 unsigned int memcpy(void *, void *, s32);
-s32 sub_080096B0(struct O96 *o)
+u8 sub_080096B0(struct O96 *o)
 {
   unsigned int r = 0;
   Elem12 new_var3[2];

@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798577485.4096122,
- "revision": 28014,
+ "saved_at": 1798586129.905441,
+ "revision": 28181,
  "title": "SPYRO ORANGE",
  "platform": "gba",
  "game": {
@@ -789,7 +789,7 @@
    ]
   },
   "16313400:150531128": {
-   "function": "sub_08F8EC38",
+   "function": "initMpLinkCommunication",
    "vram": 150531128,
    "toolchain": "agbcc",
    "flags": [
@@ -816,7 +816,7 @@
    ]
   },
   "16352640:150570368": {
-   "function": "sub_08F98580",
+   "function": "initGaxPlayerSlotMp",
    "vram": 150570368,
    "toolchain": "agbcc",
    "flags": [
@@ -1051,7 +1051,7 @@
   },
   "3568:134221296": {
    "vram": 134221296,
-   "function": "sub_08000DF0",
+   "function": "buildWaveScanlineTable",
    "toolchain": "agbcc",
    "flags": [
     "-O2",
@@ -1249,7 +1249,7 @@
   },
   "159520:134377248": {
    "vram": 134377248,
-   "function": "sub_08026F20",
+   "function": "resetBoundedSpriteAnimations",
    "toolchain": "agbcc",
    "flags": [
     "-O2",
@@ -1287,7 +1287,7 @@
   },
   "16329636:150547364": {
    "vram": 150547364,
-   "function": "sub_08F92BA4",
+   "function": "initMpKingOfTheHillMinigame",
    "toolchain": "agbcc",
    "flags": [
     "-Os",
@@ -1323,7 +1323,7 @@
   },
   "16468320:150686048": {
    "vram": 150686048,
-   "function": "sub_08FB4960",
+   "function": "decompressRleToLayer",
    "toolchain": "agbcc_arm",
    "flags": [
     "-O2",
@@ -1426,7 +1426,7 @@
   },
   "106648:134324376": {
    "vram": 134324376,
-   "function": "sub_0801A098",
+   "function": "buildMultibootPacket",
    "toolchain": "agbcc",
    "flags": [
     "-O2",
@@ -1706,7 +1706,7 @@
   },
   "16182544:150400272": {
    "vram": 150400272,
-   "function": "sub_08F6ED10",
+   "function": "drawMpMatchPlayerScores",
    "toolchain": "agbcc",
    "flags": [
     "-O1"
@@ -1988,7 +1988,7 @@
   },
   "16196592:150414320": {
    "vram": 150414320,
-   "function": "sub_08F723F0",
+   "function": "drawTextLines",
    "toolchain": "agbcc",
    "flags": [
     "-Os",
@@ -1997,7 +1997,7 @@
   },
   "16334520:150552248": {
    "vram": 150552248,
-   "function": "sub_08F93EB8",
+   "function": "renderTextLines",
    "toolchain": "agbcc",
    "flags": [
     "-Os",
@@ -2409,7 +2409,7 @@
   },
   "188516:134406244": {
    "vram": 134406244,
-   "function": "sub_0802E064",
+   "function": "updateScriptControlledObject",
    "toolchain": "agbcc",
    "flags": [
     "-O2",
@@ -2427,7 +2427,7 @@
   },
   "16176344:150394072": {
    "vram": 150394072,
-   "function": "sub_08F6D4D8",
+   "function": "getPaddleAiInput",
    "toolchain": "agbcp",
    "flags": [
     "-O2",
@@ -2456,7 +2456,7 @@
   },
   "16321616:150539344": {
    "vram": 150539344,
-   "function": "sub_08F90C50",
+   "function": "mpPaddleUpdateHeldSprite",
    "toolchain": "agbcc",
    "flags": [
     "-Os",
@@ -2582,7 +2582,7 @@
   },
   "16329156:150546884": {
    "vram": 150546884,
-   "function": "sub_08F929C4",
+   "function": "updateMpTargetScoring",
    "toolchain": "agbcc",
    "flags": [
     "-Os",
@@ -2687,7 +2687,7 @@
   },
   "16182688:150400416": {
    "vram": 150400416,
-   "function": "sub_08F6EDA0",
+   "function": "drawMpMatchPlayerIcons",
    "toolchain": "agbcc",
    "flags": [
     "-Os",
@@ -2714,7 +2714,7 @@
   },
   "16171924:150389652": {
    "vram": 150389652,
-   "function": "sub_08F6C394",
+   "function": "startMultibootLink",
    "toolchain": "agbcp",
    "flags": [
     "-O2",
@@ -2724,7 +2724,7 @@
    ]
   },
   "16310720:150528448": {
-   "function": "sub_08F8E1C0",
+   "function": "initMpLinkConnection",
    "vram": 150528448,
    "toolchain": "agbcp",
    "flags": [
@@ -2735,7 +2735,7 @@
    ]
   },
   "220008:134437736": {
-   "function": "sub_08035B68",
+   "function": "initLinkConnection",
    "vram": 134437736,
    "toolchain": "agbcp",
    "flags": [
@@ -3432,10 +3432,10 @@
    "matched_by": "opencode-hy4-flash-free-3",
    "readable": false
   },
-  "sub_08000DF0": {
+  "buildWaveScanlineTable": {
    "vram": 134221296,
    "matched_by": "opencode-hy4-flash-free-4",
-   "readable": false
+   "readable": true
   },
   "sub_08000EC8": {
    "vram": 134221512,
@@ -3477,10 +3477,10 @@
    "matched_by": "opencode-hy4-flash-free-2",
    "readable": false
   },
-  "sub_08001090": {
+  "renderTilemapRow": {
    "vram": 134221968,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_0800116C": {
    "vram": 134222188,
@@ -3842,10 +3842,10 @@
    "matched_by": "restored",
    "readable": false
   },
-  "sub_0800231C": {
+  "initLevelGateScreen": {
    "vram": 134226716,
    "matched_by": "opencode-hy4-flash-free-3",
-   "readable": false
+   "readable": true
   },
   "sub_080023F8": {
    "vram": 134226936,
@@ -3927,10 +3927,10 @@
    "matched_by": "restored",
    "readable": false
   },
-  "sub_08002E2C": {
+  "spawnPairedLevelObjects": {
    "vram": 134229548,
    "matched_by": "permuter",
-   "readable": false
+   "readable": true
   },
   "SpawnLevelObjectVariant": {
    "vram": 134229784,
@@ -4637,10 +4637,10 @@
    "matched_by": "claude-opus-medium-1",
    "readable": true
   },
-  "sub_08006DE8": {
+  "applyCameraShake": {
    "vram": 134245864,
    "matched_by": "claude-opus-medium-1",
-   "readable": false
+   "readable": true
   },
   "sub_08006EC4": {
    "vram": 134246084,
@@ -4812,10 +4812,10 @@
    "matched_by": "you",
    "readable": false
   },
-  "sub_0800744C": {
+  "clearBothCardBitsets": {
    "vram": 134247500,
    "matched_by": "opencode-hy4-flash-free-2",
-   "readable": false
+   "readable": true
   },
   "sub_08007520": {
    "vram": 134247712,
@@ -5662,10 +5662,10 @@
    "matched_by": "opencode-hy4-flash-free-3",
    "readable": false
   },
-  "sub_0800B23C": {
+  "dmaBlitRows": {
    "vram": 134263356,
    "matched_by": "permuter-4294967766",
-   "readable": false
+   "readable": true
   },
   "sub_0800B310": {
    "vram": 134263568,
@@ -5782,17 +5782,17 @@
    "matched_by": "claude-opus-5-5-1",
    "readable": false
   },
-  "sub_0800BAB4": {
+  "spawnBurstEffects": {
    "vram": 134265524,
    "matched_by": "claude-opus-medium-2",
-   "readable": false
+   "readable": true
   },
   "sub_0800BB88": {
    "vram": 134265736,
    "matched_by": "permuter-4294967788",
    "readable": false
   },
-  "sub_0800BC18": {
+  "findFreeObjectSlot": {
    "vram": 134265880,
    "matched_by": "claude-opus-5-5-3",
    "readable": false
@@ -6602,10 +6602,10 @@
    "matched_by": "restored",
    "readable": true
   },
-  "sub_08011B48": {
+  "updateDisplayObjects": {
    "vram": 134290248,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_08011C2C": {
    "vram": 134290476,
@@ -6635,19 +6635,19 @@
   "getObjectsOfType": {
    "vram": 134291012,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
-  "sub_08011F28": {
+  "getObjectListByType": {
    "vram": 134291240,
    "matched_by": "opencode-hy4-flash-free-4",
-   "readable": false
+   "readable": true
   },
   "sub_0801200C": {
    "vram": 134291468,
    "matched_by": "opencode-hy4-flash-free-2",
    "readable": false
   },
-  "sub_08012028": {
+  "setObjectState": {
    "vram": 134291496,
    "matched_by": "autopilot",
    "readable": false
@@ -6807,10 +6807,10 @@
    "matched_by": "opencode-hy4-flash-free-4",
    "readable": false
   },
-  "sub_08012F5C": {
+  "launchMultibootTransfer": {
    "vram": 134295388,
    "matched_by": "permuter",
-   "readable": false
+   "readable": true
   },
   "sub_08013044": {
    "vram": 134295620,
@@ -7507,10 +7507,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
-  "sub_0801523C": {
+  "initTimedScreen": {
    "vram": 134304316,
    "matched_by": "opencode-hy4-flash-free-4",
-   "readable": false
+   "readable": true
   },
   "destroyCompoundScreenObject": {
    "vram": 134304548,
@@ -7677,10 +7677,10 @@
    "matched_by": "claude-opus-medium-1",
    "readable": true
   },
-  "sub_080167E4": {
+  "updateLevelObjectState": {
    "vram": 134309860,
    "matched_by": "opencode-hy4-flash-free-2",
-   "readable": false
+   "readable": true
   },
   "sub_080168D0": {
    "vram": 134310096,
@@ -8022,10 +8022,10 @@
    "matched_by": "restored",
    "readable": false
   },
-  "sub_08017B50": {
+  "resetLinkState": {
    "vram": 134314832,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "updateLink": {
    "vram": 134315052,
@@ -8117,7 +8117,7 @@
    "matched_by": "you",
    "readable": false
   },
-  "sub_08018508": {
+  "resetLinkChannel": {
    "vram": 134317320,
    "matched_by": "claude-opus-5-5-1",
    "readable": false
@@ -8440,7 +8440,7 @@
   "handleMenuInput": {
    "vram": 134321528,
    "matched_by": "opencode-hy4-flash-free-4",
-   "readable": false
+   "readable": true
   },
   "selectMenuButton": {
    "vram": 134321744,
@@ -8452,22 +8452,22 @@
    "matched_by": "claude-opus-5-5-1",
    "readable": false
   },
-  "sub_080196F0": {
+  "menuMoveDown": {
    "vram": 134321904,
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
-  "sub_0801974C": {
+  "menuMoveUp": {
    "vram": 134321996,
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
-  "sub_080197A8": {
+  "menuMoveRight": {
    "vram": 134322088,
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
-  "sub_080197D4": {
+  "menuMoveLeft": {
    "vram": 134322132,
    "matched_by": "claude-opus-5-5-1",
    "readable": false
@@ -8627,25 +8627,25 @@
    "matched_by": "opencode-hy4-flash-free-2",
    "readable": false
   },
-  "sub_08019D24": {
+  "initWorldLevelMessageScreen": {
    "vram": 134323492,
    "matched_by": "opencode-hy4-flash-free-3",
-   "readable": false
+   "readable": true
   },
   "sub_08019E10": {
    "vram": 134323728,
    "matched_by": "opencode-hy4-flash-free-2",
    "readable": false
   },
-  "sub_08019E2C": {
+  "updateMultibootStatusScreen": {
    "vram": 134323756,
    "matched_by": "claude-opus-5-5-1",
-   "readable": false
+   "readable": true
   },
-  "sub_08019F14": {
+  "drawButtonPromptLabels": {
    "vram": 134323988,
    "matched_by": "claude-opus-5-5-1",
-   "readable": false
+   "readable": true
   },
   "sub_08019FE8": {
    "vram": 134324200,
@@ -8657,10 +8657,10 @@
    "matched_by": "claude-opus-medium-2",
    "readable": false
   },
-  "sub_0801A098": {
+  "buildMultibootPacket": {
    "vram": 134324376,
    "matched_by": "opencode-iceman-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_0801A184": {
    "vram": 134324612,
@@ -8962,7 +8962,7 @@
    "matched_by": "you",
    "readable": false
   },
-  "sub_0801B700": {
+  "createSpriteLevelChild": {
    "vram": 134330112,
    "matched_by": "opencode-hy4-flash-free-2",
    "readable": false
@@ -9722,10 +9722,10 @@
    "matched_by": "claude-opus-5-5-3",
    "readable": true
   },
-  "sub_0801E990": {
+  "updatePlayerStateMachine": {
    "vram": 134343056,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_0801EA74": {
    "vram": 134343284,
@@ -10242,7 +10242,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_080217E4": {
+  "updateLevelObjectFromScript": {
    "vram": 134354916,
    "matched_by": "claude-opus-max-28",
    "readable": false
@@ -10257,15 +10257,15 @@
    "matched_by": "opencode-hy4-flash-free-2",
    "readable": false
   },
-  "sub_0802193C": {
+  "applyScriptedObjectState": {
    "vram": 134355260,
    "matched_by": "opencode-hy4-flash-free-2",
    "readable": false
   },
-  "sub_080219F8": {
+  "updateScriptStateLevelObject": {
    "vram": 134355448,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_08021AE0": {
    "vram": 134355680,
@@ -10722,22 +10722,22 @@
    "matched_by": "claude-opus-5-5-1",
    "readable": false
   },
-  "sub_080239F4": {
+  "updateAttachedObject": {
    "vram": 134363636,
    "matched_by": "claude-opus-medium-1",
-   "readable": false
+   "readable": true
   },
-  "sub_08023ADC": {
+  "updateGemObjectDisplay": {
    "vram": 134363868,
    "matched_by": "permuter",
-   "readable": false
+   "readable": true
   },
   "dispatchQueuedEventMatch": {
    "vram": 134364096,
    "matched_by": "claude-opus-max-3",
    "readable": true
   },
-  "sub_08023CC4": {
+  "resolveObjectPosition": {
    "vram": 134364356,
    "matched_by": "permuter",
    "readable": false
@@ -10867,10 +10867,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
-  "sub_08024CC4": {
+  "updateCameraController": {
    "vram": 134368452,
    "matched_by": "claude-opus-5-5-1",
-   "readable": false
+   "readable": true
   },
   "initCameraLayers": {
    "vram": 134368688,
@@ -10887,12 +10887,12 @@
    "matched_by": "claude-opus-5-5-1",
    "readable": false
   },
-  "sub_080250E8": {
+  "getCameraMinBound": {
    "vram": 134369512,
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_080250F4": {
+  "getCameraMaxBound": {
    "vram": 134369524,
    "matched_by": "opencode-hy4-flash-free-4",
    "readable": false
@@ -10912,12 +10912,12 @@
    "matched_by": "restored",
    "readable": false
   },
-  "sub_0802512C": {
+  "getCameraTop": {
    "vram": 134369580,
    "matched_by": "claude-opus-5-5-1",
    "readable": false
   },
-  "sub_08025140": {
+  "getCameraLeft": {
    "vram": 134369600,
    "matched_by": "claude-opus-5-5-1",
    "readable": false
@@ -10947,7 +10947,7 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
-  "sub_0802520C": {
+  "setCameraPosition": {
    "vram": 134369804,
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
@@ -11157,10 +11157,10 @@
    "matched_by": "permuter",
    "readable": true
   },
-  "sub_08026F20": {
+  "resetBoundedSpriteAnimations": {
    "vram": 134377248,
    "matched_by": "claude-opus-5-5-3",
-   "readable": false
+   "readable": true
   },
   "sub_08026FFC": {
    "vram": 134377468,
@@ -11177,10 +11177,10 @@
    "matched_by": "claude-opus-5-5-1",
    "readable": true
   },
-  "sub_08027288": {
+  "updatePlayerHorizontalMovement": {
    "vram": 134378120,
    "matched_by": "claude-opus-5-5-3",
-   "readable": false
+   "readable": true
   },
   "bounceBallOffPaddle": {
    "vram": 134378360,
@@ -11462,10 +11462,10 @@
    "matched_by": "opencode-hy4-flash-free-2",
    "readable": true
   },
-  "sub_08029300": {
+  "processSortedObjectPairs": {
    "vram": 134386432,
    "matched_by": "claude-opus-5-5-3",
-   "readable": false
+   "readable": true
   },
   "sub_080293E4": {
    "vram": 134386660,
@@ -11770,7 +11770,7 @@
   "initSpinTheWheel": {
    "vram": 134390672,
    "matched_by": "claude-opus-5-5-1",
-   "readable": false
+   "readable": true
   },
   "sub_0802A46C": {
    "vram": 134390892,
@@ -12227,10 +12227,10 @@
    "matched_by": "permuter",
    "readable": false
   },
-  "sub_0802BD2C": {
+  "syncObjectStateFromFlags": {
    "vram": 134397228,
    "matched_by": "claude-opus-2",
-   "readable": false
+   "readable": true
   },
   "updateObjectMovementState": {
    "vram": 134397444,
@@ -12357,10 +12357,10 @@
    "matched_by": "claude-opus-medium-1",
    "readable": false
   },
-  "sub_0802C814": {
+  "handlePlayerHorizontalInput": {
    "vram": 134400020,
    "matched_by": "opencode-hy4-flash-free-4",
-   "readable": false
+   "readable": true
   },
   "sub_0802C8EC": {
    "vram": 134400236,
@@ -12372,7 +12372,7 @@
    "matched_by": "claude-opus-5-5-1",
    "readable": false
   },
-  "sub_0802CA6C": {
+  "handlePlayerVerticalInput": {
    "vram": 134400620,
    "matched_by": "claude-opus-medium-2",
    "readable": false
@@ -12717,10 +12717,10 @@
    "matched_by": "claude-opus-medium-1",
    "readable": true
   },
-  "sub_0802DE28": {
+  "syncLevelObjectWithScript": {
    "vram": 134405672,
    "matched_by": "claude-opus-5-5-10",
-   "readable": false
+   "readable": true
   },
   "sub_0802DF10": {
    "vram": 134405904,
@@ -12737,10 +12737,10 @@
    "matched_by": "you",
    "readable": true
   },
-  "sub_0802E064": {
+  "updateScriptControlledObject": {
    "vram": 134406244,
    "matched_by": "claude-opus-2",
-   "readable": false
+   "readable": true
   },
   "sub_0802E140": {
    "vram": 134406464,
@@ -13072,10 +13072,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "sub_0802F77C": {
+  "updateLevelProgressObjectState": {
    "vram": 134412156,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "sub_0802F868": {
    "vram": 134412392,
@@ -13120,7 +13120,7 @@
   "drawLevelObject": {
    "vram": 134413416,
    "matched_by": "permuter",
-   "readable": false
+   "readable": true
   },
   "sub_0802FD4C": {
    "vram": 134413644,
@@ -14117,10 +14117,10 @@
    "matched_by": "you",
    "readable": false
   },
-  "sub_08035B68": {
+  "initLinkConnection": {
    "vram": 134437736,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "sub_08035C4C": {
    "vram": 134437964,
@@ -14222,10 +14222,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
-  "sub_080365E0": {
+  "initLinkCommunication": {
    "vram": 134440416,
    "matched_by": "opencode-hy4-flash-free-2",
-   "readable": false
+   "readable": true
   },
   "sub_080366CC": {
    "vram": 134440652,
@@ -14247,10 +14247,10 @@
    "matched_by": "claude-opus-5-5-1",
    "readable": false
   },
-  "sub_0803676C": {
+  "decompressData": {
    "vram": 134440812,
    "matched_by": "claude-opus-5-5-1",
-   "readable": false
+   "readable": true
   },
   "sub_08036848": {
    "vram": 134441032,
@@ -14502,10 +14502,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_08038C94": {
+  "advanceGaxVoiceState": {
    "vram": 134450324,
    "matched_by": "opencode-hy4-flash-free-2",
-   "readable": false
+   "readable": true
   },
   "gaxMixPlayer": {
    "vram": 134450552,
@@ -14525,7 +14525,7 @@
   "gaxUpdateSpeech": {
    "vram": 134451164,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "speech_asl": {
    "vram": 134451396,
@@ -14547,10 +14547,10 @@
    "matched_by": "permuter",
    "readable": true
   },
-  "sub_08039450": {
+  "gsmRpeDequantize": {
    "vram": 134452304,
    "matched_by": "opencode-hy4-flash-free-2",
-   "readable": false
+   "readable": true
   },
   "gsmRpeDequantizeAndPosition": {
    "vram": 134452532,
@@ -15307,10 +15307,10 @@
    "matched_by": "opencode-hy4-flash-free-2",
    "readable": false
   },
-  "sub_08F6B4E8": {
+  "resetMultibootLinkChannels": {
    "vram": 150385896,
    "matched_by": "claude-opus-medium-1",
-   "readable": false
+   "readable": true
   },
   "sub_08F6B5C4": {
    "vram": 150386116,
@@ -15547,12 +15547,12 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
-  "sub_08F6C394": {
+  "startMultibootLink": {
    "vram": 150389652,
    "matched_by": "claude-opus-2",
-   "readable": false
+   "readable": true
   },
-  "sub_08F6C478": {
+  "enqueueMultibootLinkSendWord": {
    "vram": 150389880,
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
@@ -15602,7 +15602,7 @@
    "matched_by": "you",
    "readable": false
   },
-  "sub_08F6CCE0": {
+  "getMultibootLinkLocalPlayerId": {
    "vram": 150392032,
    "matched_by": "claude-opus-5-5-1",
    "readable": false
@@ -15652,10 +15652,10 @@
    "matched_by": "opencode-hy4-flash-free-2",
    "readable": false
   },
-  "sub_08F6CE0C": {
+  "initMultibootLinkCommunication": {
    "vram": 150392332,
    "matched_by": "claude-opus-5-5-1",
-   "readable": false
+   "readable": true
   },
   "sub_08F6CEF8": {
    "vram": 150392568,
@@ -15667,10 +15667,10 @@
    "matched_by": "restored",
    "readable": false
   },
-  "sub_08F6CF14": {
+  "unpackCompressedData": {
    "vram": 150392596,
    "matched_by": "you",
-   "readable": false
+   "readable": true
   },
   "sub_08F6CFF0": {
    "vram": 150392816,
@@ -15792,10 +15792,10 @@
    "matched_by": "claude-opus-5-5-10",
    "readable": false
   },
-  "sub_08F6D4D8": {
+  "getPaddleAiInput": {
    "vram": 150394072,
    "matched_by": "claude-opus-2",
-   "readable": false
+   "readable": true
   },
   "sub_08F6D5B4": {
    "vram": 150394292,
@@ -15810,7 +15810,7 @@
   "initMpBackground": {
    "vram": 150394468,
    "matched_by": "claude-opus-medium-2",
-   "readable": false
+   "readable": true
   },
   "sub_08F6D740": {
    "vram": 150394688,
@@ -15857,7 +15857,7 @@
    "matched_by": "claude-opus-5-5-10",
    "readable": false
   },
-  "sub_08F6D96C": {
+  "getObjectVelocity": {
    "vram": 150395244,
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
@@ -16097,12 +16097,12 @@
    "matched_by": "opencode-hy4-flash-free-3",
    "readable": false
   },
-  "sub_08F6EB24": {
+  "getMpMatchPlayerCount": {
    "vram": 150399780,
    "matched_by": "opencode-hy4-flash-free-3",
    "readable": false
   },
-  "sub_08F6EB28": {
+  "getMpMatchPlayerId": {
    "vram": 150399784,
    "matched_by": "claude-opus-5-5-1",
    "readable": false
@@ -16132,7 +16132,7 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
-  "sub_08F6EB70": {
+  "getMpMatchPlayerScore": {
    "vram": 150399856,
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
@@ -16187,22 +16187,22 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_08F6ECF8": {
+  "drawMpMatchHud": {
    "vram": 150400248,
    "matched_by": "you",
    "readable": false
   },
-  "sub_08F6ED10": {
+  "drawMpMatchPlayerScores": {
    "vram": 150400272,
    "matched_by": "claude-opus-medium-2",
    "readable": false
   },
-  "sub_08F6EDA0": {
+  "drawMpMatchPlayerIcons": {
    "vram": 150400416,
    "matched_by": "claude-opus-2",
-   "readable": false
+   "readable": true
   },
-  "sub_08F6EE90": {
+  "drawMpMatchPlayerLives": {
    "vram": 150400656,
    "matched_by": "claude-opus-max-35",
    "readable": false
@@ -16912,10 +16912,10 @@
    "matched_by": "claude-opus-5-5-1",
    "readable": false
   },
-  "sub_08F71B10": {
+  "tryBounceTargetOffPaddle": {
    "vram": 150412048,
    "matched_by": "claude-opus-5-5-10",
-   "readable": false
+   "readable": true
   },
   "sub_08F71BFC": {
    "vram": 150412284,
@@ -17042,10 +17042,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
-  "sub_08F723F0": {
+  "drawTextLines": {
    "vram": 150414320,
    "matched_by": "claude-opus-medium-2",
-   "readable": false
+   "readable": true
   },
   "sub_08F724C8": {
    "vram": 150414536,
@@ -17707,10 +17707,10 @@
    "matched_by": "permuter",
    "readable": false
   },
-  "sub_08F744DC": {
+  "tryCatchTargetOnBounce": {
    "vram": 150422748,
    "matched_by": "claude-opus-5-5-1",
-   "readable": false
+   "readable": true
   },
   "sub_08F745BC": {
    "vram": 150422972,
@@ -18287,10 +18287,10 @@
    "matched_by": "restored",
    "readable": true
   },
-  "sub_08F76534": {
+  "initGaxPlayerSlotOverlay1": {
    "vram": 150431028,
    "matched_by": "restored",
-   "readable": false
+   "readable": true
   },
   "sub_08F7661C": {
    "vram": 150431260,
@@ -18842,10 +18842,10 @@
    "matched_by": "claude-opus-5-5-1",
    "readable": false
   },
-  "sub_08F8D314": {
+  "resetMpLinkChannels": {
    "vram": 150524692,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "mpUpdateLink": {
    "vram": 150524912,
@@ -19082,12 +19082,12 @@
    "matched_by": "claude-opus-5-5-3",
    "readable": false
   },
-  "sub_08F8E1C0": {
+  "initMpLinkConnection": {
    "vram": 150528448,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "sub_08F8E2A4": {
+  "enqueueMpLinkSendWord": {
    "vram": 150528676,
    "matched_by": "autopilot",
    "readable": false
@@ -19137,7 +19137,7 @@
    "matched_by": "you",
    "readable": false
   },
-  "sub_08F8EB0C": {
+  "getMpLinkLocalPlayerId": {
    "vram": 150530828,
    "matched_by": "claude-opus-5-5-1",
    "readable": false
@@ -19187,10 +19187,10 @@
    "matched_by": "opencode-hy4-flash-free-2",
    "readable": false
   },
-  "sub_08F8EC38": {
+  "initMpLinkCommunication": {
    "vram": 150531128,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "sub_08F8ED24": {
    "vram": 150531364,
@@ -19202,10 +19202,10 @@
    "matched_by": "restored",
    "readable": false
   },
-  "sub_08F8ED40": {
+  "decompressBiosData": {
    "vram": 150531392,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "sub_08F8EE1C": {
    "vram": 150531612,
@@ -19340,7 +19340,7 @@
   "mpInitBackground": {
    "vram": 150533012,
    "matched_by": "permuter-4294970172",
-   "readable": false
+   "readable": true
   },
   "sub_08F8F470": {
    "vram": 150533232,
@@ -19432,10 +19432,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
-  "sub_08F8F998": {
+  "collectMpPickupObjects": {
    "vram": 150534552,
    "matched_by": "claude-opus-5-5-1",
-   "readable": false
+   "readable": true
   },
   "mpInitPlayerSelectSlot": {
    "vram": 150534780,
@@ -19597,7 +19597,7 @@
    "matched_by": "claude-opus-2",
    "readable": true
   },
-  "sub_08F90B80": {
+  "mpPaddleReleaseHeldSprite": {
    "vram": 150539136,
    "matched_by": "opencode-hy4-flash-free-2",
    "readable": false
@@ -19617,15 +19617,15 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
-  "sub_08F90C50": {
+  "mpPaddleUpdateHeldSprite": {
    "vram": 150539344,
    "matched_by": "claude-opus-2",
-   "readable": false
+   "readable": true
   },
-  "sub_08F90D30": {
+  "handleMpPaddleContact": {
    "vram": 150539568,
    "matched_by": "claude-opus-5-5-1",
-   "readable": false
+   "readable": true
   },
   "sub_08F90E14": {
    "vram": 150539796,
@@ -19852,10 +19852,10 @@
    "matched_by": "claude-opus-5-5-1",
    "readable": false
   },
-  "sub_08F92114": {
+  "initRandomBonusMinigame": {
    "vram": 150544660,
    "matched_by": "claude-opus-5-5-1",
-   "readable": false
+   "readable": true
   },
   "sub_08F921F0": {
    "vram": 150544880,
@@ -19947,7 +19947,7 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
-  "sub_08F92674": {
+  "resetMpLinkChannel": {
    "vram": 150546036,
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
@@ -19977,20 +19977,20 @@
    "matched_by": "claude-opus-max-30",
    "readable": true
   },
-  "sub_08F929C4": {
+  "updateMpTargetScoring": {
    "vram": 150546884,
    "matched_by": "claude-opus-2",
-   "readable": false
+   "readable": true
   },
   "aimObjectAtPowerupPlayer": {
    "vram": 150547108,
    "matched_by": "claude-opus-max-34",
    "readable": true
   },
-  "sub_08F92BA4": {
+  "initMpKingOfTheHillMinigame": {
    "vram": 150547364,
    "matched_by": "claude-opus-5-5-3",
-   "readable": false
+   "readable": true
   },
   "mpUpdateSessionFrame": {
    "vram": 150547584,
@@ -20377,10 +20377,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
-  "sub_08F93EB8": {
+  "renderTextLines": {
    "vram": 150552248,
    "matched_by": "claude-opus-medium-1",
-   "readable": false
+   "readable": true
   },
   "mpInitSendingDataScreen": {
    "vram": 150552464,
@@ -21787,10 +21787,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "sub_08F98580": {
+  "initGaxPlayerSlotMp": {
    "vram": 150570368,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "sub_08F98668": {
    "vram": 150570600,
@@ -22207,10 +22207,10 @@
    "matched_by": "claude-opus-5-5-3",
    "readable": false
   },
-  "sub_08FB4960": {
+  "decompressRleToLayer": {
    "vram": 150686048,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "sub_08FB4B18": {
    "vram": 150686488,
@@ -22285,7 +22285,7 @@
   "updateLink": "local_source_4294970695",
   "sub_080186E0": "local_source_4294968222",
   "sub_0801A018": "local_source_4294968312",
-  "sub_0801A098": "local_source_4294968313",
+  "buildMultibootPacket": "local_source_4294968313",
   "drawMysteryGame": "local_source_4294968335",
   "loadPaletteSlotColors": "local_source_4294968372",
   "sub_0801C15C": "local_source_4294968389",
@@ -22298,13 +22298,13 @@
   "buildLevelSelectButtons": "local_source_4294970707",
   "sub_08026260": "local_source_4294968770",
   "sub_08026968": "local_source_4294968771",
-  "sub_08026F20": "local_source_4294968778",
-  "sub_08029300": "local_source_4294968837",
+  "resetBoundedSpriteAnimations": "local_source_4294968778",
+  "processSortedObjectPairs": "local_source_4294968837",
   "sub_08029D74": "local_source_4294968876",
   "sub_0802A8F4": "local_source_4294970878",
   "sub_0802C280": "local_source_4294968978",
   "sub_0802CCC4": "local_source_4294968999",
-  "sub_0802E064": "local_source_4294970900",
+  "updateScriptControlledObject": "local_source_4294970900",
   "sub_0802E344": "local_source_4294969061",
   "sub_0802EC58": "local_source_4294969082",
   "collectCollisionLines": "local_source_4294969093",
@@ -22341,16 +22341,16 @@
   "sub_0803B2AC": "local_source_4294969367",
   "partialSortByKey": "local_source_4294969434",
   "sub_08F6B5C4": "local_source_4294970733",
-  "sub_08F6C394": "local_source_4294970977",
-  "sub_08F6D4D8": "local_source_4294970993",
+  "startMultibootLink": "local_source_4294970977",
+  "getPaddleAiInput": "local_source_4294970993",
   "initMpBackground": "local_source_4294969600",
   "spawnMpObjectFromRectCorner": "local_source_4294969624",
   "initMultiplayerMatchScreen": "local_source_4294969629",
   "sub_08F6E1E8": "local_source_4294970999",
   "sub_08F6E510": "local_source_4294969633",
   "sub_08F6EC28": "local_source_4294969661",
-  "sub_08F6ED10": "local_source_4294969665",
-  "sub_08F6EDA0": "local_source_4294971005",
+  "drawMpMatchPlayerScores": "local_source_4294969665",
+  "drawMpMatchPlayerIcons": "local_source_4294971005",
   "sub_08F6F0E0": "local_source_4294969669",
   "initMpPlayerChooseScreen": "local_source_4294971009",
   "sub_08F6F68C": "local_source_4294971011",
@@ -22359,7 +22359,7 @@
   "sub_08F7147C": "local_source_4294971028",
   "mpSpawnObjectForRandomPlayer": "local_source_4294971034",
   "sub_08F722FC": "local_source_4294969797",
-  "sub_08F723F0": "local_source_4294969799",
+  "drawTextLines": "local_source_4294969799",
   "updateMpOptionSelection": "local_source_4294971048",
   "updateMpPlayerSlotAnimation": "local_source_4294971049",
   "handleSioMultiTransfer": "local_source_4294971071",
@@ -22379,14 +22379,14 @@
   "mpInitBackground": "local_source_4294970172",
   "updateMpSessionCharacterSlot": "local_source_4294970193",
   "mpPaddleUpdateActionCharge": "local_source_4294971150",
-  "sub_08F90C50": "local_source_4294971152",
+  "mpPaddleUpdateHeldSprite": "local_source_4294971152",
   "mpDrawDoubleAffineSpriteFrame": "local_source_4294970762",
   "sub_08F92288": "local_source_4294971162",
   "updateHeldItemTimer": "local_source_4294971163",
   "sub_08F9247C": "local_source_4294971164",
-  "sub_08F92BA4": "local_source_4294970262",
+  "initMpKingOfTheHillMinigame": "local_source_4294970262",
   "mpUpdatePlayerObjectProximity": "local_source_4294970263",
-  "sub_08F93EB8": "local_source_4294970331",
+  "renderTextLines": "local_source_4294970331",
   "mpInitMinigame": "local_source_4294970349",
   "updateMultiplayerMatchFrame": "local_source_4294970351",
   "sub_08F94CAC": "local_source_4294970355",
@@ -22407,7 +22407,7 @@
   "sub_08F995B4": "local_source_4294971241",
   "sub_08F99634": "local_source_4294971242",
   "sub_08FB488C": "local_source_4294970633",
-  "sub_08FB4960": "local_source_4294970634",
+  "decompressRleToLayer": "local_source_4294970634",
   "sub_08FB4B18": "local_source_4294970635",
   "sub_08FB4C98": "local_source_4294970636",
   "sub_08FB4DEC": "local_source_4294970637",
@@ -22866,7 +22866,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08000DF0",
+   "name": "buildWaveScanlineTable",
    "vram": 134221296,
    "size": 214,
    "status": "open"
@@ -22920,7 +22920,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08001090",
+   "name": "renderTilemapRow",
    "vram": 134221968,
    "size": 218,
    "status": "open"
@@ -23358,7 +23358,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0800231C",
+   "name": "initLevelGateScreen",
    "vram": 134226716,
    "size": 220,
    "status": "open"
@@ -23460,7 +23460,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08002E2C",
+   "name": "spawnPairedLevelObjects",
    "vram": 134229548,
    "size": 236,
    "status": "open"
@@ -24312,7 +24312,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08006DE8",
+   "name": "applyCameraShake",
    "vram": 134245864,
    "size": 220,
    "status": "open"
@@ -24522,7 +24522,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0800744C",
+   "name": "clearBothCardBitsets",
    "vram": 134247500,
    "size": 212,
    "status": "open"
@@ -25542,7 +25542,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0800B23C",
+   "name": "dmaBlitRows",
    "vram": 134263356,
    "size": 212,
    "status": "open"
@@ -25686,7 +25686,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0800BAB4",
+   "name": "spawnBurstEffects",
    "vram": 134265524,
    "size": 212,
    "status": "open"
@@ -25698,7 +25698,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0800BC18",
+   "name": "findFreeObjectSlot",
    "vram": 134265880,
    "size": 46,
    "status": "open"
@@ -26670,7 +26670,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08011B48",
+   "name": "updateDisplayObjects",
    "vram": 134290248,
    "size": 228,
    "status": "open"
@@ -26712,7 +26712,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08011F28",
+   "name": "getObjectListByType",
    "vram": 134291240,
    "size": 228,
    "status": "open"
@@ -26724,7 +26724,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08012028",
+   "name": "setObjectState",
    "vram": 134291496,
    "size": 28,
    "status": "open"
@@ -26916,7 +26916,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08012F5C",
+   "name": "launchMultibootTransfer",
    "vram": 134295388,
    "size": 232,
    "status": "open"
@@ -27756,7 +27756,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0801523C",
+   "name": "initTimedScreen",
    "vram": 134304316,
    "size": 232,
    "status": "open"
@@ -27960,7 +27960,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080167E4",
+   "name": "updateLevelObjectState",
    "vram": 134309860,
    "size": 236,
    "status": "open"
@@ -28374,7 +28374,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08017B50",
+   "name": "resetLinkState",
    "vram": 134314832,
    "size": 220,
    "status": "open"
@@ -28495,7 +28495,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08018508",
+   "name": "resetLinkChannel",
    "vram": 134317320,
    "size": 40,
    "status": "open"
@@ -28897,25 +28897,25 @@
    "status": "open"
   },
   {
-   "name": "sub_080196F0",
+   "name": "menuMoveDown",
    "vram": 134321904,
    "size": 92,
    "status": "open"
   },
   {
-   "name": "sub_0801974C",
+   "name": "menuMoveUp",
    "vram": 134321996,
    "size": 90,
    "status": "open"
   },
   {
-   "name": "sub_080197A8",
+   "name": "menuMoveRight",
    "vram": 134322088,
    "size": 42,
    "status": "open"
   },
   {
-   "name": "sub_080197D4",
+   "name": "menuMoveLeft",
    "vram": 134322132,
    "size": 38,
    "status": "open"
@@ -29107,7 +29107,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08019D24",
+   "name": "initWorldLevelMessageScreen",
    "vram": 134323492,
    "size": 236,
    "status": "open"
@@ -29119,13 +29119,13 @@
    "status": "open"
   },
   {
-   "name": "sub_08019E2C",
+   "name": "updateMultibootStatusScreen",
    "vram": 134323756,
    "size": 232,
    "status": "open"
   },
   {
-   "name": "sub_08019F14",
+   "name": "drawButtonPromptLabels",
    "vram": 134323988,
    "size": 212,
    "status": "open"
@@ -29143,7 +29143,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0801A098",
+   "name": "buildMultibootPacket",
    "vram": 134324376,
    "size": 236,
    "status": "open"
@@ -29509,7 +29509,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0801B700",
+   "name": "createSpriteLevelChild",
    "vram": 134330112,
    "size": 64,
    "status": "open"
@@ -30421,7 +30421,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0801E990",
+   "name": "updatePlayerStateMachine",
    "vram": 134343056,
    "size": 226,
    "status": "open"
@@ -31045,7 +31045,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080217E4",
+   "name": "updateLevelObjectFromScript",
    "vram": 134354916,
    "size": 212,
    "status": "open"
@@ -31063,13 +31063,13 @@
    "status": "open"
   },
   {
-   "name": "sub_0802193C",
+   "name": "applyScriptedObjectState",
    "vram": 134355260,
    "size": 188,
    "status": "open"
   },
   {
-   "name": "sub_080219F8",
+   "name": "updateScriptStateLevelObject",
    "vram": 134355448,
    "size": 232,
    "status": "open"
@@ -31621,13 +31621,13 @@
    "status": "open"
   },
   {
-   "name": "sub_080239F4",
+   "name": "updateAttachedObject",
    "vram": 134363636,
    "size": 232,
    "status": "open"
   },
   {
-   "name": "sub_08023ADC",
+   "name": "updateGemObjectDisplay",
    "vram": 134363868,
    "size": 226,
    "status": "open"
@@ -31639,7 +31639,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08023CC4",
+   "name": "resolveObjectPosition",
    "vram": 134364356,
    "size": 94,
    "status": "open"
@@ -31795,7 +31795,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08024CC4",
+   "name": "updateCameraController",
    "vram": 134368452,
    "size": 236,
    "status": "open"
@@ -31819,13 +31819,13 @@
    "status": "open"
   },
   {
-   "name": "sub_080250E8",
+   "name": "getCameraMinBound",
    "vram": 134369512,
    "size": 10,
    "status": "open"
   },
   {
-   "name": "sub_080250F4",
+   "name": "getCameraMaxBound",
    "vram": 134369524,
    "size": 10,
    "status": "open"
@@ -31849,13 +31849,13 @@
    "status": "open"
   },
   {
-   "name": "sub_0802512C",
+   "name": "getCameraTop",
    "vram": 134369580,
    "size": 18,
    "status": "open"
   },
   {
-   "name": "sub_08025140",
+   "name": "getCameraLeft",
    "vram": 134369600,
    "size": 18,
    "status": "open"
@@ -31891,7 +31891,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0802520C",
+   "name": "setCameraPosition",
    "vram": 134369804,
    "size": 60,
    "status": "open"
@@ -32143,7 +32143,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08026F20",
+   "name": "resetBoundedSpriteAnimations",
    "vram": 134377248,
    "size": 220,
    "status": "open"
@@ -32167,7 +32167,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08027288",
+   "name": "updatePlayerHorizontalMovement",
    "vram": 134378120,
    "size": 238,
    "status": "open"
@@ -32509,7 +32509,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08029300",
+   "name": "processSortedObjectPairs",
    "vram": 134386432,
    "size": 228,
    "status": "open"
@@ -33427,7 +33427,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0802BD2C",
+   "name": "syncObjectStateFromFlags",
    "vram": 134397228,
    "size": 216,
    "status": "open"
@@ -33583,7 +33583,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0802C814",
+   "name": "handlePlayerHorizontalInput",
    "vram": 134400020,
    "size": 214,
    "status": "open"
@@ -33601,7 +33601,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0802CA6C",
+   "name": "handlePlayerVerticalInput",
    "vram": 134400620,
    "size": 198,
    "status": "open"
@@ -34022,7 +34022,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0802DE28",
+   "name": "syncLevelObjectWithScript",
    "vram": 134405672,
    "size": 232,
    "status": "open"
@@ -34046,7 +34046,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0802E064",
+   "name": "updateScriptControlledObject",
    "vram": 134406244,
    "size": 218,
    "status": "open"
@@ -34448,7 +34448,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0802F77C",
+   "name": "updateLevelProgressObjectState",
    "vram": 134412156,
    "size": 236,
    "status": "open"
@@ -35708,7 +35708,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08035B68",
+   "name": "initLinkConnection",
    "vram": 134437736,
    "size": 228,
    "status": "open"
@@ -35834,7 +35834,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080365E0",
+   "name": "initLinkCommunication",
    "vram": 134440416,
    "size": 236,
    "status": "open"
@@ -35864,7 +35864,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0803676C",
+   "name": "decompressData",
    "vram": 134440812,
    "size": 218,
    "status": "open"
@@ -36188,7 +36188,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08038C94",
+   "name": "advanceGaxVoiceState",
    "vram": 134450324,
    "size": 228,
    "status": "open"
@@ -36242,7 +36242,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08039450",
+   "name": "gsmRpeDequantize",
    "vram": 134452304,
    "size": 226,
    "status": "open"
@@ -37340,7 +37340,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08F6B4E8",
+   "name": "resetMultibootLinkChannels",
    "vram": 150385896,
    "size": 220,
    "status": "open"
@@ -37648,13 +37648,13 @@
    "status": "open"
   },
   {
-   "name": "sub_08F6C394",
+   "name": "startMultibootLink",
    "vram": 150389652,
    "size": 228,
    "status": "open"
   },
   {
-   "name": "sub_08F6C478",
+   "name": "enqueueMultibootLinkSendWord",
    "vram": 150389880,
    "size": 80,
    "status": "open"
@@ -37714,7 +37714,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08F6CCE0",
+   "name": "getMultibootLinkLocalPlayerId",
    "vram": 150392032,
    "size": 12,
    "status": "open"
@@ -37774,7 +37774,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08F6CE0C",
+   "name": "initMultibootLinkCommunication",
    "vram": 150392332,
    "size": 236,
    "status": "open"
@@ -37792,7 +37792,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08F6CF14",
+   "name": "unpackCompressedData",
    "vram": 150392596,
    "size": 218,
    "status": "open"
@@ -38111,7 +38111,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08F6D4D8",
+   "name": "getPaddleAiInput",
    "vram": 150394072,
    "size": 220,
    "status": "open"
@@ -38189,7 +38189,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08F6D96C",
+   "name": "getObjectVelocity",
    "vram": 150395244,
    "size": 4,
    "status": "open"
@@ -38477,13 +38477,13 @@
    "status": "open"
   },
   {
-   "name": "sub_08F6EB24",
+   "name": "getMpMatchPlayerCount",
    "vram": 150399780,
    "size": 4,
    "status": "open"
   },
   {
-   "name": "sub_08F6EB28",
+   "name": "getMpMatchPlayerId",
    "vram": 150399784,
    "size": 10,
    "status": "open"
@@ -38519,7 +38519,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08F6EB70",
+   "name": "getMpMatchPlayerScore",
    "vram": 150399856,
    "size": 10,
    "status": "open"
@@ -38585,25 +38585,25 @@
    "status": "open"
   },
   {
-   "name": "sub_08F6ECF8",
+   "name": "drawMpMatchHud",
    "vram": 150400248,
    "size": 22,
    "status": "open"
   },
   {
-   "name": "sub_08F6ED10",
+   "name": "drawMpMatchPlayerScores",
    "vram": 150400272,
    "size": 144,
    "status": "open"
   },
   {
-   "name": "sub_08F6EDA0",
+   "name": "drawMpMatchPlayerIcons",
    "vram": 150400416,
    "size": 240,
    "status": "open"
   },
   {
-   "name": "sub_08F6EE90",
+   "name": "drawMpMatchPlayerLives",
    "vram": 150400656,
    "size": 156,
    "status": "open"
@@ -39455,7 +39455,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08F71B10",
+   "name": "tryBounceTargetOffPaddle",
    "vram": 150412048,
    "size": 236,
    "status": "open"
@@ -39611,7 +39611,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08F723F0",
+   "name": "drawTextLines",
    "vram": 150414320,
    "size": 214,
    "status": "open"
@@ -40409,7 +40409,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08F744DC",
+   "name": "tryCatchTargetOnBounce",
    "vram": 150422748,
    "size": 222,
    "status": "open"
@@ -41171,7 +41171,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08F76534",
+   "name": "initGaxPlayerSlotOverlay1",
    "vram": 150431028,
    "size": 232,
    "status": "open"
@@ -41922,7 +41922,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08F8D314",
+   "name": "resetMpLinkChannels",
    "vram": 150524692,
    "size": 220,
    "status": "open"
@@ -42230,13 +42230,13 @@
    "status": "open"
   },
   {
-   "name": "sub_08F8E1C0",
+   "name": "initMpLinkConnection",
    "vram": 150528448,
    "size": 228,
    "status": "open"
   },
   {
-   "name": "sub_08F8E2A4",
+   "name": "enqueueMpLinkSendWord",
    "vram": 150528676,
    "size": 80,
    "status": "open"
@@ -42296,7 +42296,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08F8EB0C",
+   "name": "getMpLinkLocalPlayerId",
    "vram": 150530828,
    "size": 12,
    "status": "open"
@@ -42356,7 +42356,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08F8EC38",
+   "name": "initMpLinkCommunication",
    "vram": 150531128,
    "size": 236,
    "status": "open"
@@ -42374,7 +42374,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08F8ED40",
+   "name": "decompressBiosData",
    "vram": 150531392,
    "size": 218,
    "status": "open"
@@ -42820,7 +42820,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08F8F998",
+   "name": "collectMpPickupObjects",
    "vram": 150534552,
    "size": 228,
    "status": "open"
@@ -43018,7 +43018,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08F90B80",
+   "name": "mpPaddleReleaseHeldSprite",
    "vram": 150539136,
    "size": 44,
    "status": "open"
@@ -43042,13 +43042,13 @@
    "status": "open"
   },
   {
-   "name": "sub_08F90C50",
+   "name": "mpPaddleUpdateHeldSprite",
    "vram": 150539344,
    "size": 224,
    "status": "open"
   },
   {
-   "name": "sub_08F90D30",
+   "name": "handleMpPaddleContact",
    "vram": 150539568,
    "size": 228,
    "status": "open"
@@ -43324,7 +43324,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08F92114",
+   "name": "initRandomBonusMinigame",
    "vram": 150544660,
    "size": 220,
    "status": "open"
@@ -43438,7 +43438,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08F92674",
+   "name": "resetMpLinkChannel",
    "vram": 150546036,
    "size": 40,
    "status": "open"
@@ -43474,7 +43474,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08F929C4",
+   "name": "updateMpTargetScoring",
    "vram": 150546884,
    "size": 224,
    "status": "open"
@@ -43486,7 +43486,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08F92BA4",
+   "name": "initMpKingOfTheHillMinigame",
    "vram": 150547364,
    "size": 220,
    "status": "open"
@@ -43954,7 +43954,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08F93EB8",
+   "name": "renderTextLines",
    "vram": 150552248,
    "size": 214,
    "status": "open"
@@ -45634,37 +45634,37 @@
    "status": "asm"
   },
   {
-   "name": "sub_08F981A8",
+   "name": "biosDiff16bitUnFilter",
    "vram": 150569384,
    "size": 4,
    "status": "asm"
   },
   {
-   "name": "sub_08F981AC",
+   "name": "biosDiff8bitUnFilterVram",
    "vram": 150569388,
    "size": 4,
    "status": "asm"
   },
   {
-   "name": "sub_08F981B0",
+   "name": "biosDiff8bitUnFilterWram",
    "vram": 150569392,
    "size": 4,
    "status": "asm"
   },
   {
-   "name": "sub_08F981B4",
+   "name": "biosHuffUnComp",
    "vram": 150569396,
    "size": 4,
    "status": "asm"
   },
   {
-   "name": "sub_08F981B8",
+   "name": "biosLZ77UnCompVram",
    "vram": 150569400,
    "size": 4,
    "status": "asm"
   },
   {
-   "name": "sub_08F981BC",
+   "name": "biosLZ77UnCompWram",
    "vram": 150569404,
    "size": 4,
    "status": "asm"
@@ -45676,13 +45676,13 @@
    "status": "asm"
   },
   {
-   "name": "sub_08F981C4",
+   "name": "biosRLUnCompVram",
    "vram": 150569412,
    "size": 4,
    "status": "asm"
   },
   {
-   "name": "sub_08F981C8",
+   "name": "biosRLUnCompWram",
    "vram": 150569416,
    "size": 4,
    "status": "asm"
@@ -45718,7 +45718,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08F98580",
+   "name": "initGaxPlayerSlotMp",
    "vram": 150570368,
    "size": 232,
    "status": "open"
@@ -46309,7 +46309,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08FB4960",
+   "name": "decompressRleToLayer",
    "vram": 150686048,
    "size": 440,
    "status": "open"
@@ -46516,9 +46516,21 @@
    "kind": "data"
   },
   {
+   "name": "gObjectListTable",
+   "address": 33581556,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "gInput",
    "address": 33582084,
    "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gCamera",
+   "address": 33582980,
+   "size": 4,
    "kind": "data"
   },
   {
@@ -46572,13 +46584,13 @@
   {
    "name": "gObjPaletteCache",
    "address": 33592496,
-   "size": 0,
+   "size": 4,
    "kind": "data"
   },
   {
    "name": "gBgPaletteCache",
    "address": 33592900,
-   "size": 0,
+   "size": 4,
    "kind": "data"
   },
   {
@@ -46591,6 +46603,12 @@
    "name": "gLinkSendQueue",
    "address": 33595592,
    "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gLinkIsMaster",
+   "address": 33595612,
+   "size": 1,
    "kind": "data"
   },
   {
@@ -46668,13 +46686,31 @@
   {
    "name": "gObjTileAllocator",
    "address": 33597456,
-   "size": 0,
+   "size": 4,
    "kind": "data"
   },
   {
    "name": "gGaxState",
    "address": 33599164,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gMpPlayerHudPositions",
+   "address": 33613000,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gMpPlayerHudFlags",
+   "address": 33613032,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gMpPlayerIconAnimIds",
+   "address": 33613040,
+   "size": 0,
    "kind": "data"
   },
   {
@@ -46822,6 +46858,12 @@
    "kind": "data"
   },
   {
+   "name": "gMpPlayerStatusAnimIds",
+   "address": 50333352,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gMpPowerUpIconAnimations",
    "address": 50333376,
    "size": 0,
@@ -46860,7 +46902,7 @@
   {
    "name": "gMpLinkIsParent",
    "address": 50336540,
-   "size": 0,
+   "size": 1,
    "kind": "data"
   },
   {
@@ -46936,6 +46978,12 @@
    "kind": "data"
   },
   {
+   "name": "gSpriteDefaultScale",
+   "address": 50337220,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gMultibootLinkSendQueue",
    "address": 50337248,
    "size": 0,
@@ -46944,7 +46992,7 @@
   {
    "name": "gMultibootLinkIsParent",
    "address": 50337268,
-   "size": 0,
+   "size": 1,
    "kind": "data"
   },
   {
@@ -46957,6 +47005,18 @@
    "name": "gMultibootLinkPlayerCount",
    "address": 50337280,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gMultibootLinkActive",
+   "address": 50337284,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gMultibootLinkShutdown",
+   "address": 50337285,
+   "size": 1,
    "kind": "data"
   },
   {
@@ -47152,6 +47212,12 @@
    "kind": "data"
   },
   {
+   "name": "gMpPlayerSpriteBases",
+   "address": 50344208,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gMpSpriteDataBase",
    "address": 50344224,
    "size": 4,
@@ -47338,6 +47404,18 @@
    "kind": "func"
   },
   {
+   "name": "buildWaveScanlineTable",
+   "address": 134221296,
+   "size": 214,
+   "kind": "func"
+  },
+  {
+   "name": "renderTilemapRow",
+   "address": 134221968,
+   "size": 218,
+   "kind": "func"
+  },
+  {
    "name": "initTextLayer",
    "address": 134222512,
    "size": 112,
@@ -47446,6 +47524,12 @@
    "kind": "func"
   },
   {
+   "name": "initLevelGateScreen",
+   "address": 134226716,
+   "size": 220,
+   "kind": "func"
+  },
+  {
    "name": "createLevelGateLights",
    "address": 134227304,
    "size": 372,
@@ -47473,6 +47557,12 @@
    "name": "getLevelGateLightAnimation",
    "address": 134228640,
    "size": 148,
+   "kind": "func"
+  },
+  {
+   "name": "spawnPairedLevelObjects",
+   "address": 134229548,
+   "size": 236,
    "kind": "func"
   },
   {
@@ -47626,6 +47716,12 @@
    "kind": "func"
   },
   {
+   "name": "applyCameraShake",
+   "address": 134245864,
+   "size": 220,
+   "kind": "func"
+  },
+  {
    "name": "removeCard",
    "address": 134247012,
    "size": 8,
@@ -47653,6 +47749,12 @@
    "name": "countOwnedCards",
    "address": 134247348,
    "size": 98,
+   "kind": "func"
+  },
+  {
+   "name": "clearBothCardBitsets",
+   "address": 134247500,
+   "size": 212,
    "kind": "func"
   },
   {
@@ -47890,6 +47992,12 @@
    "kind": "func"
   },
   {
+   "name": "dmaBlitRows",
+   "address": 134263356,
+   "size": 212,
+   "kind": "func"
+  },
+  {
    "name": "playMovie",
    "address": 134263644,
    "size": 26,
@@ -47905,6 +48013,18 @@
    "name": "updateScriptControlledLevelObject",
    "address": 134264268,
    "size": 290,
+   "kind": "func"
+  },
+  {
+   "name": "spawnBurstEffects",
+   "address": 134265524,
+   "size": 212,
+   "kind": "func"
+  },
+  {
+   "name": "findFreeObjectSlot",
+   "address": 134265880,
+   "size": 46,
    "kind": "func"
   },
   {
@@ -48046,6 +48166,12 @@
    "kind": "func"
   },
   {
+   "name": "updateDisplayObjects",
+   "address": 134290248,
+   "size": 228,
+   "kind": "func"
+  },
+  {
    "name": "callBlockBreakerObjectHandlers",
    "address": 134290684,
    "size": 252,
@@ -48055,6 +48181,18 @@
    "name": "getObjectsOfType",
    "address": 134291012,
    "size": 228,
+   "kind": "func"
+  },
+  {
+   "name": "getObjectListByType",
+   "address": 134291240,
+   "size": 228,
+   "kind": "func"
+  },
+  {
+   "name": "setObjectState",
+   "address": 134291496,
+   "size": 28,
    "kind": "func"
   },
   {
@@ -48079,6 +48217,12 @@
    "name": "loadRequestedScreen",
    "address": 134294648,
    "size": 456,
+   "kind": "func"
+  },
+  {
+   "name": "launchMultibootTransfer",
+   "address": 134295388,
+   "size": 232,
    "kind": "func"
   },
   {
@@ -48244,6 +48388,12 @@
    "kind": "func"
   },
   {
+   "name": "initTimedScreen",
+   "address": 134304316,
+   "size": 232,
+   "kind": "func"
+  },
+  {
    "name": "destroyCompoundScreenObject",
    "address": 134304548,
    "size": 252,
@@ -48352,6 +48502,12 @@
    "kind": "func"
   },
   {
+   "name": "updateLevelObjectState",
+   "address": 134309860,
+   "size": 236,
+   "kind": "func"
+  },
+  {
    "name": "updateScriptStateDrivenObject",
    "address": 134313896,
    "size": 272,
@@ -48367,6 +48523,12 @@
    "name": "updateInput",
    "address": 134314644,
    "size": 54,
+   "kind": "func"
+  },
+  {
+   "name": "resetLinkState",
+   "address": 134314832,
+   "size": 220,
    "kind": "func"
   },
   {
@@ -48418,6 +48580,12 @@
    "kind": "func"
   },
   {
+   "name": "resetLinkChannel",
+   "address": 134317320,
+   "size": 40,
+   "kind": "func"
+  },
+  {
    "name": "getSaveSlot",
    "address": 134320628,
    "size": 48,
@@ -48439,6 +48607,30 @@
    "name": "selectMenuButton",
    "address": 134321744,
    "size": 146,
+   "kind": "func"
+  },
+  {
+   "name": "menuMoveDown",
+   "address": 134321904,
+   "size": 92,
+   "kind": "func"
+  },
+  {
+   "name": "menuMoveUp",
+   "address": 134321996,
+   "size": 90,
+   "kind": "func"
+  },
+  {
+   "name": "menuMoveRight",
+   "address": 134322088,
+   "size": 42,
+   "kind": "func"
+  },
+  {
+   "name": "menuMoveLeft",
+   "address": 134322132,
+   "size": 38,
    "kind": "func"
   },
   {
@@ -48475,6 +48667,30 @@
    "name": "initIconButton",
    "address": 134323112,
    "size": 88,
+   "kind": "func"
+  },
+  {
+   "name": "initWorldLevelMessageScreen",
+   "address": 134323492,
+   "size": 236,
+   "kind": "func"
+  },
+  {
+   "name": "updateMultibootStatusScreen",
+   "address": 134323756,
+   "size": 232,
+   "kind": "func"
+  },
+  {
+   "name": "drawButtonPromptLabels",
+   "address": 134323988,
+   "size": 212,
+   "kind": "func"
+  },
+  {
+   "name": "buildMultibootPacket",
+   "address": 134324376,
+   "size": 236,
    "kind": "func"
   },
   {
@@ -48577,6 +48793,12 @@
    "name": "sendGameMessage",
    "address": 134329848,
    "size": 60,
+   "kind": "func"
+  },
+  {
+   "name": "createSpriteLevelChild",
+   "address": 134330112,
+   "size": 64,
    "kind": "func"
   },
   {
@@ -48760,6 +48982,12 @@
    "kind": "func"
   },
   {
+   "name": "updatePlayerStateMachine",
+   "address": 134343056,
+   "size": 226,
+   "kind": "func"
+  },
+  {
    "name": "handleLevelPlayerMessage",
    "address": 134343460,
    "size": 586,
@@ -48892,6 +49120,24 @@
    "kind": "func"
   },
   {
+   "name": "updateLevelObjectFromScript",
+   "address": 134354916,
+   "size": 212,
+   "kind": "func"
+  },
+  {
+   "name": "applyScriptedObjectState",
+   "address": 134355260,
+   "size": 188,
+   "kind": "func"
+  },
+  {
+   "name": "updateScriptStateLevelObject",
+   "address": 134355448,
+   "size": 232,
+   "kind": "func"
+  },
+  {
    "name": "initTradingCardMenu",
    "address": 134355848,
    "size": 368,
@@ -48952,9 +49198,33 @@
    "kind": "func"
   },
   {
+   "name": "updateAttachedObject",
+   "address": 134363636,
+   "size": 232,
+   "kind": "func"
+  },
+  {
+   "name": "updateGemObjectDisplay",
+   "address": 134363868,
+   "size": 226,
+   "kind": "func"
+  },
+  {
    "name": "dispatchQueuedEventMatch",
    "address": 134364096,
    "size": 260,
+   "kind": "func"
+  },
+  {
+   "name": "resolveObjectPosition",
+   "address": 134364356,
+   "size": 94,
+   "kind": "func"
+  },
+  {
+   "name": "updateCameraController",
+   "address": 134368452,
+   "size": 236,
    "kind": "func"
   },
   {
@@ -48964,9 +49234,39 @@
    "kind": "func"
   },
   {
+   "name": "getCameraMinBound",
+   "address": 134369512,
+   "size": 10,
+   "kind": "func"
+  },
+  {
+   "name": "getCameraMaxBound",
+   "address": 134369524,
+   "size": 10,
+   "kind": "func"
+  },
+  {
+   "name": "getCameraTop",
+   "address": 134369580,
+   "size": 18,
+   "kind": "func"
+  },
+  {
+   "name": "getCameraLeft",
+   "address": 134369600,
+   "size": 18,
+   "kind": "func"
+  },
+  {
    "name": "updateCameraZoom",
    "address": 134369636,
    "size": 128,
+   "kind": "func"
+  },
+  {
+   "name": "setCameraPosition",
+   "address": 134369804,
+   "size": 60,
    "kind": "func"
   },
   {
@@ -49024,9 +49324,21 @@
    "kind": "func"
   },
   {
+   "name": "resetBoundedSpriteAnimations",
+   "address": 134377248,
+   "size": 220,
+   "kind": "func"
+  },
+  {
    "name": "handleBallPaddleCollision",
    "address": 134377768,
    "size": 352,
+   "kind": "func"
+  },
+  {
+   "name": "updatePlayerHorizontalMovement",
+   "address": 134378120,
+   "size": 238,
    "kind": "func"
   },
   {
@@ -49111,6 +49423,12 @@
    "name": "sortObjectEntriesByKey",
    "address": 134386076,
    "size": 354,
+   "kind": "func"
+  },
+  {
+   "name": "processSortedObjectPairs",
+   "address": 134386432,
+   "size": 228,
    "kind": "func"
   },
   {
@@ -49216,6 +49534,12 @@
    "kind": "func"
   },
   {
+   "name": "syncObjectStateFromFlags",
+   "address": 134397228,
+   "size": 216,
+   "kind": "func"
+  },
+  {
    "name": "updateObjectMovementState",
    "address": 134397444,
    "size": 348,
@@ -49225,6 +49549,18 @@
    "name": "updatePlayerMovementInput",
    "address": 134397792,
    "size": 320,
+   "kind": "func"
+  },
+  {
+   "name": "handlePlayerHorizontalInput",
+   "address": 134400020,
+   "size": 214,
+   "kind": "func"
+  },
+  {
+   "name": "handlePlayerVerticalInput",
+   "address": 134400620,
+   "size": 198,
    "kind": "func"
   },
   {
@@ -49294,9 +49630,21 @@
    "kind": "func"
   },
   {
+   "name": "syncLevelObjectWithScript",
+   "address": 134405672,
+   "size": 232,
+   "kind": "func"
+  },
+  {
    "name": "setScriptedObjectAnimationState",
    "address": 134406000,
    "size": 244,
+   "kind": "func"
+  },
+  {
+   "name": "updateScriptControlledObject",
+   "address": 134406244,
+   "size": 218,
    "kind": "func"
   },
   {
@@ -49393,6 +49741,12 @@
    "name": "initProgressVariantObject",
    "address": 134411740,
    "size": 416,
+   "kind": "func"
+  },
+  {
+   "name": "updateLevelProgressObjectState",
+   "address": 134412156,
+   "size": 236,
    "kind": "func"
   },
   {
@@ -49600,6 +49954,12 @@
    "kind": "func"
   },
   {
+   "name": "initLinkConnection",
+   "address": 134437736,
+   "size": 228,
+   "kind": "func"
+  },
+  {
    "name": "resetLink",
    "address": 134438044,
    "size": 336,
@@ -49642,9 +50002,21 @@
    "kind": "func"
   },
   {
+   "name": "initLinkCommunication",
+   "address": 134440416,
+   "size": 236,
+   "kind": "func"
+  },
+  {
    "name": "tanFixed30",
    "address": 134440760,
    "size": 52,
+   "kind": "func"
+  },
+  {
+   "name": "decompressData",
+   "address": 134440812,
+   "size": 218,
    "kind": "func"
   },
   {
@@ -49768,6 +50140,12 @@
    "kind": "func"
   },
   {
+   "name": "advanceGaxVoiceState",
+   "address": 134450324,
+   "size": 228,
+   "kind": "func"
+  },
+  {
    "name": "gaxMixPlayer",
    "address": 134450552,
    "size": 504,
@@ -49795,6 +50173,12 @@
    "name": "gsmShortTermSynthesis",
    "address": 134451936,
    "size": 368,
+   "kind": "func"
+  },
+  {
+   "name": "gsmRpeDequantize",
+   "address": 134452304,
+   "size": 226,
    "kind": "func"
   },
   {
@@ -50416,6 +50800,12 @@
    "kind": "data"
   },
   {
+   "name": "gLevelObjectDef_080DD26C",
+   "address": 135123564,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gSoundMenuMove",
    "address": 135169668,
    "size": 0,
@@ -50596,6 +50986,12 @@
    "kind": "data"
   },
   {
+   "name": "resetMultibootLinkChannels",
+   "address": 150385896,
+   "size": 220,
+   "kind": "func"
+  },
+  {
    "name": "pad_08F6BB9E",
    "address": 150387614,
    "size": 98,
@@ -50617,6 +51013,18 @@
    "name": "pushOamEntry",
    "address": 150388828,
    "size": 40,
+   "kind": "func"
+  },
+  {
+   "name": "startMultibootLink",
+   "address": 150389652,
+   "size": 228,
+   "kind": "func"
+  },
+  {
+   "name": "enqueueMultibootLinkSendWord",
+   "address": 150389880,
+   "size": 80,
    "kind": "func"
   },
   {
@@ -50653,6 +51061,24 @@
    "name": "multibootLinkSerialInterrupt",
    "address": 150391708,
    "size": 272,
+   "kind": "func"
+  },
+  {
+   "name": "getMultibootLinkLocalPlayerId",
+   "address": 150392032,
+   "size": 12,
+   "kind": "func"
+  },
+  {
+   "name": "initMultibootLinkCommunication",
+   "address": 150392332,
+   "size": 236,
+   "kind": "func"
+  },
+  {
+   "name": "unpackCompressedData",
+   "address": 150392596,
+   "size": 218,
    "kind": "func"
   },
   {
@@ -50752,6 +51178,12 @@
    "kind": "func"
   },
   {
+   "name": "getPaddleAiInput",
+   "address": 150394072,
+   "size": 220,
+   "kind": "func"
+  },
+  {
    "name": "getMpSpriteDataPtr",
    "address": 150394456,
    "size": 12,
@@ -50767,6 +51199,12 @@
    "name": "letterboxMpBackground",
    "address": 150394956,
    "size": 96,
+   "kind": "func"
+  },
+  {
+   "name": "getObjectVelocity",
+   "address": 150395244,
+   "size": 4,
    "kind": "func"
   },
   {
@@ -50836,9 +51274,27 @@
    "kind": "func"
   },
   {
+   "name": "getMpMatchPlayerCount",
+   "address": 150399780,
+   "size": 4,
+   "kind": "func"
+  },
+  {
+   "name": "getMpMatchPlayerId",
+   "address": 150399784,
+   "size": 10,
+   "kind": "func"
+  },
+  {
    "name": "setMpMatchSelectedPlayer",
    "address": 150399800,
    "size": 4,
+   "kind": "func"
+  },
+  {
+   "name": "getMpMatchPlayerScore",
+   "address": 150399856,
+   "size": 10,
    "kind": "func"
   },
   {
@@ -50851,6 +51307,30 @@
    "name": "getPlayerLives",
    "address": 150399952,
    "size": 10,
+   "kind": "func"
+  },
+  {
+   "name": "drawMpMatchHud",
+   "address": 150400248,
+   "size": 22,
+   "kind": "func"
+  },
+  {
+   "name": "drawMpMatchPlayerScores",
+   "address": 150400272,
+   "size": 144,
+   "kind": "func"
+  },
+  {
+   "name": "drawMpMatchPlayerIcons",
+   "address": 150400416,
+   "size": 240,
+   "kind": "func"
+  },
+  {
+   "name": "drawMpMatchPlayerLives",
+   "address": 150400656,
+   "size": 156,
    "kind": "func"
   },
   {
@@ -50944,9 +51424,21 @@
    "kind": "func"
   },
   {
+   "name": "tryBounceTargetOffPaddle",
+   "address": 150412048,
+   "size": 236,
+   "kind": "func"
+  },
+  {
    "name": "mpSpawnObjectForRandomPlayer",
    "address": 150412956,
    "size": 298,
+   "kind": "func"
+  },
+  {
+   "name": "drawTextLines",
+   "address": 150414320,
+   "size": 214,
    "kind": "func"
   },
   {
@@ -51052,6 +51544,12 @@
    "kind": "func"
   },
   {
+   "name": "tryCatchTargetOnBounce",
+   "address": 150422748,
+   "size": 222,
+   "kind": "func"
+  },
+  {
    "name": "initMpTextLabel",
    "address": 150423180,
    "size": 108,
@@ -51154,6 +51652,12 @@
    "kind": "func"
   },
   {
+   "name": "initGaxPlayerSlotOverlay1",
+   "address": 150431028,
+   "size": 232,
+   "kind": "func"
+  },
+  {
    "name": "updateGaxDmaOverlay1",
    "address": 150433248,
    "size": 248,
@@ -51214,6 +51718,12 @@
    "kind": "func"
   },
   {
+   "name": "resetMpLinkChannels",
+   "address": 150524692,
+   "size": 220,
+   "kind": "func"
+  },
+  {
    "name": "mpUpdateLink",
    "address": 150524912,
    "size": 1304,
@@ -51256,6 +51766,18 @@
    "kind": "func"
   },
   {
+   "name": "initMpLinkConnection",
+   "address": 150528448,
+   "size": 228,
+   "kind": "func"
+  },
+  {
+   "name": "enqueueMpLinkSendWord",
+   "address": 150528676,
+   "size": 80,
+   "kind": "func"
+  },
+  {
    "name": "resetMpLink",
    "address": 150528756,
    "size": 336,
@@ -51292,9 +51814,27 @@
    "kind": "func"
   },
   {
+   "name": "getMpLinkLocalPlayerId",
+   "address": 150530828,
+   "size": 12,
+   "kind": "func"
+  },
+  {
    "name": "mpGetPlayerCount",
    "address": 150531044,
    "size": 12,
+   "kind": "func"
+  },
+  {
+   "name": "initMpLinkCommunication",
+   "address": 150531128,
+   "size": 236,
+   "kind": "func"
+  },
+  {
+   "name": "decompressBiosData",
+   "address": 150531392,
+   "size": 218,
    "kind": "func"
   },
   {
@@ -51448,6 +51988,12 @@
    "kind": "func"
   },
   {
+   "name": "collectMpPickupObjects",
+   "address": 150534552,
+   "size": 228,
+   "kind": "func"
+  },
+  {
    "name": "mpInitPlayerSelectSlot",
    "address": 150534780,
    "size": 260,
@@ -51511,6 +52057,24 @@
    "name": "updateMpPlayerSpriteAnimation",
    "address": 150538804,
    "size": 332,
+   "kind": "func"
+  },
+  {
+   "name": "mpPaddleReleaseHeldSprite",
+   "address": 150539136,
+   "size": 44,
+   "kind": "func"
+  },
+  {
+   "name": "mpPaddleUpdateHeldSprite",
+   "address": 150539344,
+   "size": 224,
+   "kind": "func"
+  },
+  {
+   "name": "handleMpPaddleContact",
+   "address": 150539568,
+   "size": 228,
    "kind": "func"
   },
   {
@@ -51586,9 +52150,21 @@
    "kind": "func"
   },
   {
+   "name": "initRandomBonusMinigame",
+   "address": 150544660,
+   "size": 220,
+   "kind": "func"
+  },
+  {
    "name": "updateHeldItemTimer",
    "address": 150545236,
    "size": 296,
+   "kind": "func"
+  },
+  {
+   "name": "resetMpLinkChannel",
+   "address": 150546036,
+   "size": 40,
    "kind": "func"
   },
   {
@@ -51604,9 +52180,21 @@
    "kind": "func"
   },
   {
+   "name": "updateMpTargetScoring",
+   "address": 150546884,
+   "size": 224,
+   "kind": "func"
+  },
+  {
    "name": "aimObjectAtPowerupPlayer",
    "address": 150547108,
    "size": 256,
+   "kind": "func"
+  },
+  {
+   "name": "initMpKingOfTheHillMinigame",
+   "address": 150547364,
+   "size": 220,
    "kind": "func"
   },
   {
@@ -51679,6 +52267,12 @@
    "name": "mpAddToRootScreen",
    "address": 150550780,
    "size": 18,
+   "kind": "func"
+  },
+  {
+   "name": "renderTextLines",
+   "address": 150552248,
+   "size": 214,
    "kind": "func"
   },
   {
@@ -51994,6 +52588,54 @@
    "kind": "func"
   },
   {
+   "name": "biosDiff16bitUnFilter",
+   "address": 150569384,
+   "size": 4,
+   "kind": "func"
+  },
+  {
+   "name": "biosDiff8bitUnFilterVram",
+   "address": 150569388,
+   "size": 4,
+   "kind": "func"
+  },
+  {
+   "name": "biosDiff8bitUnFilterWram",
+   "address": 150569392,
+   "size": 4,
+   "kind": "func"
+  },
+  {
+   "name": "biosHuffUnComp",
+   "address": 150569396,
+   "size": 4,
+   "kind": "func"
+  },
+  {
+   "name": "biosLZ77UnCompVram",
+   "address": 150569400,
+   "size": 4,
+   "kind": "func"
+  },
+  {
+   "name": "biosLZ77UnCompWram",
+   "address": 150569404,
+   "size": 4,
+   "kind": "func"
+  },
+  {
+   "name": "biosRLUnCompVram",
+   "address": 150569412,
+   "size": 4,
+   "kind": "func"
+  },
+  {
+   "name": "biosRLUnCompWram",
+   "address": 150569416,
+   "size": 4,
+   "kind": "func"
+  },
+  {
    "name": "gaxCalcWorkMemorySize2",
    "address": 150569532,
    "size": 432,
@@ -52003,6 +52645,12 @@
    "name": "updateGaxMixModeMp",
    "address": 150570116,
    "size": 252,
+   "kind": "func"
+  },
+  {
+   "name": "initGaxPlayerSlotMp",
+   "address": 150570368,
+   "size": 232,
    "kind": "func"
   },
   {
@@ -52120,6 +52768,12 @@
    "kind": "data"
   },
   {
+   "name": "gGsmRpeFacTable",
+   "address": 150683636,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gGaxPitchTable",
    "address": 150683660,
    "size": 0,
@@ -52130,6 +52784,12 @@
    "address": 150685196,
    "size": 0,
    "kind": "data"
+  },
+  {
+   "name": "decompressRleToLayer",
+   "address": 150686048,
+   "size": 440,
+   "kind": "func"
   }
  ],
  "global_types": [
@@ -52189,8 +52849,18 @@
    "source": "match"
   },
   {
+   "address": 33581556,
+   "type": "ResTable *",
+   "source": "match"
+  },
+  {
    "address": 33582084,
    "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 33582980,
+   "type": "s32",
    "source": "match"
   },
   {
@@ -52215,7 +52885,7 @@
   },
   {
    "address": 33583468,
-   "type": "Font",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -52235,7 +52905,7 @@
   },
   {
    "address": 33592496,
-   "type": "u8[]",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -52254,6 +52924,11 @@
    "source": "match"
   },
   {
+   "address": 33595612,
+   "type": "u8",
+   "source": "match"
+  },
+  {
    "address": 33595620,
    "type": "s32",
    "source": "match"
@@ -52265,7 +52940,7 @@
   },
   {
    "address": 33595632,
-   "type": "struct Queue *[4]",
+   "type": "Ring *[]",
    "source": "match"
   },
   {
@@ -52285,7 +52960,7 @@
   },
   {
    "address": 33595680,
-   "type": "Player[4]",
+   "type": "struct LinkSlot[4]",
    "source": "match"
   },
   {
@@ -52300,12 +52975,27 @@
   },
   {
    "address": 33597456,
-   "type": "u8[]",
+   "type": "s32",
    "source": "match"
   },
   {
    "address": 33599164,
-   "type": "GaxMixState *",
+   "type": "Unk38C94a *",
+   "source": "match"
+  },
+  {
+   "address": 33613000,
+   "type": "Vec2[]",
+   "source": "match"
+  },
+  {
+   "address": 33613032,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 33613040,
+   "type": "s32[]",
    "source": "match"
   },
   {
@@ -52389,6 +53079,11 @@
    "source": "match"
   },
   {
+   "address": 50333352,
+   "type": "s32[]",
+   "source": "match"
+  },
+  {
    "address": 50333376,
    "type": "s32[]",
    "source": "match"
@@ -52419,6 +53114,11 @@
    "source": "match"
   },
   {
+   "address": 50336540,
+   "type": "u8",
+   "source": "match"
+  },
+  {
    "address": 50336548,
    "type": "s32",
    "source": "match"
@@ -52430,7 +53130,7 @@
   },
   {
    "address": 50336560,
-   "type": "struct Queue *[4]",
+   "type": "Ring *[]",
    "source": "match"
   },
   {
@@ -52450,7 +53150,7 @@
   },
   {
    "address": 50336608,
-   "type": "Player[4]",
+   "type": "struct LinkSlot[4]",
    "source": "match"
   },
   {
@@ -52464,8 +53164,18 @@
    "source": "match"
   },
   {
+   "address": 50337220,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
    "address": 50337248,
    "type": "struct Queue",
+   "source": "match"
+  },
+  {
+   "address": 50337268,
+   "type": "u8",
    "source": "match"
   },
   {
@@ -52479,8 +53189,13 @@
    "source": "match"
   },
   {
+   "address": 50337285,
+   "type": "u8",
+   "source": "match"
+  },
+  {
    "address": 50337288,
-   "type": "struct Queue *[4]",
+   "type": "Ring *[]",
    "source": "match"
   },
   {
@@ -52500,7 +53215,7 @@
   },
   {
    "address": 50337336,
-   "type": "Player[4]",
+   "type": "struct LinkSlot[4]",
    "source": "match"
   },
   {
@@ -52515,7 +53230,7 @@
   },
   {
    "address": 50340184,
-   "type": "struct D2158",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -52610,7 +53325,12 @@
   },
   {
    "address": 50343676,
-   "type": "MpGaxDmaState *",
+   "type": "G534 *",
+   "source": "match"
+  },
+  {
+   "address": 50344208,
+   "type": "s32[]",
    "source": "match"
   },
   {
@@ -52620,7 +53340,7 @@
   },
   {
    "address": 50344372,
-   "type": "GaxDmaOverlayState *",
+   "type": "G534 *",
    "source": "match"
   },
   {
@@ -52839,6 +53559,11 @@
    "source": "match"
   },
   {
+   "address": 135123564,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
    "address": 135169668,
    "type": "u8[]",
    "source": "match"
@@ -52986,6 +53711,11 @@
   {
    "address": 150682996,
    "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 150683636,
+   "type": "u16[]",
    "source": "match"
   },
   {
@@ -57164,7 +57894,7 @@
    }
   },
   {
-   "name": "sub_08F981A8",
+   "name": "biosDiff16bitUnFilter",
    "vram": 150569384,
    "asm_code": "Verified SDK assembly; excluded from C matching.",
    "verified_assembly": {
@@ -57188,7 +57918,7 @@
    }
   },
   {
-   "name": "sub_08F981AC",
+   "name": "biosDiff8bitUnFilterVram",
    "vram": 150569388,
    "asm_code": "Verified SDK assembly; excluded from C matching.",
    "verified_assembly": {
@@ -57212,7 +57942,7 @@
    }
   },
   {
-   "name": "sub_08F981B0",
+   "name": "biosDiff8bitUnFilterWram",
    "vram": 150569392,
    "asm_code": "Verified SDK assembly; excluded from C matching.",
    "verified_assembly": {
@@ -57236,7 +57966,7 @@
    }
   },
   {
-   "name": "sub_08F981B4",
+   "name": "biosHuffUnComp",
    "vram": 150569396,
    "asm_code": "Verified SDK assembly; excluded from C matching.",
    "verified_assembly": {
@@ -57260,7 +57990,7 @@
    }
   },
   {
-   "name": "sub_08F981B8",
+   "name": "biosLZ77UnCompVram",
    "vram": 150569400,
    "asm_code": "Verified SDK assembly; excluded from C matching.",
    "verified_assembly": {
@@ -57284,7 +58014,7 @@
    }
   },
   {
-   "name": "sub_08F981BC",
+   "name": "biosLZ77UnCompWram",
    "vram": 150569404,
    "asm_code": "Verified SDK assembly; excluded from C matching.",
    "verified_assembly": {
@@ -57332,7 +58062,7 @@
    }
   },
   {
-   "name": "sub_08F981C4",
+   "name": "biosRLUnCompVram",
    "vram": 150569412,
    "asm_code": "Verified SDK assembly; excluded from C matching.",
    "verified_assembly": {
@@ -57356,7 +58086,7 @@
    }
   },
   {
-   "name": "sub_08F981C8",
+   "name": "biosRLUnCompWram",
    "vram": 150569416,
    "asm_code": "Verified SDK assembly; excluded from C matching.",
    "verified_assembly": {

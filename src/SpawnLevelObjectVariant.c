@@ -6,7 +6,7 @@ extern s32 allocateObject();
 extern s32 initLevelObjectBase();
 extern s32 getSoundPlayer();
 extern s32 playSound();
-extern s32 sub_08012028();
+extern s32 setObjectState();
 extern u32 D_080DD298, D_080DD2C4, D_080DD2F0, D_080E8C00;
 
 /**
@@ -43,7 +43,7 @@ void SpawnLevelObjectVariant(u8 *obj, s32 variant) {
             }
         }
         if (spawned != 0)
-            sub_08012028(spawned, 2);
+            setObjectState(spawned, 2);
         *(s32 *)(obj + 0x2A8) = 0;
     }
 }

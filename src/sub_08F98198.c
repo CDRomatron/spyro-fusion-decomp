@@ -18,6 +18,6 @@ extern f32 m2c_fbits;
 
 M2C_UNK sub_08F8D19C();                             /* extern */
 
-void sub_08F98198(void) {
+void sub_08F98198(void *arg0) {
     sub_08F8D19C();
 }

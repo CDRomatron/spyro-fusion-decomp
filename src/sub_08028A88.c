@@ -9,7 +9,7 @@ extern void sendFirstVisitLevelMessages(void *);
 extern void updateCamera(s32);
 extern void sub_08000278(void *, s32);
 extern void sub_0800C484(void *);
-extern void sub_08011B48(void);
+extern void updateDisplayObjects(void);
 extern void sub_08029150(void);
 extern void sub_0803113C(void);
 
@@ -38,7 +38,7 @@ void sub_08028A88(struct OA88 *o) {
         sub_08000278((u8 *)pp + off, *(s32 *)(p + 0x14));
     }
     sub_0800C484(o);
-    sub_08011B48();
+    updateDisplayObjects();
     sub_08029150();
     sub_0803113C();
 }

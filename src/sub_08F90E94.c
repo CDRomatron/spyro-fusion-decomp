@@ -51,7 +51,7 @@ void sub_08F90BAC(u8 *o, u8 *p, s32 mode) {
     }
 }
 
-void sub_08F90B80(u8 *o) {
+void mpPaddleReleaseHeldSprite(u8 *o) {
     u8 *p = *(u8 **)(o + 0xD0);
     *(s32 *)(p + 0x18) = 0;
     {

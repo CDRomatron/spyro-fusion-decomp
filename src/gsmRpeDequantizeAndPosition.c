@@ -1,4 +1,4 @@
-void sub_08039450(u16 *a, s16 b, s16 c, u16 *d);
+void gsmRpeDequantize(u16 *a, s16 b, s16 c, u16 *d);
 inline static void Norm(s16 value, s16 *expOut, s16 *mantOut)
 {
   s16 exp;
@@ -60,6 +60,6 @@ void gsmRpeDequantizeAndPosition(s32 unused, s16 xmaxc, u16 gridPhase, u16 *samp
   s16 exp;
   s16 mant;
   Norm(xmaxc, &exp, &mant);
-  sub_08039450(samples, mant, exp, samples);
+  gsmRpeDequantize(samples, mant, exp, samples);
   Fill(gridPhase, samples, excitation);
 }

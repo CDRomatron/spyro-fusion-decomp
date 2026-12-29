@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 isLinkActive(void) {
+u8 isLinkActive(void) {
     s32 var_r1;
 
     var_r1 = 0;

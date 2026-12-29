@@ -11,7 +11,7 @@ struct Timer {
     s32 end;
 };
 
-s32 sub_0802B144(struct Timer *t)
+u8 sub_0802B144(struct Timer *t)
 {
     s32 now = D_020070C4;
     s32 r = 0;

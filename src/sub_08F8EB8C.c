@@ -1,5 +1,5 @@
 extern void *gMpLinkLocalPlayerId;
-void *sub_08F8EB0C(void) { return gMpLinkLocalPlayerId; }
+void *getMpLinkLocalPlayerId(void) { return gMpLinkLocalPlayerId; }
 
 extern u8 D_0300132D;
 u8 sub_08F8EB8C(void) { return D_0300132D; }

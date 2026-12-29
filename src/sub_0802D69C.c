@@ -38,7 +38,7 @@ void sub_0802D6A8(struct D6Wrap *w) {
     }
 }
 
-s32 sub_0802D69C(s32 *p) {
+u8 sub_0802D69C(s32 *p) {
     s32 v = p[1];
     return (u32)((-v) | v) >> 31;
 }

@@ -1,6 +1,6 @@
 extern void sub_08001F00(void *);
 extern void addCard(void *, s32);
-extern void sub_0800744C(void *);
+extern void clearBothCardBitsets(void *);
 extern void sub_08008B5C(void *);
 extern void sub_08014A3C(void *);
 extern void sub_08014A54(void *);
@@ -69,7 +69,7 @@ void resetGameProgressDefaults(Obj *progress) {
     progress->grid[1][6] = 1;
     progress->grid[2][6] = 1;
     progress->grid[3][6] = 1;
-    sub_0800744C(progress->unk19C);
+    clearBothCardBitsets(progress->unk19C);
     sub_08008B5C(progress->unk1AC);
     addCard(progress->unk19C, 0x58);
     addCard(progress->unk19C, 0x59);

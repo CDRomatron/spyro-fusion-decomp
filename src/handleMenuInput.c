@@ -1,39 +1,40 @@
 extern u8 gSoundMenuBack[];
 extern u8 gSoundMenuMove[];
 s32 getMenuBackMessage(void *);
-void sub_080196F0(void *);
-void sub_0801974C(void *);
-void sub_080197A8(void *);
-void sub_080197D4(void *);
+void menuMoveDown(void *);
+void menuMoveUp(void *);
+void menuMoveRight(void *);
+void menuMoveLeft(void *);
 void sendGameMessage(void);
 s32 getSoundPlayer(void);
 void playSound(s32, void *, s32);
 
-void handleMenuInput(void *arg0, u8 *arg1) {
-    if ((*arg1 & 2) && getMenuBackMessage(arg0)) {
-        playSound(getSoundPlayer(), gSoundMenuBack, 0x100);
-        getMenuBackMessage(arg0);
+/** Handles directional and back-button input for a menu, moving the cursor or exiting. */
+void handleMenuInput(MenuScreen *menu, u8 *keys) {
+    if ((*keys & BUTTON_B) && getMenuBackMessage(menu)) {
+        playSound(getSoundPlayer(), gSoundMenuBack, SOUND_VOLUME_FULL);
+        getMenuBackMessage(menu);
         sendGameMessage();
         return;
     }
-    if ((*arg1 & 0x40) && *(s32 *)(*(u8 **)((u8 *)arg0 + 0x1C) + 0xC) > 1) {
-        playSound(getSoundPlayer(), gSoundMenuMove, 0x100);
-        sub_0801974C(arg0);
+    if ((*keys & BUTTON_UP) && menu->buttons->count > 1) {
+        playSound(getSoundPlayer(), gSoundMenuMove, SOUND_VOLUME_FULL);
+        menuMoveUp(menu);
         return;
     }
-    if ((*arg1 & 0x80) && *(s32 *)(*(u8 **)((u8 *)arg0 + 0x1C) + 0xC) > 1) {
-        playSound(getSoundPlayer(), gSoundMenuMove, 0x100);
-        sub_080196F0(arg0);
+    if ((*keys & BUTTON_DOWN) && menu->buttons->count > 1) {
+        playSound(getSoundPlayer(), gSoundMenuMove, SOUND_VOLUME_FULL);
+        menuMoveDown(menu);
         return;
     }
-    if (*(s32 *)((u8 *)arg0 + 0x2C) > 0) {
-        if (*arg1 & 0x20) {
-            playSound(getSoundPlayer(), gSoundMenuMove, 0x100);
-            sub_080197D4(arg0);
+    if (menu->buttonsPerColumn > 0) {
+        if (*keys & BUTTON_LEFT) {
+            playSound(getSoundPlayer(), gSoundMenuMove, SOUND_VOLUME_FULL);
+            menuMoveLeft(menu);
         }
-        if (*arg1 & 0x10) {
-            playSound(getSoundPlayer(), gSoundMenuMove, 0x100);
-            sub_080197A8(arg0);
+        if (*keys & BUTTON_RIGHT) {
+            playSound(getSoundPlayer(), gSoundMenuMove, SOUND_VOLUME_FULL);
+            menuMoveRight(menu);
         }
     }
 }

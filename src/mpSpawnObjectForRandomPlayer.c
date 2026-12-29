@@ -10,8 +10,8 @@ typedef struct {
 extern u8 gMpMatchState[];
 extern u8 D_0200E494[][4];
 u16 sub_08F6C0AC(s32 *, u32);
-s32 sub_08F6EB24(void *);
-s32 sub_08F6EB70(void *, s32);
+s32 getMpMatchPlayerCount(void *);
+s32 getMpMatchPlayerScore(void *, s32);
 s32 getPlayerLives(void *, s32);
 void appendToMpObjectList(void *, void *);
 void *sub_08F71BFC(void *, s32, Vec71 *);
@@ -24,7 +24,7 @@ void *allocateMpObject(s32);
  */
 void mpSpawnObjectForRandomPlayer(Obj71 *obj) {
     s32 player = sub_08F6C0AC(obj->seed, 4);
-    s32 level = sub_08F6EB24(gMpMatchState);
+    s32 level = getMpMatchPlayerCount(gMpMatchState);
     s32 tries = 0;
     goto test;
 next:
@@ -33,7 +33,7 @@ next:
 test:
     if (tries < 4) {
         if (D_0200E494[level - 1][player] == 0) goto next;
-        if (sub_08F6EB70(gMpMatchState, player) == 0) goto next;
+        if (getMpMatchPlayerScore(gMpMatchState, player) == 0) goto next;
         if (getPlayerLives(gMpMatchState, player) == 0) goto next;
     }
     if (tries != 4) {

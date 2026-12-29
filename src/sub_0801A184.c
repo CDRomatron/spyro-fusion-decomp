@@ -22,7 +22,7 @@ s32 sub_0801A1F8(struct Loader2 *);
 s32 sub_0801A1CC(struct Loader2 *);
 void sub_08034044(void *);
 s32 sub_08034994(void *);
-extern void sub_0801A098(u8 *, u8);
+extern void buildMultibootPacket(u8 *, u8);
 void sub_0801A194(struct Loader *);
 extern void setupJoyBusTransfer(u8 *, s32, s32, u8, u8);
 
@@ -55,7 +55,7 @@ void sub_0801A288(struct Loader2 *l)
     sub_08034044(l->unk38);
     if (sub_08034994(l->unk38) != 0) {
         l->state = 5;
-        sub_0801A098(l, 1);
+        buildMultibootPacket(l, 1);
         sub_0801A194((struct Loader *)l);
     }
 }

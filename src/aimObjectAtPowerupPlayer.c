@@ -7,7 +7,7 @@ s32 mpGetSessionPlayerCount(u8 *);
 s32 mpGetPlayerPowerUp(u8 *, s32);
 ItemA *sub_08F903FC(ItemA *);
 s32 mpGetObjectPlayerId(ItemA *);
-void sub_08F90B80(ItemA *);
+void mpPaddleReleaseHeldSprite(ItemA *);
 u16 sub_08F8F254(s32);
 s32 mpDivide(s32, u16);
 void sub_08F96D1C(ItemA *, Vec2A *);
@@ -51,7 +51,7 @@ void aimObjectAtPowerupPlayer(ObjA *obj)
       s32 dx, dy, inv;
       u16 len;
       if (cur != NULL)
-        sub_08F90B80(cur);
+        mpPaddleReleaseHeldSprite(cur);
       obj = (ObjA *)&target->pos;
       dx = (next->pos.x - ((Vec2A *)obj)->x) >> 8;
       dy = (next->pos.y - ((Vec2A *)obj)->y) >> 8;

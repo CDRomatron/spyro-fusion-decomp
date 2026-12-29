@@ -39,11 +39,11 @@ void sub_08025248(Ctrl *c)
 }
 
 typedef struct { VEntry *vt; } Obj;
-extern Obj *D_02006F84;
+extern Obj *gCamera;
 void sub_080252F0(void)
 {
-    Obj *o = D_02006F84;
+    Obj *o = gCamera;
     if (o != NULL)
         sub_0800027C((u8 *)o + o->vt[1].delta, 3, o->vt[1].fn);
-    D_02006F84 = NULL;
+    gCamera = NULL;
 }

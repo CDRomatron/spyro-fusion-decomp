@@ -14,7 +14,7 @@ extern u8 *D_030010BC;
 void *sub_08F6B314(s32 size);
 extern u8 gMpMatchState[];
 s32 sub_08F6EBC0(s32);
-s32 sub_08F6DF5C(void *arg0)
+s32 sub_08F6DF5C(void)
 {
   short new_var;
   s32 v = sub_08F6EBC0((s32) gMpMatchState);

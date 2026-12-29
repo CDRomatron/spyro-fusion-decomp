@@ -1,6 +1,6 @@
 s32 sub_08000278(void *, s32);
 s32 sub_0800E42C(s32, void *, s32 *);
-void sub_08023CC4(void *, void *);
+void resolveObjectPosition(void *, void *);
 s32 sub_08012058(s32, s32);
 
 s32 sub_08024878(void) { return 1; }
@@ -36,7 +36,7 @@ void sub_08024834(u8 *o, s32 *arg1) {
     p = (s32 *)(h + 0xD0);
     if ((sub_08000278(o + *(s16 *)p, *(s32 *)(p + 4)) << 24) != 0) {
         r4 = *arg1;
-        sub_08023CC4(&sp0, o);
+        resolveObjectPosition(&sp0, o);
         res = sub_0800E42C(r4, &sp0, arg1 + 1);
         if (res != 0) sub_08012058(res, *arg1);
     }

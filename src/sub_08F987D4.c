@@ -32,7 +32,7 @@ extern u8 D_0200DA94[];
 extern u8 D_0200DB4C[];
 s32 mpDivide(s32, s32) __attribute__((const));
 void *sub_08F981D4(void *, void *);
-void sub_08F98580(void *);
+void initGaxPlayerSlotMp(void *);
 void sub_08F98668(void);
 void sub_08F9871C(void);
 void sub_08F9A39C(u8 *);
@@ -211,7 +211,7 @@ s32 sub_08F987D4(struct GaxParams98D4 *o)
     gGax->x60 = sub_08F981D4(D_0200DA20, D_0200DA94);
     gGax->x64 = sub_08F981D4((void *)0x0200DA94, D_0200DB4C);
     gGax->x74 = 0;
-    sub_08F98580(o->song);
+    initGaxPlayerSlotMp(o->song);
     sub_08F9871C();
 
     if (gGax->x28 != NULL)

@@ -1,6 +1,6 @@
 typedef struct { s16 delta; s16 idx; void (*fn)(); } VtEntry;
 s32 sub_0800027C(void *, void *, void (*)());
-u8 sub_0800DC88(u8 *a, u8 *b) {
+s32 sub_0800DC88(u8 *a, u8 *b) {
     u32 r;
     VtEntry *vt;
     VtEntry *vt2;

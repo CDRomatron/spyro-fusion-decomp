@@ -1,4 +1,4 @@
-s32 getGameProgress(void) { return 0x02006A00; }
+s32 getGameProgress(s32 arg0) { return 0x02006A00; }
 
 s32 getCurrentWorld(u8 *a) {
     if (*(s32*)(a + 0x28) != 0)

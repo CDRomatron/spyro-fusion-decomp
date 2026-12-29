@@ -1,8 +1,8 @@
 extern void *gMpLinkLocalPlayerId;
-void *sub_08F8EB0C(void) { return gMpLinkLocalPlayerId; }
+void *getMpLinkLocalPlayerId(void) { return gMpLinkLocalPlayerId; }
 
-extern u8 D_03001604;
-u8 sub_08F6CD6C(void) { return D_03001604; }
+extern u8 gMultibootLinkActive;
+u8 sub_08F6CD6C(void) { return gMultibootLinkActive; }
 
 void resetMpLink(void);
 extern u8 D_0300132C;

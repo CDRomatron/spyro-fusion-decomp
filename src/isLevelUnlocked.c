@@ -20,7 +20,7 @@ void sub_08014C30(u8 *a, s32 b, s32 unused, s32 c) {
     *(s32 *)(a + off) = c;
 }
 
-s32 isLevelUnlocked(struct Tbl48 *t, s32 i, s32 j) {
+u8 isLevelUnlocked(struct Tbl48 *t, s32 i, s32 j) {
     s32 r = 0;
     if (t->e[i].v[j] > 0) r = 1;
     return r;

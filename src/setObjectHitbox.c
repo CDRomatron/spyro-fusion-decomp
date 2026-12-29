@@ -10,7 +10,7 @@ void sub_0803654C(void) {
     }
 }
 
-void setObjectHitbox(u8 *o, s16 a, s16 b, s8 c, s32 d) {
+void setObjectHitbox(u8 *o, s32 a, s32 b, s32 c, s32 d) {
     *(s16 *)(o + 0x170) = a;
     *(s16 *)(o + 0x172) = b;
     *(u8 *)(o + 0x174) = c;

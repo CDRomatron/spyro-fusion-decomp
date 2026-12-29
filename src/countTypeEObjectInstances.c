@@ -1,4 +1,4 @@
-extern s32 sub_08011F28(s32);
+extern s32 getObjectListByType(s32);
 extern void *getObjectListItem(void *, s32);
 typedef struct { u32 pad; u32 type; } Info;
 static inline u32 GetType(void *p) {
@@ -7,13 +7,13 @@ static inline u32 GetType(void *p) {
 #define CHK(l, x) (GetType(getObjectListItem((l), (x))) == 0xE)
 
 /**
- * Counts objects of type 0xE across two object lists from sub_08011F28(1).
+ * Counts objects of type 0xE across two object lists from getObjectListByType(1).
  * The unrolled loops/gotos are required for the original byte match.
  */
 s32 countTypeEObjectInstances(void *unused) {
     s32 count = 0;
     {
-        u8 *list = *(u8 **)((u8 *)sub_08011F28(1) + 4);
+        u8 *list = *(u8 **)((u8 *)getObjectListByType(1) + 4);
         s32 n = *(s32 *)(list + 0xC);
         s32 i = 0;
         s32 rem;
@@ -43,7 +43,7 @@ p1_main:
 p1_done:
     }
     {
-        u8 *list = *(u8 **)((u8 *)sub_08011F28(1) + 8);
+        u8 *list = *(u8 **)((u8 *)getObjectListByType(1) + 8);
         s32 n = *(s32 *)(list + 0xC);
         s32 i = 0;
         s32 rem;

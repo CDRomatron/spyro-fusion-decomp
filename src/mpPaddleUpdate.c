@@ -10,7 +10,7 @@ s32 mpGetObjectPlayerId(u8 *);
 void sub_08F90840(u8 *, s32 *);
 void mpPaddleUpdateActionCharge(u8 *, s32 *);
 void updateMpPlayerSpriteAnimation(u8 *);
-void sub_08F90C50(u8 *, s32 *);
+void mpPaddleUpdateHeldSprite(u8 *, s32 *);
 void mpSetPlayerLives(u8 *, s32, s32);
 s32 mpGetPlayerLives(u8 *, s32);
 s32 *mpGetPlayerData(u8 *, s32);
@@ -48,7 +48,7 @@ void mpPaddleUpdate(u8 *paddle) {
     }
     sub_08F90840(paddle, movementInput);
     mpPaddleUpdateActionCharge(paddle, movementInput);
-    sub_08F90C50(paddle, spriteInput);
+    mpPaddleUpdateHeldSprite(paddle, spriteInput);
     updateMpPlayerSpriteAnimation(paddle);
     if (((B8 *)flags)->f0) {
         s32 playerId = mpGetObjectPlayerId(paddle);

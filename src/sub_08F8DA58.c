@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08F8EB0C();                             /* extern */
+M2C_UNK getMpLinkLocalPlayerId();                             /* extern */
 
-s32 sub_08F8DA58(void) {
-    return sub_08F8EB0C();
+s32 sub_08F8DA58(s32 arg0) {
+    return getMpLinkLocalPlayerId();
 }

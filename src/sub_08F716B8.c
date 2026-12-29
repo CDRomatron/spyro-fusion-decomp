@@ -20,7 +20,7 @@ void sub_08F716B8(struct List *l)
 s32 modulo(s32, s32);
 void sub_0800027C(void *, s32, s32);
 
-void sub_080197A8(u8 *arg0) {
+void menuMoveRight(u8 *arg0) {
     u8 *q = *(u8 **)arg0;
     u8 *t = q + 0x38;
     u8 *r4 = arg0 + *(s16 *)t;
@@ -33,7 +33,7 @@ void sub_080197A8(u8 *arg0) {
 
 s32 getSelectedMenuButton(void *);
 
-void sub_0801974C(u8 *arg0) {
+void menuMoveUp(u8 *arg0) {
     s32 a = *(s32 *)(arg0 + 0x2C);
     s32 base;
     s32 v;
@@ -57,7 +57,7 @@ void sub_0801974C(u8 *arg0) {
     }
 }
 
-void sub_080196F0(u8 *arg0) {
+void menuMoveDown(u8 *arg0) {
     s32 n = *(s32 *)(arg0 + 0x2C);
     s32 base;
     s32 tmp;

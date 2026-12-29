@@ -1,6 +1,6 @@
 void sub_0802A268(void);
 void sub_0802A284(void);
-void sub_0800BAB4(s32, void *, s32, u8);
+void spawnBurstEffects(s32, void *, s32, u8);
 s32 isCurrentLevelType0(void);
 s32 getGameProgress(void);
 void applyPlayerDamage(void);
@@ -10,7 +10,7 @@ void setSavedHealth(s32, s32);
 void sub_0801FA34(u8 *arg0) { sub_0802A268(); }
 void sub_0801FA3C(void) { sub_0802A284(); }
 void sub_0801FA5C(u8 *o) {
-    sub_0800BAB4(*(s32*)(o + 0x274), o + 0x178,
+    spawnBurstEffects(*(s32*)(o + 0x274), o + 0x178,
                  *(s32*)(*(void**)(o + 0x1BC) + 0xC),
                  *(u8*)(*(void**)(o + 0x1C0) + 0x28));
 }

@@ -10,7 +10,7 @@ void sub_08F6E8EC(void *);
 void sub_08F716DC(void *);
 extern u8 D_030006C8;
 extern s32 D_0200E4A4[2];
-extern u8 D_030015C4;
+extern u8 gSpriteDefaultScale;
 extern s32 gMpMatchState, D_0200FA20, gMpLabelFont, D_030006B8[];
 struct MpMatchHud { u8 pad00[0x48]; s32 timer; u8 pad4C[0x38]; u8 stateFlags; };
 typedef struct { s32 a, b; } Pair;
@@ -38,7 +38,7 @@ void drawMpMatchStatus(struct MpMatchHud *screen) {
         hidden = D_030006C8;
         if (hidden == 0) {
             *(Pair *)frame.posA = *(Pair *)D_0200E4A4;
-            sub_08F7065C(stateFlags, frame.posA, (s32)&D_030015C4, (s32)&D_030015C4, hidden);
+            sub_08F7065C(stateFlags, frame.posA, (s32)&gSpriteDefaultScale, (s32)&gSpriteDefaultScale, hidden);
         }
     }
     matchState = &gMpMatchState;
@@ -58,7 +58,7 @@ void drawMpMatchStatus(struct MpMatchHud *screen) {
             pos = frame.pos;
             pos[1] = posY;
             initMpSpriteAnimation(frame.sprite, D_030006B8[sub_08F6EB7C(matchState)]);
-            sub_08F7065C(frame.sprite, pos, (s32)&D_030015C4, (s32)&D_030015C4, hidden2);
+            sub_08F7065C(frame.sprite, pos, (s32)&gSpriteDefaultScale, (s32)&gSpriteDefaultScale, hidden2);
             pos[0] += 0x10;
             pos[1] -= 4;
             sub_08F6F914((s32)font, (s32)text, pos, 0);

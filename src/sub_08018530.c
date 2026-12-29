@@ -15,7 +15,7 @@ struct Ent6C18 { u8 pad[0x14]; u8 unk14[0x1C]; };
 extern struct Ent6C18 D_02006C18[];
 void sub_08017B08(struct Sub14 *);
 void *sub_08036DAC(s32);
-void sub_08018508(struct Obj18508 *);
+void resetLinkChannel(struct Obj18508 *);
 
 u8 *getLinkPlayerInput(s32 i) {
     struct Ent6C18 *e = D_02006C18;
@@ -31,6 +31,6 @@ struct Obj18508 *sub_08018530(struct Obj18508 *o) {
     o->unk10 = n;
     o->buf = sub_08036DAC(n * 2);
     sub_08017B08(&o->sub);
-    sub_08018508(o);
+    resetLinkChannel(o);
     return o;
 }

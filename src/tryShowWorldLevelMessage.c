@@ -13,7 +13,7 @@ s32 isWorldMessageSeen(s32, s32, s32);
 void markWorldMessageSeen(s32, s32, s32);
 void sub_0800027C(void *, s32, s32);
 void updateInput(u8 *);
-void *sub_08019D24(void *, void *);
+void *initWorldLevelMessageScreen(void *, void *);
 void sub_08034DB8(s32);
 void *allocateObject(s32);
 void sub_08034D60(s32);
@@ -53,7 +53,7 @@ s32 tryShowWorldLevelMessage(u8 *screenState) {
                 *(u32 *)(screenState + 0xC) = shown;
             }
             updateInput(gInput);
-            *(void **)(screenState + 0xC) = sub_08019D24(allocateObject(0x18), D_02000E5C);
+            *(void **)(screenState + 0xC) = initWorldLevelMessageScreen(allocateObject(0x18), D_02000E5C);
             *(s32 *)(screenState + 4) = 0x17;
             sub_08034DB8(8);
             markWorldMessageSeen(getGameProgress(), world, variant);

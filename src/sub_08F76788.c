@@ -31,7 +31,7 @@ extern u8 D_0200D874[];
 extern u8 D_0200D92C[];
 s32 divideOv1(s32, s32) __attribute__((const));
 void *sub_08F76188(void *, void *);
-void sub_08F76534(void *);
+void initGaxPlayerSlotOverlay1(void *);
 void sub_08F7661C(void);
 void sub_08F766D0(void);
 void sub_08F78350(u8 *);
@@ -210,7 +210,7 @@ s32 sub_08F76788(struct GaxParams98D4 *o)
     gGax->x60 = sub_08F76188(D_0200D800, D_0200D874);
     gGax->x64 = sub_08F76188((void *)0x0200D874, D_0200D92C);
     gGax->x74 = 0;
-    sub_08F76534(o->song);
+    initGaxPlayerSlotOverlay1(o->song);
     sub_08F766D0();
 
     if (gGax->x28 != NULL)

@@ -1,6 +1,6 @@
 typedef struct { s32 a, b; } Pair;
 extern Pair D_0805F1F4[];
-void sub_0803676C(void *, s32);
+void decompressData(void *, s32);
 void sub_080311EC(s32, s32);
 void sub_080312A0(s32, s32);
 void sub_08031230(s32, s32);
@@ -23,7 +23,7 @@ Bg *sub_0802D0CC(Bg *o, s32 id, Desc *d, s32 prio, s32 block) {
     o->id = id;
     o->m4 = d->mC;
     o->m8 = d->m10;
-    sub_0803676C((void *)((block << 11) + 0x06000000), d->m0);
+    decompressData((void *)((block << 11) + 0x06000000), d->m0);
     for (i = 0; i <= 3; i++) {
         if (D_0805F1F4[i].a == d->m4 && D_0805F1F4[i].b == d->m8) {
             sub_080311EC(id, i);

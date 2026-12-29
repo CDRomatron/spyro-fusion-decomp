@@ -26,7 +26,7 @@ extern u8 D_082CAEA0[];
 extern u8 D_082CAEB8[];
 void *allocateObject(s32);
 void *sub_080185D8(void *, SpawnCfg *, SVec2);
-void sub_08012028(void *, s32);
+void setObjectState(void *, s32);
 
 static inline s32 AddTiles(s32 base, s32 n) {
     return (n << 8) + base;
@@ -66,6 +66,6 @@ void spawnChargeProjectile(Spawner *spawner) {
         }
     }
     if (spawned != NULL)
-        sub_08012028(spawned, 2);
+        setObjectState(spawned, 2);
     spawner->count = 0;
 }

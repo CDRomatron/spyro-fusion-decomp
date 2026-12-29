@@ -1,7 +1,7 @@
 struct Queue { u16 *data; s32 head; s32 tail; s32 count; s32 cap; };
 extern struct Queue gLinkSendQueue;
 extern struct Queue *gLinkReceiveQueues[4];
-extern u8 D_0200A0DC;
+extern u8 gLinkIsMaster;
 extern s32 D_0200A0E0, gLinkLocalPlayerId, gLinkPlayerCount, gLinkTransferCount, gLinkState, gLinkStateTimer, gLinkHighestPlayerId;
 extern u16 gLinkGameId;
 extern u8 D_0200A118[];
@@ -44,7 +44,7 @@ void resetLink(void)
     *(vu32 *)0x0400010C = 0;
     *(vu16 *)0x04000134 = 0;
     *(vu16 *)0x04000128 = 0x1000;
-    D_0200A0DC = 0;
+    gLinkIsMaster = 0;
     gLinkLocalPlayerId = -1;
     gLinkPlayerCount = 0;
     gLinkTransferCount = -1;

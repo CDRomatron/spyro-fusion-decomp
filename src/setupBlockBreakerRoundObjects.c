@@ -6,7 +6,7 @@ void memset(void *, s32, s32);
 void removeObject(void *);
 s32 allocateObject(s32);
 s32 initBoundedSpriteObject(s32, s32, s32, void *);
-void sub_08012028(s32, s32);
+void setObjectState(s32, s32);
 void sub_0800713C(s32, s32);
 s32 sub_0800715C(s32, s32);
 s32 func_0800E42C(s32, void *, void *);
@@ -50,7 +50,7 @@ void setupBlockBreakerRoundObjects(u8 *obj) {
                 D_02006980 = 1;
             }
             spriteObj = initBoundedSpriteObject(allocateObject(0x30C), 0, 0, D_02006970);
-            sub_08012028(spriteObj, 0);
+            setObjectState(spriteObj, 0);
             if (*(s32 *)(obj + 0x34) != 0)
                 sub_0800713C(*(s32 *)(obj + 0x34), 3);
             *(s32 *)(obj + 0x34) = sub_0800715C(allocateObject(0x44), spriteObj);

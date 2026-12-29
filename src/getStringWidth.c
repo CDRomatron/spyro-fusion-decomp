@@ -31,7 +31,7 @@ void sub_0800BFC0(u8 *arg0) {
     func_08000278(arg0 + *(s16 *)t, *(s32 *)(t + 4));
 }
 
-s32 sub_0800BC18(s32 *arg0) {
+s32 findFreeObjectSlot(s32 *arg0) {
     s32 r4 = -1;
     s32 r2 = 0;
     if (arg0[6] == 0) {

@@ -239,7 +239,7 @@
 <g><title>sub_08000D54: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08000DF0: {&#x27;matched&#x27;: 1}</title>
+<g><title>buildWaveScanlineTable: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08000EC8: {&#x27;matched&#x27;: 1}</title>
@@ -266,7 +266,7 @@
 <g><title>sub_08001004: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08001090: {&#x27;matched&#x27;: 1}</title>
+<g><title>renderTilemapRow: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0800116C: {&#x27;matched&#x27;: 1}</title>
@@ -485,7 +485,7 @@
 <g><title>sub_080022A4: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0800231C: {&#x27;matched&#x27;: 1}</title>
+<g><title>initLevelGateScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_080023F8: {&#x27;matched&#x27;: 1}</title>
@@ -536,7 +536,7 @@
 <g><title>sub_08002D8C: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08002E2C: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnPairedLevelObjects: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>SpawnLevelObjectVariant: {&#x27;matched&#x27;: 1}</title>
@@ -962,7 +962,7 @@
 <g><title>updateCamera: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08006DE8: {&#x27;matched&#x27;: 1}</title>
+<g><title>applyCameraShake: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08006EC4: {&#x27;matched&#x27;: 1}</title>
@@ -1067,7 +1067,7 @@
 <g><title>sub_08007440: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0800744C: {&#x27;matched&#x27;: 1}</title>
+<g><title>clearBothCardBitsets: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08007520: {&#x27;matched&#x27;: 1}</title>
@@ -1577,7 +1577,7 @@
 <g><title>sub_0800B1A0: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0800B23C: {&#x27;matched&#x27;: 1}</title>
+<g><title>dmaBlitRows: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0800B310: {&#x27;matched&#x27;: 1}</title>
@@ -1649,13 +1649,13 @@
 <g><title>sub_0800BA70: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0800BAB4: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnBurstEffects: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0800BB88: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0800BC18: {&#x27;matched&#x27;: 1}</title>
+<g><title>findFreeObjectSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0800BC48: {&#x27;matched&#x27;: 1}</title>
@@ -2141,7 +2141,7 @@
 <g><title>findNearestEntityInGroup: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08011B48: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateDisplayObjects: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08011C2C: {&#x27;matched&#x27;: 1}</title>
@@ -2162,13 +2162,13 @@
 <g><title>getObjectsOfType: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08011F28: {&#x27;matched&#x27;: 1}</title>
+<g><title>getObjectListByType: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0801200C: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08012028: {&#x27;matched&#x27;: 1}</title>
+<g><title>setObjectState: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08012044: {&#x27;matched&#x27;: 1}</title>
@@ -2264,7 +2264,7 @@
 <g><title>sub_08012ED8: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08012F5C: {&#x27;matched&#x27;: 1}</title>
+<g><title>launchMultibootTransfer: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08013044: {&#x27;matched&#x27;: 1}</title>
@@ -2684,7 +2684,7 @@
 <g><title>sub_08015210: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801523C: {&#x27;matched&#x27;: 1}</title>
+<g><title>initTimedScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>destroyCompoundScreenObject: {&#x27;matched&#x27;: 1}</title>
@@ -2786,7 +2786,7 @@
 <g><title>initProgressVariantLevelObject: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080167E4: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateLevelObjectState: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_080168D0: {&#x27;matched&#x27;: 1}</title>
@@ -2993,7 +2993,7 @@
 <g><title>sub_08017B4C: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08017B50: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetLinkState: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateLink: {&#x27;matched&#x27;: 1}</title>
@@ -3050,7 +3050,7 @@
 <g><title>sub_080184B4: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08018508: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetLinkChannel: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08018530: {&#x27;matched&#x27;: 1}</title>
@@ -3251,16 +3251,16 @@
 <g><title>sub_080196E4: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080196F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>menuMoveDown: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801974C: {&#x27;matched&#x27;: 1}</title>
+<g><title>menuMoveUp: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080197A8: {&#x27;matched&#x27;: 1}</title>
+<g><title>menuMoveRight: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080197D4: {&#x27;matched&#x27;: 1}</title>
+<g><title>menuMoveLeft: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getMenuBackMessage: {&#x27;matched&#x27;: 1}</title>
@@ -3356,16 +3356,16 @@
 <g><title>sub_08019D04: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08019D24: {&#x27;matched&#x27;: 1}</title>
+<g><title>initWorldLevelMessageScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08019E10: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08019E2C: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateMultibootStatusScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08019F14: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawButtonPromptLabels: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08019FE8: {&#x27;matched&#x27;: 1}</title>
@@ -3374,7 +3374,7 @@
 <g><title>sub_0801A018: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801A098: {&#x27;matched&#x27;: 1}</title>
+<g><title>buildMultibootPacket: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0801A184: {&#x27;matched&#x27;: 1}</title>
@@ -3557,7 +3557,7 @@
 <g><title>sub_0801B6E8: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801B700: {&#x27;matched&#x27;: 1}</title>
+<g><title>createSpriteLevelChild: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>loadPaletteSlotColors: {&#x27;matched&#x27;: 1}</title>
@@ -4013,7 +4013,7 @@
 <g><title>initPlayerCharacterWithSavedHealth: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801E990: {&#x27;matched&#x27;: 1}</title>
+<g><title>updatePlayerStateMachine: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0801EA74: {&#x27;matched&#x27;: 1}</title>
@@ -4325,7 +4325,7 @@
 <g><title>sub_080217BC: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080217E4: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateLevelObjectFromScript: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_080218B8: {&#x27;matched&#x27;: 1}</title>
@@ -4334,10 +4334,10 @@
 <g><title>sub_08021908: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0802193C: {&#x27;matched&#x27;: 1}</title>
+<g><title>applyScriptedObjectState: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080219F8: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateScriptStateLevelObject: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08021AE0: {&#x27;matched&#x27;: 1}</title>
@@ -4613,16 +4613,16 @@
 <g><title>sub_080239AC: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080239F4: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateAttachedObject: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08023ADC: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateGemObjectDisplay: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>dispatchQueuedEventMatch: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08023CC4: {&#x27;matched&#x27;: 1}</title>
+<g><title>resolveObjectPosition: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08023D24: {&#x27;matched&#x27;: 1}</title>
@@ -4700,7 +4700,7 @@
 <g><title>sub_08024C30: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08024CC4: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateCameraController: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initCameraLayers: {&#x27;matched&#x27;: 1}</title>
@@ -4712,10 +4712,10 @@
 <g><title>sub_080250D4: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080250E8: {&#x27;matched&#x27;: 1}</title>
+<g><title>getCameraMinBound: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080250F4: {&#x27;matched&#x27;: 1}</title>
+<g><title>getCameraMaxBound: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08025100: {&#x27;matched&#x27;: 1}</title>
@@ -4727,10 +4727,10 @@
 <g><title>sub_08025128: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0802512C: {&#x27;matched&#x27;: 1}</title>
+<g><title>getCameraTop: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08025140: {&#x27;matched&#x27;: 1}</title>
+<g><title>getCameraLeft: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08025154: {&#x27;matched&#x27;: 1}</title>
@@ -4748,7 +4748,7 @@
 <g><title>sub_080251F0: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0802520C: {&#x27;matched&#x27;: 1}</title>
+<g><title>setCameraPosition: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08025248: {&#x27;matched&#x27;: 1}</title>
@@ -4874,7 +4874,7 @@
 <g><title>initBoundedSpriteObject: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08026F20: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetBoundedSpriteAnimations: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08026FFC: {&#x27;matched&#x27;: 1}</title>
@@ -4886,7 +4886,7 @@
 <g><title>handleBallPaddleCollision: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08027288: {&#x27;matched&#x27;: 1}</title>
+<g><title>updatePlayerHorizontalMovement: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>bounceBallOffPaddle: {&#x27;matched&#x27;: 1}</title>
@@ -5057,7 +5057,7 @@
 <g><title>sortObjectEntriesByKey: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08029300: {&#x27;matched&#x27;: 1}</title>
+<g><title>processSortedObjectPairs: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_080293E4: {&#x27;matched&#x27;: 1}</title>
@@ -5516,7 +5516,7 @@
 <g><title>sub_0802BCA8: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0802BD2C: {&#x27;matched&#x27;: 1}</title>
+<g><title>syncObjectStateFromFlags: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateObjectMovementState: {&#x27;matched&#x27;: 1}</title>
@@ -5594,7 +5594,7 @@
 <g><title>sub_0802C7B8: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0802C814: {&#x27;matched&#x27;: 1}</title>
+<g><title>handlePlayerHorizontalInput: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0802C8EC: {&#x27;matched&#x27;: 1}</title>
@@ -5603,7 +5603,7 @@
 <g><title>sub_0802C9A4: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0802CA6C: {&#x27;matched&#x27;: 1}</title>
+<g><title>handlePlayerVerticalInput: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0802CB34: {&#x27;matched&#x27;: 1}</title>
@@ -5810,7 +5810,7 @@
 <g><title>SetLevelObjectState: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0802DE28: {&#x27;matched&#x27;: 1}</title>
+<g><title>syncLevelObjectWithScript: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0802DF10: {&#x27;matched&#x27;: 1}</title>
@@ -5822,7 +5822,7 @@
 <g><title>setScriptedObjectAnimationState: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0802E064: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateScriptControlledObject: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0802E140: {&#x27;matched&#x27;: 1}</title>
@@ -6023,7 +6023,7 @@
 <g><title>initProgressVariantObject: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="410" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0802F77C: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateLevelProgressObjectState: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="410" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0802F868: {&#x27;matched&#x27;: 1}</title>
@@ -6653,7 +6653,7 @@
 <g><title>sub_08035B00: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="430" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08035B68: {&#x27;matched&#x27;: 1}</title>
+<g><title>initLinkConnection: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="430" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08035C4C: {&#x27;matched&#x27;: 1}</title>
@@ -6716,7 +6716,7 @@
 <g><title>sub_080365AC: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="430" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080365E0: {&#x27;matched&#x27;: 1}</title>
+<g><title>initLinkCommunication: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="430" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_080366CC: {&#x27;matched&#x27;: 1}</title>
@@ -6731,7 +6731,7 @@
 <g><title>tanFixed30: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="430" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0803676C: {&#x27;matched&#x27;: 1}</title>
+<g><title>decompressData: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="430" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08036848: {&#x27;matched&#x27;: 1}</title>
@@ -6893,7 +6893,7 @@
 <g><title>sub_08038C60: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="440" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08038C94: {&#x27;matched&#x27;: 1}</title>
+<g><title>advanceGaxVoiceState: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="440" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>gaxMixPlayer: {&#x27;matched&#x27;: 1}</title>
@@ -6920,7 +6920,7 @@
 <g><title>gsmShortTermSynthesis: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="440" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08039450: {&#x27;matched&#x27;: 1}</title>
+<g><title>gsmRpeDequantize: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="440" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>gsmRpeDequantizeAndPosition: {&#x27;matched&#x27;: 1}</title>
@@ -7469,7 +7469,7 @@
 <g><title>sub_08F6B4CC: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08F6B4E8: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetMultibootLinkChannels: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08F6B5C4: {&#x27;matched&#x27;: 1}</title>
@@ -7616,10 +7616,10 @@
 <g><title>sub_08F6C32C: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08F6C394: {&#x27;matched&#x27;: 1}</title>
+<g><title>startMultibootLink: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08F6C478: {&#x27;matched&#x27;: 1}</title>
+<g><title>enqueueMultibootLinkSendWord: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>multibootResetLink: {&#x27;matched&#x27;: 1}</title>
@@ -7649,7 +7649,7 @@
 <g><title>sub_08F6CCCC: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08F6CCE0: {&#x27;matched&#x27;: 1}</title>
+<g><title>getMultibootLinkLocalPlayerId: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08F6CCEC: {&#x27;matched&#x27;: 1}</title>
@@ -7679,7 +7679,7 @@
 <g><title>sub_08F6CDD8: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08F6CE0C: {&#x27;matched&#x27;: 1}</title>
+<g><title>initMultibootLinkCommunication: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08F6CEF8: {&#x27;matched&#x27;: 1}</title>
@@ -7688,7 +7688,7 @@
 <g><title>sub_08F6CF10: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08F6CF14: {&#x27;matched&#x27;: 1}</title>
+<g><title>unpackCompressedData: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08F6CFF0: {&#x27;matched&#x27;: 1}</title>
@@ -7844,7 +7844,7 @@
 <g><title>sub_08F6D4B8: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="480" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08F6D4D8: {&#x27;matched&#x27;: 1}</title>
+<g><title>getPaddleAiInput: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="480" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08F6D5B4: {&#x27;matched&#x27;: 1}</title>
@@ -7883,7 +7883,7 @@
 <g><title>sub_08F6D930: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="480" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08F6D96C: {&#x27;matched&#x27;: 1}</title>
+<g><title>getObjectVelocity: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="480" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getBallFlags: {&#x27;matched&#x27;: 1}</title>
@@ -8027,10 +8027,10 @@
 <g><title>sub_08F6EB20: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="490" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08F6EB24: {&#x27;matched&#x27;: 1}</title>
+<g><title>getMpMatchPlayerCount: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="490" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08F6EB28: {&#x27;matched&#x27;: 1}</title>
+<g><title>getMpMatchPlayerId: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="490" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08F6EB34: {&#x27;matched&#x27;: 1}</title>
@@ -8048,7 +8048,7 @@
 <g><title>sub_08F6EB58: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="490" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08F6EB70: {&#x27;matched&#x27;: 1}</title>
+<g><title>getMpMatchPlayerScore: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="490" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08F6EB7C: {&#x27;matched&#x27;: 1}</title>
@@ -8081,16 +8081,16 @@
 <g><title>sub_08F6ECE4: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="490" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08F6ECF8: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawMpMatchHud: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="490" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08F6ED10: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawMpMatchPlayerScores: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="490" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08F6EDA0: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawMpMatchPlayerIcons: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="490" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08F6EE90: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawMpMatchPlayerLives: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="490" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08F6EF2C: {&#x27;matched&#x27;: 1}</title>
@@ -8516,7 +8516,7 @@
 <g><title>sub_08F71AEC: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="510" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08F71B10: {&#x27;matched&#x27;: 1}</title>
+<g><title>tryBounceTargetOffPaddle: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="510" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08F71BFC: {&#x27;matched&#x27;: 1}</title>
@@ -8594,7 +8594,7 @@
 <g><title>sub_08F72378: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="510" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08F723F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawTextLines: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="510" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08F724C8: {&#x27;matched&#x27;: 1}</title>
@@ -8993,7 +8993,7 @@
 <g><title>sub_08F744AC: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="530" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08F744DC: {&#x27;matched&#x27;: 1}</title>
+<g><title>tryCatchTargetOnBounce: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="530" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08F745BC: {&#x27;matched&#x27;: 1}</title>
@@ -9374,7 +9374,7 @@
 <g><title>updateGaxMixModeOverlay1: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="540" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08F76534: {&#x27;matched&#x27;: 1}</title>
+<g><title>initGaxPlayerSlotOverlay1: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="540" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08F7661C: {&#x27;matched&#x27;: 1}</title>
@@ -9746,7 +9746,7 @@
 <g><title>sub_08F8D2F8: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="560" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08F8D314: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetMpLinkChannels: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="560" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>mpUpdateLink: {&#x27;matched&#x27;: 1}</title>
@@ -9893,10 +9893,10 @@
 <g><title>sub_08F8E158: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="570" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08F8E1C0: {&#x27;matched&#x27;: 1}</title>
+<g><title>initMpLinkConnection: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="570" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08F8E2A4: {&#x27;matched&#x27;: 1}</title>
+<g><title>enqueueMpLinkSendWord: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="570" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>resetMpLink: {&#x27;matched&#x27;: 1}</title>
@@ -9926,7 +9926,7 @@
 <g><title>sub_08F8EAF8: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="570" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08F8EB0C: {&#x27;matched&#x27;: 1}</title>
+<g><title>getMpLinkLocalPlayerId: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="570" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08F8EB18: {&#x27;matched&#x27;: 1}</title>
@@ -9956,7 +9956,7 @@
 <g><title>sub_08F8EC04: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="570" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08F8EC38: {&#x27;matched&#x27;: 1}</title>
+<g><title>initMpLinkCommunication: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="570" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08F8ED24: {&#x27;matched&#x27;: 1}</title>
@@ -9965,7 +9965,7 @@
 <g><title>sub_08F8ED3C: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="570" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08F8ED40: {&#x27;matched&#x27;: 1}</title>
+<g><title>decompressBiosData: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="570" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08F8EE1C: {&#x27;matched&#x27;: 1}</title>
@@ -10181,7 +10181,7 @@
 <g><title>sub_08F8F918: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="580" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08F8F998: {&#x27;matched&#x27;: 1}</title>
+<g><title>collectMpPickupObjects: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="580" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>mpInitPlayerSelectSlot: {&#x27;matched&#x27;: 1}</title>
@@ -10280,7 +10280,7 @@
 <g><title>updateMpPlayerSpriteAnimation: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="580" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08F90B80: {&#x27;matched&#x27;: 1}</title>
+<g><title>mpPaddleReleaseHeldSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="580" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08F90BAC: {&#x27;matched&#x27;: 1}</title>
@@ -10292,10 +10292,10 @@
 <g><title>sub_08F90C48: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="580" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08F90C50: {&#x27;matched&#x27;: 1}</title>
+<g><title>mpPaddleUpdateHeldSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="580" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08F90D30: {&#x27;matched&#x27;: 1}</title>
+<g><title>handleMpPaddleContact: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="580" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08F90E14: {&#x27;matched&#x27;: 1}</title>
@@ -10433,7 +10433,7 @@
 <g><title>sub_08F920F4: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="590" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08F92114: {&#x27;matched&#x27;: 1}</title>
+<g><title>initRandomBonusMinigame: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="590" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08F921F0: {&#x27;matched&#x27;: 1}</title>
@@ -10490,7 +10490,7 @@
 <g><title>sub_08F92648: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="590" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08F92674: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetMpLinkChannel: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="590" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08F9269C: {&#x27;matched&#x27;: 1}</title>
@@ -10508,13 +10508,13 @@
 <g><title>spawnRandomObjectNearRectCenter: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="590" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08F929C4: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateMpTargetScoring: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="590" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>aimObjectAtPowerupPlayer: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="590" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08F92BA4: {&#x27;matched&#x27;: 1}</title>
+<g><title>initMpKingOfTheHillMinigame: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="590" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>mpUpdateSessionFrame: {&#x27;matched&#x27;: 1}</title>
@@ -10748,7 +10748,7 @@
 <g><title>sub_08F93E40: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="600" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08F93EB8: {&#x27;matched&#x27;: 1}</title>
+<g><title>renderTextLines: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="600" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>mpInitSendingDataScreen: {&#x27;matched&#x27;: 1}</title>
@@ -11588,31 +11588,31 @@
 <g><title>sub_08F981A4: {&#x27;aside&#x27;: 1}</title>
 <rect x="180.000" y="640" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>sub_08F981A8: {&#x27;aside&#x27;: 1}</title>
+<g><title>biosDiff16bitUnFilter: {&#x27;aside&#x27;: 1}</title>
 <rect x="190.000" y="640" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>sub_08F981AC: {&#x27;aside&#x27;: 1}</title>
+<g><title>biosDiff8bitUnFilterVram: {&#x27;aside&#x27;: 1}</title>
 <rect x="200.000" y="640" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>sub_08F981B0: {&#x27;aside&#x27;: 1}</title>
+<g><title>biosDiff8bitUnFilterWram: {&#x27;aside&#x27;: 1}</title>
 <rect x="210.000" y="640" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>sub_08F981B4: {&#x27;aside&#x27;: 1}</title>
+<g><title>biosHuffUnComp: {&#x27;aside&#x27;: 1}</title>
 <rect x="220.000" y="640" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>sub_08F981B8: {&#x27;aside&#x27;: 1}</title>
+<g><title>biosLZ77UnCompVram: {&#x27;aside&#x27;: 1}</title>
 <rect x="230.000" y="640" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>sub_08F981BC: {&#x27;aside&#x27;: 1}</title>
+<g><title>biosLZ77UnCompWram: {&#x27;aside&#x27;: 1}</title>
 <rect x="240.000" y="640" width="8.000" height="8" fill="#b54747"/>
 </g>
 <g><title>sub_08F981C0: {&#x27;aside&#x27;: 1}</title>
 <rect x="250.000" y="640" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>sub_08F981C4: {&#x27;aside&#x27;: 1}</title>
+<g><title>biosRLUnCompVram: {&#x27;aside&#x27;: 1}</title>
 <rect x="260.000" y="640" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>sub_08F981C8: {&#x27;aside&#x27;: 1}</title>
+<g><title>biosRLUnCompWram: {&#x27;aside&#x27;: 1}</title>
 <rect x="270.000" y="640" width="8.000" height="8" fill="#b54747"/>
 </g>
 <g><title>sub_08F981CC: {&#x27;aside&#x27;: 1}</title>
@@ -11630,7 +11630,7 @@
 <g><title>updateGaxMixModeMp: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="640" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08F98580: {&#x27;matched&#x27;: 1}</title>
+<g><title>initGaxPlayerSlotMp: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="640" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08F98668: {&#x27;matched&#x27;: 1}</title>
@@ -11915,7 +11915,7 @@
 <g><title>sub_08FB488C: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="650" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08FB4960: {&#x27;matched&#x27;: 1}</title>
+<g><title>decompressRleToLayer: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="650" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08FB4B18: {&#x27;matched&#x27;: 1}</title>

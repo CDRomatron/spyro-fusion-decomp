@@ -1,9 +1,9 @@
 extern u8 *D_030011A8[];
 extern s32 D_03001190;
-void sub_08F6CCE0(void);
+void getMultibootLinkLocalPlayerId(void);
 void sub_08F6CDA4(void);
 
-void sub_08F6BC2C(void) { sub_08F6CCE0(); }
+void sub_08F6BC2C(void) { getMultibootLinkLocalPlayerId(); }
 
 s32 sub_08F6BC34(void) {
     s32 r = 0;

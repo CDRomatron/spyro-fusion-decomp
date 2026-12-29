@@ -45,7 +45,7 @@ void sub_080296D0(struct S296D0_Outer *arg) {
 extern volatile s32 D_02006FD0;
 extern volatile s32 D_02006FD4;
 void sortObjectEntriesByKey(void);
-void sub_08029300(void);
+void processSortedObjectPairs(void);
 struct S150 {
     u32 unk0;
     u32 unk4;
@@ -67,5 +67,5 @@ void sub_08029150(void) {
         } while (n < D_02006FD4);
     }
     sortObjectEntriesByKey();
-    sub_08029300();
+    processSortedObjectPairs();
 }

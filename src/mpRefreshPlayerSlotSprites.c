@@ -1,5 +1,5 @@
 extern u8 gMpMatchState[];
-extern s32 D_03003110[];
+extern s32 gMpPlayerSpriteBases[];
 extern s32 gMpSpriteDataBase;
 extern u8 D_0200E778[];
 extern u8 D_0200E784[];
@@ -58,7 +58,7 @@ void mpRefreshPlayerSlotSprites(MpPlayerSlotDisplay *display) {
 loop:
     display->animIds[i] = getMpSpriteDataPtr(gMpSpriteDataBase, animTable[i]);
     if (i <= 5)
-        display->altAnimIds[i] = getMpSpriteDataPtr(D_03003110[display->playerId], altAnimTable[i]);
+        display->altAnimIds[i] = getMpSpriteDataPtr(gMpPlayerSpriteBases[display->playerId], altAnimTable[i]);
     i++;
     if (i <= 11) goto loop;
     setMpSpriteDataPtr(display->spriteB, getMpSpriteDataPtr(gMpSpriteDataBase, D_0200E7A0[display->playerId]));

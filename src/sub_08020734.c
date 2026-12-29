@@ -9,7 +9,7 @@ typedef struct
 } Vec2i;
 extern void *allocateObject(s32);
 extern void *initLevelObjectBase(void *, void *, s32, s32, Byte1, Byte1, s32);
-extern void sub_08012028(void *, s32);
+extern void setObjectState(void *, s32);
 void sub_08020734(u8 *o)
 {
   volatile Vec2i pos;
@@ -23,7 +23,7 @@ void sub_08020734(u8 *o)
   r = (s32) initLevelObjectBase(allocateObject(0x1E4), (void *) 0x080DD190, *new_var, pos.y, (Byte1){r}, (Byte1){r}, r);
   if (r != 0)
   {
-    sub_08012028((void *) r, 2);
+    setObjectState((void *) r, 2);
   }
 }
 

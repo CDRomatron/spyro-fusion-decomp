@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08F6C394();                             /* extern */
+M2C_UNK startMultibootLink();                             /* extern */
 M2C_UNK sub_08F6D094();                             /* extern */
 M2C_UNK sub_08F70E14(void *, s32);                  /* extern */
 s32 sub_08F73B40();                                 /* extern */
@@ -36,7 +36,7 @@ void sub_08F72550(void *arg0, s32 arg1) {
     sub_08F6D094();
     sub_08F6D094();
     sub_08F6D094();
-    sub_08F6C394();
+    startMultibootLink();
     sub_08F73D0C(sub_08F73B40(), *(s32 *)0x02010218);
     sub_08F70E14(arg0, arg1);
 }

@@ -10,7 +10,7 @@ typedef struct {
 } Gfx;
 void *sub_08036DAC(s32);
 void CpuSet(const void *, void *, u32);
-extern void sub_0801A098(u8 *, u8);
+extern void buildMultibootPacket(u8 *, u8);
 void sub_0801A194(Gfx *);
 void memcpy(void *, const void *, u32);
 Gfx *sub_0801A33C(Gfx *g, void *src, s32 size, s32 c, Blk24 *info, Byte1 flag)
@@ -24,11 +24,11 @@ Gfx *sub_0801A33C(Gfx *g, void *src, s32 size, s32 c, Blk24 *info, Byte1 flag)
     g->x28 = 0;
     g->buf = sub_08036DAC(g->size);
     CpuSet(g->src, g->buf, ((g->size / 4) & 0x1FFFFF) | 0x04000000);
-    sub_0801A098(g, 0);
+    buildMultibootPacket(g, 0);
     ((u8 *)g)[0x27] = f;
     if (f) {
         g->x28 = 5;
-        sub_0801A098(g, 1);
+        buildMultibootPacket(g, 1);
         sub_0801A194(g);
     }
     return g;

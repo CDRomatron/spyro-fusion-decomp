@@ -21,13 +21,13 @@ void sub_08F8EC04(void) {
 /* sub_08028DBC */
 extern void drawScreenObjects(void);
 extern void sub_08011C2C(void);
-extern u8 *D_02006F84;
+extern u8 *gCamera;
 void sub_08028DBC(u8 *arg0) {
     u8 *p, *q;
     s16 off;
     drawScreenObjects();
     sub_08011C2C();
-    p = *(u8 **)&D_02006F84;
+    p = *(u8 **)&gCamera;
     q = *(u8 **)p;
     off = *(s16 *)(q + 0x18);
     (*(void (**)(u8 *))(q + 0x1C))(p + off);
