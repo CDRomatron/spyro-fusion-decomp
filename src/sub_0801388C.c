@@ -1,33 +1,33 @@
-s32 sub_08012C78(s32);
+s32 loadRequestedScreen(s32);
 extern s32 sub_08014BE8(u8 *, s32, s32, u8);
-s32 sub_08014DA4(s32, s32);
+s32 setCurrentLevelIndex(s32, s32);
 s32 sub_08014DA8(s32, s32);
 s32 sub_08014DF4(s32, s32);
-s32 sub_08014E0C();
-s32 sub_08014F20();
+s32 getCurrentWorld();
+s32 getGameProgress();
 
 void sub_0801388C(s32 arg0, s32 arg1) {
     s32 temp_r4;
 
-    sub_08014F20();
-    temp_r4 = sub_08014E0C();
-    if (sub_08014BE8(sub_08014F20(), temp_r4, 0xE, 0) <= 1) {
-        sub_08014DA4(sub_08014F20(), 0xE);
-        sub_08012C78(arg0);
+    getGameProgress();
+    temp_r4 = getCurrentWorld();
+    if (sub_08014BE8(getGameProgress(), temp_r4, 0xE, 0) <= 1) {
+        setCurrentLevelIndex(getGameProgress(), 0xE);
+        loadRequestedScreen(arg0);
         return;
     }
     if (temp_r4 == 4) {
-        sub_08014DA8(sub_08014F20(), 0);
-        sub_08014DA4(sub_08014F20(), 0);
-        sub_08014DF4(sub_08014F20(), 0x63);
+        sub_08014DA8(getGameProgress(), 0);
+        setCurrentLevelIndex(getGameProgress(), 0);
+        sub_08014DF4(getGameProgress(), 0x63);
     } else {
-        sub_08014DA8(sub_08014F20(), temp_r4 + 1);
-        sub_08014DF4(sub_08014F20(), 0);
-        if ((temp_r4 == 3) && (sub_08014BE8(sub_08014F20(), 4, 1, 0) > 0)) {
-            sub_08014DA4(sub_08014F20(), 1);
+        sub_08014DA8(getGameProgress(), temp_r4 + 1);
+        sub_08014DF4(getGameProgress(), 0);
+        if ((temp_r4 == 3) && (sub_08014BE8(getGameProgress(), 4, 1, 0) > 0)) {
+            setCurrentLevelIndex(getGameProgress(), 1);
         } else {
-            sub_08014DA4(sub_08014F20(), 0);
+            setCurrentLevelIndex(getGameProgress(), 0);
         }
     }
-    sub_08012C78(arg0);
+    loadRequestedScreen(arg0);
 }

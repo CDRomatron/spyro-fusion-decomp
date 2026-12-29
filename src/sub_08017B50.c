@@ -7,7 +7,7 @@ extern s32 D_02006CE8, D_02006CEC, D_02006CF0, D_02006CF4, D_02006CF8, D_02006CF
 extern struct List *D_02006D00[];
 void sub_08018508(struct Chan *);
 s32 sub_080364B4(void);
-u16 sub_08000222(void);
+u16 getRandomNumber(void);
 void sub_08035C4C(u16);
 
 static inline void ListClear(struct List *l) { l->rd = 0; l->wr = 0; l->count = 0; }
@@ -51,6 +51,6 @@ void sub_08017B50(s32 n)
     }
     v = 0;
     if (sub_080364B4() == 0)
-        v = sub_08000222();
+        v = getRandomNumber();
     sub_08035C4C((v & 0x1FFF) | 0xA000);
 }

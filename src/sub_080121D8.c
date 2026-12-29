@@ -1,7 +1,7 @@
-s32 sub_0800026A(s32, s32);
+s32 modulo(s32, s32);
 s32 sub_08000278(void *, s32);
 s32 sub_0800027C(void *, s32, s32);
-void *sub_0800E40C(void *, s32);
+void *getObjectListItem(void *, s32);
 void sub_08012280(void *, s32);
 void sub_0801B2A4(void *, s32);
 void sub_080290E4(void *);
@@ -17,10 +17,10 @@ void sub_080121D8(u8 *o)
   u8 *e;
   u8 *f;
   u8 *b;
-  i = sub_0800026A(*((s32 *) (o + 0x0C)), *((s32 *) (o + 0x10)));
+  i = modulo(*((s32 *) (o + 0x0C)), *((s32 *) (o + 0x10)));
   while (i < (*inline_fn(o)))
   {
-    e = sub_0800E40C(*((void **) (o + 0x08)), i);
+    e = getObjectListItem(*((void **) (o + 0x08)), i);
     f = e;
     if ((e[0x15C] << 31) != 0)
     {

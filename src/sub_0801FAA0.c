@@ -23,16 +23,16 @@ u32 *sub_0801FA90(u8 *o, Tri *s) {
 }
 
 extern u8 D_082D1CC4[];
-extern void sub_0801D400(u8 *, s32, u8);
+extern void applyObjectStateById(u8 *, s32, u8);
 void sub_0801D9AC(void *, s32);
-void sub_08014F20(void);
-s32 sub_08014E0C(void);
-void sub_0802B0DC(s32, s32, s32);
+void getGameProgress(void);
+s32 getCurrentWorld(void);
+void playSpriteAnimation(s32, s32, s32);
 void sub_0801F9AC(u8 *o) {
-    sub_0801D400(o, 1, 0);
+    applyObjectStateById(o, 1, 0);
     *(s32 *)(o + 0x1E4) = 9;
-    if (o[0x279] != 0 && (sub_08014F20(), sub_08014E0C() == 2)) {
-        sub_0802B0DC(*(s32 *)(o + 0x1C0), (s32)&D_082D1CC4, 0);
+    if (o[0x279] != 0 && (getGameProgress(), getCurrentWorld() == 2)) {
+        playSpriteAnimation(*(s32 *)(o + 0x1C0), (s32)&D_082D1CC4, 0);
     } else {
         sub_0801D438(o, 0xA);
     }

@@ -5,7 +5,7 @@ void sub_08F94200(Root *o, s32 i, s32 j) {
     o->p8[i] = o->p0[j];
 }
 
-s32 sub_08F954E8(u8 *o, s32 i) {
+s32 mpGetPlayerScore(u8 *o, s32 i) {
     s32 off = i * 4;
     s32 *base = (s32 *)(o + 0x6C);
     return *(s32 *)((u8 *)base + off);
@@ -17,7 +17,7 @@ void sub_08F954F4(u8 *o, s32 i, s32 v) {
     *(s32 *)((u8 *)base + off) = v;
 }
 
-s32 sub_08F95500(u8 *o, s32 i) {
+s32 mpGetPlayerPowerUp(u8 *o, s32 i) {
     s32 off = i * 4;
     s32 *base = (s32 *)(o + 0x90);
     return *(s32 *)((u8 *)base + off);

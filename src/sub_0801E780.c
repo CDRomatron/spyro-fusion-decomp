@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *sub_0801E6C8();                               /* extern */
+void *getPlayerControlState();                               /* extern */
 
 s32 sub_0801E780(void) {
-    return 1 & M2C_FIELD(sub_0801E6C8(), u8 *, 8);
+    return 1 & M2C_FIELD(getPlayerControlState(), u8 *, 8);
 }

@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_08F95DAC();                             /* extern */
-M2C_UNK sub_08F98180(s32);                          /* extern */
+M2C_UNK mpAllocateObject(s32);                          /* extern */
 
 void sub_08F95D6C(void) {
-    sub_08F98180(0x70);
+    mpAllocateObject(0x70);
     sub_08F95DAC();
 }

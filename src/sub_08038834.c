@@ -1,6 +1,6 @@
 /* identical to sub_08F77388 (matched), with its names changed by decompdecomp */
 /* identical to sub_08038834 (matched), with its names changed by decompdecomp */
-void sub_0803B2F4(void *src, void *dst, u32 control);
+void CpuFastSet(void *src, void *dst, u32 control);
 
 void sub_08038834(u8 *dest, s32 size) {
     s32 n;
@@ -22,7 +22,7 @@ void sub_08038834(u8 *dest, s32 size) {
     if (n < 0) {
         cnt = n + 3;
     }
-    sub_0803B2F4(&zero, dest, ((u32)(cnt << 9) >> 11) | 0x01000000);
+    CpuFastSet(&zero, dest, ((u32)(cnt << 9) >> 11) | 0x01000000);
     q = dest + n;
     rem = size - n;
     if (rem > 0) {

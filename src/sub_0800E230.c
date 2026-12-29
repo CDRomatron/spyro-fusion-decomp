@@ -23,12 +23,12 @@ void sub_0800E230(s32 *out, u8 *b) {
 
 typedef struct { u8 pad[0x10]; u8 flag; } Elem39C;
 typedef struct { s32 unk0; Elem39C **unk4; s32 unk8; s32 unkC; } Arr39C;
-void sub_0800E39C(Arr39C *a, void *b) {
+void appendActiveObjects(Arr39C *a, void *b) {
     s32 i;
     for (i = 0; i < a->unkC; i++) {
         Elem39C **base = a->unk4;
         s32 off = i * 4;
         Elem39C *e = *(Elem39C **)((u8 *)base + off);
-        if (e->flag) sub_0801B2F4(b);
+        if (e->flag) appendToObjectList(b);
     }
 }

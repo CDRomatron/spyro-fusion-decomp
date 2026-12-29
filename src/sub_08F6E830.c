@@ -1,7 +1,7 @@
-extern u8 D_03002368[];
+extern u8 gMpMatchState[];
 s32 sub_08F6EB3C(void *);
 s32 sub_08F72C44(void *);
-s32 sub_08F74D00(void *);
+s32 mpGetObjectType(void *);
 typedef struct { s32 unk0; void **list; s32 unk8; s32 count; } List30;
 typedef struct { u8 pad[0x30]; List30 l; } O6E830;
 s32 sub_08F6E830(O6E830 *a) {
@@ -12,9 +12,9 @@ s32 sub_08F6E830(O6E830 *a) {
 loop:
     l = &a->l;
     e = l->list[i];
-    if (sub_08F74D00(e) == 1) {
+    if (mpGetObjectType(e) == 1) {
         s32 v = sub_08F72C44(e);
-        if (v == sub_08F6EB3C(D_03002368))
+        if (v == sub_08F6EB3C(gMpMatchState))
             return e;
     }
     i++;

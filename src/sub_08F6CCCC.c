@@ -7,15 +7,15 @@ u32 sub_08036848(u32 *p) {
 }
 
 typedef struct { s32 a, b, c, d, e; } S;
-extern S D_030015E0;
+extern S gMultibootLinkSendQueue;
 void sub_08F76150(void);
 void sub_08F6CCCC(void) {
-    if (D_030015E0.a != 0) sub_08F76150();
+    if (gMultibootLinkSendQueue.a != 0) sub_08F76150();
 }
 
 s32 sub_08036DAC(s32);
 void sub_08036480(void) {
-    S *d = &D_030015E0;
+    S *d = &gMultibootLinkSendQueue;
     s32 one = 0x10;
     s32 zero = 0;
     d->b = zero;

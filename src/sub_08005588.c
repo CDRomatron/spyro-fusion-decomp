@@ -15,9 +15,9 @@ typedef struct Obj {
     Child *child;
 } Obj;
 Child *sub_08005900(Obj *);
-void sub_0802B1B0(void *, s32);
-void sub_0802B00C(void *, s32);
-void sub_0802B0DC(void *, const void *, s32);
+void setSpriteFrame(void *, s32);
+void setSpriteAnimationMode(void *, s32);
+void playSpriteAnimation(void *, const void *, s32);
 extern const u8 D_082BFA38[];
 
 static inline void ToPixels(Vec2 *p)
@@ -41,11 +41,11 @@ void sub_08005588(Obj *o)
     else
         pos.y -= 15;
     o->sub->pos = pos;
-    sub_0802B1B0(o->sub->spr, 0);
-    sub_0802B00C(o->sub->spr, 2);
+    setSpriteFrame(o->sub->spr, 0);
+    setSpriteAnimationMode(o->sub->spr, 2);
     o->f268 = 1;
     o->f269 = 0;
     o->child = sub_08005900(o);
-    sub_0802B0DC(ChildSpr(o->child), D_082BFA38, 2);
-    sub_0802B1B0(ChildSpr(o->child), ((u8 *)((void **)ChildSpr(o->child))[2])[0x15] - 1);
+    playSpriteAnimation(ChildSpr(o->child), D_082BFA38, 2);
+    setSpriteFrame(ChildSpr(o->child), ((u8 *)((void **)ChildSpr(o->child))[2])[0x15] - 1);
 }

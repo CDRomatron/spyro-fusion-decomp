@@ -1,7 +1,7 @@
 typedef struct { s16 delta; s16 idx; s32 fn; } VtE;
 typedef struct { VtE e[3]; } Vt;
 void sub_08036DB4(void *);
-void *sub_08036DBC(s32);
+void *allocateObject(s32);
 
 void sub_0801B534(s32 dummy, u8 *node) {
     u8 *next;
@@ -51,10 +51,10 @@ void sub_0801B4DC(u8 *arg0, s32 key) {
     }
 }
 
-void sub_0801B4B8(u8 *arg0, s32 arg1, u8 arg2) {
+void addScreenObject(u8 *arg0, s32 arg1, u8 arg2) {
     u8 *n;
     u8 *t;
-    n = sub_08036DBC(0x10);
+    n = allocateObject(0x10);
     *(s32 *)n = arg1;
     *(u8 **)(n + 4) = arg0 + 4;
     t = *(u8 **)(arg0 + 0xC);
@@ -64,7 +64,7 @@ void sub_0801B4B8(u8 *arg0, s32 arg1, u8 arg2) {
     *(u8 **)(arg0 + 0xC) = n;
 }
 
-void sub_0801B494(u8 *arg0) {
+void updateChildObjects(u8 *arg0) {
     u8 *n;
     u8 *o;
     Vt *v;

@@ -1,4 +1,4 @@
-void sub_08F8DC88(s32, void *);
+void setMpInterruptHandler(s32, void *);
 void D_02002305(void);
 
 void sub_08F8EF2C(void) {
@@ -18,7 +18,7 @@ void sub_08F8EF2C(void) {
     p[0x5] = 0;
     p[0x4] = 0;
     p[0xC] = 0;
-    sub_08F8DC88(0, fp);
+    setMpInterruptHandler(0, fp);
     {
         u16 v = *(vu16 *)0x04000200;
         *(vu16 *)0x04000200 = v | 1;

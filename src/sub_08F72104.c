@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 u16 sub_08F6C0AC(s32, s32);                         /* extern */
-M2C_UNK sub_08F71E9C(void *);                       /* extern */
+M2C_UNK mpSpawnObjectForRandomPlayer(void *);                       /* extern */
 
 void sub_08F72104(void *arg0) {
     s32 temp_r0;
@@ -26,7 +26,7 @@ void sub_08F72104(void *arg0) {
         temp_r0 = M2C_FIELD(arg0, s32 *, 0x14) - 1;
         M2C_FIELD(arg0, s32 *, 0x14) = temp_r0;
         if (temp_r0 == 0) {
-            sub_08F71E9C(arg0);
+            mpSpawnObjectForRandomPlayer(arg0);
             M2C_FIELD(arg0, s32 *, 0x14) = (s32) (sub_08F6C0AC(M2C_FIELD(arg0, s32 *, 0xC), 0x258) + 0x4B0);
         }
     }

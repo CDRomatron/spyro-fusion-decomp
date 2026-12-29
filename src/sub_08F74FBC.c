@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08F6D43C(s32, s32);                     /* extern */
+M2C_UNK divideOv1(s32, s32);                     /* extern */
 
 s32 sub_08F74FBC(void) {
-    return sub_08F6D43C(*(s32 *)0x03002538 * 0x64, *(s32 *)0x03002528);
+    return divideOv1(*(s32 *)0x03002538 * 0x64, *(s32 *)0x03002528);
 }

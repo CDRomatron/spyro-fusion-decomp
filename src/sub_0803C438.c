@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0801B38C();                             /* extern */
+M2C_UNK destroyObjectList();                             /* extern */
 
 void sub_0803C438(void) {
-    sub_0801B38C();
+    destroyObjectList();
 }

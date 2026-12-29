@@ -11,7 +11,7 @@ typedef struct {
 } Self;
 extern Vec2 D_0200E760;
 extern Vec2 D_0200E768;
-s32 sub_08F6D43C(s32, s32);
+s32 divideOv1(s32, s32);
 void sub_08F70E34(Self *);
 Pos *sub_08F7106C(Self *);
 void sub_08F7180C(s32);
@@ -39,8 +39,8 @@ void sub_08F725AC(Self *s) {
         Vec2 b = D_0200E768;
         s32 dx = b.x - a.x;
         s32 t = s->t;
-        Vec2 r = { a.x + sub_08F6D43C(dx * t, 100),
-                   a.y + sub_08F6D43C((b.y - a.y) * t, 100) };
+        Vec2 r = { a.x + divideOv1(dx * t, 100),
+                   a.y + divideOv1((b.y - a.y) * t, 100) };
         sub_08F7106C(s)->pos = r;
     }
     sub_08F70E34(s);

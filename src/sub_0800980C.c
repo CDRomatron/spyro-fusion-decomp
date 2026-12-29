@@ -1,9 +1,9 @@
-void sub_0802FC68(void *);
+void drawLevelObject(void *);
 void sub_08000278(void *, s32);
 
 void sub_0800980C(u8 *arg0) {
     s32 i;
-    if (arg0[0x284] != 0) sub_0802FC68(arg0);
+    if (arg0[0x284] != 0) drawLevelObject(arg0);
     i = 0;
     while (1) {
         u8 *obj;

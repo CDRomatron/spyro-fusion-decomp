@@ -1,5 +1,5 @@
 extern s32 sub_08F6EB7C(s32);
-extern s32 sub_08F74D00(s32);
+extern s32 mpGetObjectType(s32);
 extern u8 sub_08F6E64C(void *, s32);
 extern u8 sub_08F6E76C(void *, s32);
 extern u8 sub_08F6E79C(void *, s32);
@@ -21,7 +21,7 @@ body:
     arr = *(s32 **)(p + 4);
     v = arr[i];
     r = 0;
-    switch (sub_08F74D00(v)) {
+    switch (mpGetObjectType(v)) {
     case 2:
         if (!cond) {
             r = sub_08F6E64C(arg0, v);

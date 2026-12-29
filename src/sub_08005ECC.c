@@ -30,7 +30,7 @@ void sub_08005BB8(u8 *o, s32 a1) {
     sub_080304D0(o, a1);
 }
 
-void sub_0802FC68(u8 *o);
+void drawLevelObject(u8 *o);
 void sub_08005B64(u8 *o) {
     void **p;
     Info *v;
@@ -44,7 +44,7 @@ void sub_08005B64(u8 *o) {
         v = (Info *)*p;
         ((void (*)(void *))*(u32 *)((u8 *)v + 0x1C))((u8 *)p + *(s16 *)((u8 *)v + 0x18));
     }
-    sub_0802FC68(o);
+    drawLevelObject(o);
 }
 
 void sub_08005B4C(void **o) {

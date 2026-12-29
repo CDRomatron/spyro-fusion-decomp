@@ -30,15 +30,15 @@ void sub_080251F0(O1F0 *o, s32 i) {
     sub_08024C30(o);
 }
 
-void sub_08014F20(void);
-s32 sub_08014E0C(void);
-s32 sub_0801980C(s32);
+void getGameProgress(void);
+s32 getCurrentWorld(void);
+s32 getSelectedMenuButton(s32);
 s32 sub_08025DA0(s32 arg0) {
     s32 r5 = 6;
     s32 v, t;
-    sub_08014F20();
-    if (sub_08014E0C() == 4) r5 = 7;
-    v = sub_0801980C(arg0);
+    getGameProgress();
+    if (getCurrentWorld() == 4) r5 = 7;
+    v = getSelectedMenuButton(arg0);
     t = r5 - 3;
     return v + t;
 }

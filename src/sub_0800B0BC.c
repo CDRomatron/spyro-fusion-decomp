@@ -16,10 +16,10 @@ void sub_0801FB00(void *o) {
 
 /* ---- sub_0800B0BC ---- */
 extern s32 D_02000D90;
-u32 sub_08000254(s32, s32);
+u32 divideInIwram(s32, s32);
 s32 sub_0800B0BC(u8 *arg0) {
     s32 r = 0;
-    if (arg0[0x2B8] != 0 || (u32)*(s32 *)(arg0 + 0xA0) > sub_08000254(D_02000D90 * 1000, 60)) {
+    if (arg0[0x2B8] != 0 || (u32)*(s32 *)(arg0 + 0xA0) > divideInIwram(D_02000D90 * 1000, 60)) {
         r = 1;
     }
     return r;

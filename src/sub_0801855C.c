@@ -13,15 +13,15 @@ typedef struct Obj855C {
 u8 sub_0800D8EC(Obj855C *);
 u8 sub_0800D90C(Obj855C *);
 u8 sub_0800D92C(Obj855C *);
-u8 sub_0800D94C(Obj855C *);
-void sub_0800DBAC(Obj855C *);
+u8 isOnGround(Obj855C *);
+void removeObject(Obj855C *);
 void sub_0801855C(Obj855C *o) {
     Sub1C0 *a = o->a;
     s32 id = a->id;
     if (id == o->b->id) {
         if (a->active)
-            sub_0800DBAC(o);
-    } else if ((o->flags << 27) < 0 || sub_0800D94C(o) || sub_0800D92C(o) || sub_0800D90C(o) || sub_0800D8EC(o)) {
+            removeObject(o);
+    } else if ((o->flags << 27) < 0 || isOnGround(o) || sub_0800D92C(o) || sub_0800D90C(o) || sub_0800D8EC(o)) {
         struct VEntry *e = o->vt;
         e += 25;
         e->fn((u8 *)o + e->delta);

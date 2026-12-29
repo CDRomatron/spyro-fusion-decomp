@@ -1,4 +1,4 @@
-#define gGax D_0200AEBC
+#define gGax gGaxState
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 struct GaxSong { u8 pad0[0x18]; u16 rate; u16 rate2; u8 count; u8 pad1D[0xA0 - 0x1D]; s32 xA0; u8 padA4[0xBC - 0xA4]; s32 xBC; s32 xC0; s32 xC4; };
 struct GaxParams { u8 *mem; s32 size; u16 rate; u16 rate2; u16 x0C; u16 flags; u16 count; u16 vol; u8 pad14[0x30 - 0x14]; void *x30; struct GaxSong *song; u8 pad38[4]; u8 debug; u8 x3D; u8 x3E; u8 x3F; };
@@ -13,10 +13,10 @@ struct GaxState {
   u32 x78; u32 x7C; u8 *poolPtr; s32 poolLeft; u8 x88[4];
 };
 struct RateEntry { u16 rate; u16 x2; };
-extern struct GaxState *D_0200AEBC;
+extern struct GaxState *gGaxState;
 extern const char *D_08FB3B84;
-extern struct RateEntry D_08FB3B88[];
-extern struct GaxSong D_08FB3BBC;
+extern struct RateEntry gGaxMixingRates[];
+extern struct GaxSong gGaxEmptySong;
 extern u8 D_08FB3C84[];
 extern u8 D_08FB3C90[];
 extern u8 D_08FB3CE4[];
@@ -26,18 +26,18 @@ extern u8 D_0803AD2C[];
 extern u8 D_0803AE28[];
 extern u8 D_0803AE3C[];
 extern u8 D_0803AEB0[];
-void sub_0803AD2C(void);
-void sub_0803AEB0(void);
-void sub_0803AF68(void);
-void sub_080386CC(void *, void *);
-s32 sub_08000254(s32, s32) __attribute__((const));
-s32 sub_0800025C(s32, s32) __attribute__((const));
+void gaxApplyEcho(void);
+void gaxMixVoicePingpong(void);
+void selectEepromSize(void);
+void gaxError(void *, void *);
+s32 divideInIwram(s32, s32) __attribute__((const));
+s32 divide(s32, s32) __attribute__((const));
 void *sub_08036E28(void *, void *);
-void sub_08037280(struct GaxSong *);
+void gaxSetupSongPlayer(struct GaxSong *);
 void sub_08037450(void);
-void sub_08037504(void);
+void gaxResetSongPlayer(void);
 void sub_0803A974(u8 *);
-void sub_0803B2F4(void *, void *, u32);
+void CpuFastSet(void *, void *, u32);
 
 static inline void GaxAlign(void)
 {
@@ -56,7 +56,7 @@ static inline u8 *GaxAlloc(u32 n)
     u8 *p;
     GaxAlign();
     if (gGax->params->debug && n > gGax->poolLeft)
-        sub_080386CC(D_08FB3C84, D_08FB3C90);
+        gaxError(D_08FB3C84, D_08FB3C90);
     gGax->poolLeft -= n;
     p = gGax->poolPtr;
     gGax->poolPtr += n;
@@ -75,7 +75,7 @@ static inline void GaxZero(u8 *p, s32 n)
     }
     tmp = 0;
     big = n & ~0x1F;
-    sub_0803B2F4((void *)&tmp, p, ((big / 4) & 0x1FFFFF) | 0x01000000);
+    CpuFastSet((void *)&tmp, p, ((big / 4) & 0x1FFFFF) | 0x01000000);
     q = p + big;
     k = n - big;
     if (k > 0) {
@@ -89,7 +89,7 @@ static inline u32 FindRate(u32 r)
 {
     u32 i;
     for (i = 0; i <= 12; i++)
-        if (D_08FB3B88[i].rate >= r)
+        if (gGaxMixingRates[i].rate >= r)
             return i;
     return 12;
 }
@@ -102,7 +102,7 @@ s32 sub_080375BC(struct GaxParams *o)
 
     gGax = (struct GaxState *)o->mem;
     if (o->song == NULL)
-        o->song = &D_08FB3BBC;
+        o->song = &gGaxEmptySong;
     if (o->x30 == NULL)
         o->count = 0;
     if (o->rate == 0xFFFF)
@@ -118,17 +118,17 @@ s32 sub_080375BC(struct GaxParams *o)
     if (o->vol == 0xFFFF)
         o->vol = 0xFF;
 
-    o->rate = D_08FB3B88[FindRate(o->rate)].rate;
+    o->rate = gGaxMixingRates[FindRate(o->rate)].rate;
     if (o->x30 != NULL)
-        o->rate2 = D_08FB3B88[FindRate(o->rate2)].rate;
+        o->rate2 = gGaxMixingRates[FindRate(o->rate2)].rate;
     else
         o->rate2 = o->rate;
-    if (o->song == &D_08FB3BBC)
+    if (o->song == &gGaxEmptySong)
         o->rate = o->rate2;
 
     if (o->rate2 != o->rate && (o->flags & 0x22)) {
         if (o->debug)
-            sub_080386CC(D_08FB3C84, D_08FB3CE4);
+            gaxError(D_08FB3C84, D_08FB3CE4);
         return 0;
     }
 
@@ -171,16 +171,16 @@ s32 sub_080375BC(struct GaxParams *o)
     i = FindRate(o->rate);
     gGax->x24->a = 8;
     gGax->x24->b = 1;
-    gGax->x24->rate = D_08FB3B88[i].rate;
-    gGax->x24->len = sub_0800025C(gGax->x24->rate * 1000, 0xE94F);
-    gGax->x3C = D_08FB3B88[i].x2;
+    gGax->x24->rate = gGaxMixingRates[i].rate;
+    gGax->x24->len = divide(gGax->x24->rate * 1000, 0xE94F);
+    gGax->x3C = gGaxMixingRates[i].x2;
     if (gGax->x28 != NULL) {
         i = FindRate(o->rate2);
         gGax->x28->a = 8;
         gGax->x28->b = 1;
-        gGax->x28->rate = D_08FB3B88[i].rate;
-        gGax->x28->len = sub_0800025C(gGax->x28->rate * 1000, 0xE94F);
-        gGax->x3E = D_08FB3B88[i].x2;
+        gGax->x28->rate = gGaxMixingRates[i].rate;
+        gGax->x28->len = divide(gGax->x28->rate * 1000, 0xE94F);
+        gGax->x3E = gGaxMixingRates[i].x2;
     }
 
     if (D_08FB3B84[2] != 'X' || D_08FB3B84[1] != 'A' || D_08FB3B84[0] != 'G')
@@ -205,24 +205,24 @@ s32 sub_080375BC(struct GaxParams *o)
         v = o->song->xC0;
     if (v != 0) {
         gGax->x5C = 1;
-        v = sub_08000254(gGax->x24->rate * v, 1000);
+        v = divideInIwram(gGax->x24->rate * v, 1000);
         gGax->x4C = GaxAlloc(v * 2);
         gGax->x50 = v * 2;
         GaxZero(gGax->x4C, v * 2);
         gGax->x6C = sub_08036E28(D_0803AD2C, D_0803AE28);
     }
     if (o->flags & 4)
-        gGax->x70 = sub_08036E28(D_0803AC60, sub_0803AD2C);
+        gGax->x70 = sub_08036E28(D_0803AC60, gaxApplyEcho);
     else
         gGax->x70 = NULL;
     gGax->x68 = sub_08036E28(D_0803AB40, D_0803AC60);
-    gGax->x60 = sub_08036E28(D_0803AE3C, sub_0803AEB0);
-    gGax->x64 = sub_08036E28(D_0803AEB0, sub_0803AF68);
+    gGax->x60 = sub_08036E28(D_0803AE3C, gaxMixVoicePingpong);
+    gGax->x64 = sub_08036E28(D_0803AEB0, selectEepromSize);
     gGax->x74 = 0;
-    sub_08037280(o->song);
+    gaxSetupSongPlayer(o->song);
     gGax->x78 = (u32)gGax->poolPtr;
     gGax->x7C = gGax->poolLeft;
-    sub_08037504();
+    gaxResetSongPlayer();
 
     if (gGax->x28 != NULL)
         gGax->x2C = gGax->x28;

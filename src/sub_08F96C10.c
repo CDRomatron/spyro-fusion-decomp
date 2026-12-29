@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u16 sub_08F8DED8(s32, s32);                         /* extern */
+u16 mpRandomBelow(s32, s32);                         /* extern */
 M2C_UNK sub_08F96CE0(void *);                       /* extern */
 M2C_UNK sub_08F974B4(s32 *, void *, s32);           /* extern */
 
@@ -28,9 +28,9 @@ void sub_08F96C10(void *arg0) {
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x5C) - 1;
     M2C_FIELD(arg0, s32 *, 0x5C) = temp_r0;
     if (temp_r0 <= 0) {
-        M2C_FIELD(arg0, s32 *, 0x5C) = (s32) sub_08F8DED8(M2C_FIELD(arg0, s32 *, 0x60), 0x12C);
-        M2C_FIELD(arg0, s32 *, 0xC) = (s32) (sub_08F8DED8(M2C_FIELD(arg0, s32 *, 0x60), 0x100) - 0x80);
-        M2C_FIELD(arg0, s32 *, 0x10) = (s32) (sub_08F8DED8(M2C_FIELD(arg0, s32 *, 0x60), 0x100) - 0x80);
+        M2C_FIELD(arg0, s32 *, 0x5C) = (s32) mpRandomBelow(M2C_FIELD(arg0, s32 *, 0x60), 0x12C);
+        M2C_FIELD(arg0, s32 *, 0xC) = (s32) (mpRandomBelow(M2C_FIELD(arg0, s32 *, 0x60), 0x100) - 0x80);
+        M2C_FIELD(arg0, s32 *, 0x10) = (s32) (mpRandomBelow(M2C_FIELD(arg0, s32 *, 0x60), 0x100) - 0x80);
     }
     if (M2C_FIELD(arg0, s32 *, 0x18) != 4) {
         M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) + M2C_FIELD(arg0, s32 *, 0xC));

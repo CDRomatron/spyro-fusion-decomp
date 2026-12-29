@@ -1,4 +1,4 @@
-extern s32 *D_0200A0F0[4];
+extern s32 *gLinkReceiveQueues[4];
 extern void sub_0803654C(void);
 extern void sub_08036DA4(void);
 extern void sub_08036DB4(s32 *);
@@ -6,12 +6,12 @@ void sub_080365AC(void) {
     s32 i;
     sub_0803654C();
     for (i = 0; i < 4; i++) {
-        s32 *p = D_0200A0F0[i];
+        s32 *p = gLinkReceiveQueues[i];
         if (p != NULL) {
             if (*p != 0) sub_08036DA4();
             sub_08036DB4(p);
         }
-        D_0200A0F0[i] = NULL;
+        gLinkReceiveQueues[i] = NULL;
     }
 }
 

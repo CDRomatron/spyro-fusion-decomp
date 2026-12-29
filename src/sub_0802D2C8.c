@@ -1,9 +1,9 @@
 typedef struct { s32 a, b, c, d; } Q16;
 typedef struct { s32 type; u32 sub; void *p; } Msg;
-void sub_080212B0(void *, void *);
-void sub_080212B8(void *, void *);
-void *sub_08020E08(void *, void *);
-void *sub_08032E98(void *);
+void setTextFont(void *, void *);
+void setTextRect(void *, void *);
+void *advanceTextLayoutToFit(void *, void *);
+void *getLocalizedString(void *);
 void sub_0802D424(void *);
 
 void sub_0802D2C8(u8 *o, Msg *m) {
@@ -21,20 +21,20 @@ void sub_0802D2C8(u8 *o, Msg *m) {
     }
     case 1: {
         void *q = m->p;
-        sub_080212B0(o + 0x1C, q);
+        setTextFont(o + 0x1C, q);
         break;
     }
     case 2:
-        *(void **)(o + 8) = sub_08032E98(m->p);
+        *(void **)(o + 8) = getLocalizedString(m->p);
         sub_0802D424(o);
         break;
     case 3: {
         u8 *p = o + 0x1C;
         void *v;
-        sub_080212B8(p, o + 0xC);
+        setTextRect(p, o + 0xC);
         v = *(void **)(o + 8);
         *(void **)(o + 4) = v;
-        *(void **)(o + 8) = sub_08020E08(p, v);
+        *(void **)(o + 8) = advanceTextLayoutToFit(p, v);
         break;
     }
     case 4:

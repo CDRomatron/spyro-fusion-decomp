@@ -11,16 +11,16 @@ typedef struct {
     s32 timer;
 } Obj;
 
-u16 sub_08F8DED8(void *, s32);
-s32 sub_08F903AC(void *);
+u16 mpRandomBelow(void *, s32);
+s32 mpGetObjectPlayerId(void *);
 Thing *sub_08F903FC(void *);
 void sub_08F90B80(void *);
 void sub_08F93648(List *, Thing *);
-void sub_08F954DC(void *, s32, s32);
-s32 sub_08F954E8(void *, s32);
+void mpSetPlayerScore(void *, s32, s32);
+s32 mpGetPlayerScore(void *, s32);
 s32 sub_08F95DA0(void);
 void sub_08F95FFC(s32, void *, s32);
-extern u8 D_03002158[];
+extern u8 gMpSession[];
 extern u8 D_0200F4C0[];
 
 void sub_08F929C4(Obj *o) {
@@ -42,9 +42,9 @@ void sub_08F929C4(Obj *o) {
                         sub_08F95FFC(sub_08F95DA0(), D_0200F4C0, 0x100);
                         sub_08F90B80(e);
                         {
-                            u8 *g = D_03002158;
-                            k = sub_08F903AC(e);
-                            sub_08F954DC(g, k, sub_08F954E8(g, sub_08F903AC(e)) + 1);
+                            u8 *g = gMpSession;
+                            k = mpGetObjectPlayerId(e);
+                            mpSetPlayerScore(g, k, mpGetPlayerScore(g, mpGetObjectPlayerId(e)) + 1);
                         }
                         sub_08F93648(l, t);
                         if (t != 0)
@@ -56,7 +56,7 @@ void sub_08F929C4(Obj *o) {
                     i++;
                 } while (i < l2->count);
             }
-            o->timer = sub_08F8DED8(o->timer18, 300);
+            o->timer = mpRandomBelow(o->timer18, 300);
         }
     }
 }

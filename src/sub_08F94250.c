@@ -10,7 +10,7 @@ void sub_08F935B8(PtrArr *a) {
     }
 }
 
-void sub_08F94248(void *o) { *(s32 *)((u8 *)o + 0x10) = 0; }
+void mpResetAssetArchive(void *o) { *(s32 *)((u8 *)o + 0x10) = 0; }
 s32 sub_08F94250(void *o) { return *(s32 *)((u8 *)o + 0x10); }
 
 extern void sub_08F96D1C(void *, s32 *);

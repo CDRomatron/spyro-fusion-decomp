@@ -1,6 +1,6 @@
 extern s32 sub_08014BE8(u8 *, s32, s32, u8);
 extern void sub_08014CA8(s32, s32);
-extern s32 sub_08014F20(void);
+extern s32 getGameProgress(void);
 
 void sub_0801331C(u8 *arg0) {
     s32 flag = 1;
@@ -15,7 +15,7 @@ inner:
         j++;
 inner_test:
         if (j <= 11) {
-            if (sub_08014BE8(sub_08014F20(), i, j, 0) <= 2) {
+            if (sub_08014BE8(getGameProgress(), i, j, 0) <= 2) {
                 flag = 0;
             } else {
                 goto inner;
@@ -24,6 +24,6 @@ inner_test:
         i = next;
     } while (i <= 3);
     if (flag != 0) {
-        sub_08014CA8(sub_08014F20(), 4);
+        sub_08014CA8(getGameProgress(), 4);
     }
 }

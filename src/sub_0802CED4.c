@@ -24,7 +24,7 @@ void sub_0802D464(D *dst, S4 *src) {
 }
 
 extern void *D_02005990;
-extern void *D_02000F70;
+extern void *gBaseObjectVtable;
 extern void sub_0801B634(void *);
 extern void sub_0802B424(void *, s32);
 extern void sub_08036DB4(void *);
@@ -32,13 +32,13 @@ void sub_0802D474(void *o, s32 flags) {
     *(void **)o = &D_02005990;
     sub_0801B634(o);
     sub_0802B424((u8 *)o + 0x48, 2);
-    *(void **)((u8 *)o + 0x1C) = &D_02000F70;
-    *(void **)o = &D_02000F70;
+    *(void **)((u8 *)o + 0x1C) = &gBaseObjectVtable;
+    *(void **)o = &gBaseObjectVtable;
     if (flags & 1) sub_08036DB4(o);
 }
 
 extern u8 D_0805DC1C;
-extern void sub_0801B5F8(void *);
+extern void sendGameMessage(void *);
 void sub_0802C780(u8 *o) {
-    if (*(u8 *)*(void **)(o + 0x1C0) != 0) sub_0801B5F8(&D_0805DC1C);
+    if (*(u8 *)*(void **)(o + 0x1C0) != 0) sendGameMessage(&D_0805DC1C);
 }

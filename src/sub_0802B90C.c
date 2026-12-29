@@ -48,10 +48,10 @@ void sub_0802B898(s32 *o) {
     o[1] = b >> 8;
 }
 
-/* sub_0802B460 */
+/* initSprite */
 extern u32 D_020050F8;
 extern u32 D_02006F7C;
-void sub_0802B460(u8 *o, s32 v, s32 *src) {
+void initSprite(u8 *o, s32 v, s32 *src) {
     s32 a, b;
     u8 *p;
     *(u32 *)(o + 0) = (u32)&D_020050F8;

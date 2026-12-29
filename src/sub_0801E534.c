@@ -1,5 +1,5 @@
 typedef struct { s32 a, b; } Pair;
-void *sub_0801DE48(void *);
+void *calcCharacterScreenOffset(void *);
 void sub_0801E4D8(void *);
 void sub_08000278(void *, s32);
 void sub_0801E280(void *);
@@ -10,7 +10,7 @@ void sub_0801C77C(void *);
 void sub_0801E534(u8 *o) {
     s32 n = *(s32 *)(o + 0x2F8);
     if (n > 0) *(s32 *)(o + 0x2F8) = n - 1;
-    *(Pair *)(o + 0x260) = *(Pair *)sub_0801DE48(o);
+    *(Pair *)(o + 0x260) = *(Pair *)calcCharacterScreenOffset(o);
     sub_0801E4D8(o);
     {
         s32 *q = (s32 *)(*(u8 **)o + 0x190);

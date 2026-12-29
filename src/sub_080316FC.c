@@ -18,7 +18,7 @@ struct Unk7108 {
 };
 extern struct Unk7108 D_02007108;
 
-void sub_08031650(s32 i)
+void disableBg(s32 i)
 {
     switch (i) {
     case 0:
@@ -36,7 +36,7 @@ void sub_08031650(s32 i)
     }
 }
 
-void sub_080316AC(s32 i)
+void enableBg(s32 i)
 {
     switch (i) {
     case 0:

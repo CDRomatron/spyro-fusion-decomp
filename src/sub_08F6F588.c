@@ -1,5 +1,5 @@
 extern u8 D_0300095C[];
-extern u8 D_03002368[];
+extern u8 gMpMatchState[];
 extern void sub_08F70E14(void *, s32);
 
 typedef struct { s32 unk0, zero, neg1; s32 arr1[4]; s32 arr2[4]; } Data;
@@ -11,7 +11,7 @@ void sub_08F6F588(u8 *arg0, s32 arg1) {
     Data *d;
     *(u32 *)arg0 = (u32)D_0300095C;
     if (arg0[0x58] != 0) {
-        d = (Data *)D_03002368;
+        d = (Data *)gMpMatchState;
         d->neg1 = -1;
         d->zero = 0;
         i = 0;

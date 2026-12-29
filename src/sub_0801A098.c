@@ -1,4 +1,4 @@
-u32 sub_08000222(void);
+u32 getRandomNumber(void);
 void sub_0801A098(u8 *o, u8 flag)
 {
   u8 *base = *((u8 **) (o + 4));
@@ -27,7 +27,7 @@ void sub_0801A098(u8 *o, u8 flag)
       dst += 3;
     }
   }
-  if (o[0x27] == 0) v = sub_08000222(); else v = 0xB134;
+  if (o[0x27] == 0) v = getRandomNumber(); else v = 0xB134;
   d[4] = v;
   d[5] = v >> 8;
   { u32 w = v >> 16; mask = 0xFF; d[6] = w; }

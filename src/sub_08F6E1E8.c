@@ -19,7 +19,7 @@ void sub_08F7180C(void *);
 s32 sub_08F72C40(void *);
 void sub_08F739CC(void *);
 void sub_08F73FFC(void *);
-s32 sub_08F74D00(void *);
+s32 mpGetObjectType(void *);
 
 #define G ((void *)0x03002368)
 
@@ -48,7 +48,7 @@ test:
         List *l = &obj->list;
         if (i < l->count) {
             void *e = l->items[i];
-            if (sub_08F74D00(e) != 1)
+            if (mpGetObjectType(e) != 1)
                 goto next;
             if (sub_08F72C40(e) != sub_08F6EB7C(G))
                 goto next;

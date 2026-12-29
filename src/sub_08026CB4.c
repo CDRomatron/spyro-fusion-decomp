@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_08000222();                                 /* extern */
-s32 sub_0800026A(s32, s32);                         /* extern */
+s32 getRandomNumber();                                 /* extern */
+s32 modulo(s32, s32);                         /* extern */
 
 void sub_08026CB4(void *arg0) {
     s32 temp_r0;
@@ -21,8 +21,8 @@ void sub_08026CB4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x70) = 0;
     M2C_FIELD(arg0, s32 *, 0x74) = 0;
     do {
-        M2C_FIELD(arg0, s32 *, 0x70) = sub_0800026A(sub_08000222(), M2C_FIELD(arg0, s32 *, 0x34));
-        temp_r0 = sub_0800026A(sub_08000222(), M2C_FIELD(arg0, s32 *, 0x34));
+        M2C_FIELD(arg0, s32 *, 0x70) = modulo(getRandomNumber(), M2C_FIELD(arg0, s32 *, 0x34));
+        temp_r0 = modulo(getRandomNumber(), M2C_FIELD(arg0, s32 *, 0x34));
         M2C_FIELD(arg0, s32 *, 0x74) = temp_r0;
     } while (M2C_FIELD(arg0, s32 *, 0x70) == temp_r0);
 }

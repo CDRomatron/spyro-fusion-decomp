@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK sub_0801DCFC();                             /* extern */
-M2C_UNK sub_0802B0DC(s32, s32, s32);                /* extern */
+M2C_UNK playSpriteAnimation(s32, s32, s32);                /* extern */
 
 void sub_080351B0(void *arg0) {
     sub_0801DCFC();
-    sub_0802B0DC(M2C_FIELD(M2C_FIELD(arg0, void **, 0x25C), s32 *, 0x1C0), 0x0829E658, 0);
+    playSpriteAnimation(M2C_FIELD(M2C_FIELD(arg0, void **, 0x25C), s32 *, 0x1C0), 0x0829E658, 0);
 }

@@ -1,9 +1,9 @@
 /* sub_08F938D0 */
-void sub_08F936CC(s32);
+void mpInitScreen(s32);
 void sub_08F97DB8(s32);
 s32 sub_08F938D0(void) {
     if (*(s32 *)0x03002140 == 0) {
-        sub_08F936CC(0x03002128);
+        mpInitScreen(0x03002128);
         *(s32 *)0x03002140 = 1;
         sub_08F97DB8(0x02006C4D);
     }
@@ -35,12 +35,12 @@ void sub_08F93814(struct List *l, s32 a) {
     }
 }
 
-/* sub_08F937A8 */
-void *sub_08F98180(s32);
-void sub_08F937A8(u8 *arg0, s32 arg1, u8 arg2) {
+/* mpAddScreenChild */
+void *mpAllocateObject(s32);
+void mpAddScreenChild(u8 *arg0, s32 arg1, u8 arg2) {
     u8 *n;
     u8 *t;
-    n = sub_08F98180(0x10);
+    n = mpAllocateObject(0x10);
     *(s32 *)n = arg1;
     *(u8 **)(n + 4) = arg0 + 4;
     t = *(u8 **)(arg0 + 0xC);

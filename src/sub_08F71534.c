@@ -1,8 +1,8 @@
-void sub_08F715B8(s32);
+void initMpScreen(s32);
 void sub_08F75D70(s32);
 s32 sub_08F717BC(void) {
     if (*(s32 *)0x030024E8 == 0) {
-        sub_08F715B8(0x030024D0);
+        initMpScreen(0x030024D0);
         *(s32 *)0x030024E8 = 1;
         sub_08F75D70(0x02006965);
     }

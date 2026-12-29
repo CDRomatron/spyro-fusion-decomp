@@ -14,8 +14,8 @@ typedef struct {
     s32 y;
 } ObjC9E8;
 extern void memcpy(void *, void *, s32);
-extern u8 sub_0800D94C(void *);
-extern void sub_0800D8D8(void *, void *);
+extern u8 isOnGround(void *);
+extern void setObjectPreviousBounds(void *, void *);
 
 static inline void VCall(ObjC9E8 *o, s32 off) {
     struct VEnt *e = (struct VEnt *)(o->vt + off);
@@ -31,7 +31,7 @@ void sub_0800C9E8(ObjC9E8 *o)
     u8 *f = (u8 *)o + 0x15C;
     if ((s32)(*f << 0x1D) < 0) VCall(o, 0xB0);
     if ((s32)(*f << 0x1E) < 0) VCall(o, 0x88);
-    m = sub_0800D94C(o);
+    m = isOnGround(o);
     if (m != 0) m = 3;
     o->mode = m;
     if (m != 0) h = 0;
@@ -47,5 +47,5 @@ void sub_0800C9E8(ObjC9E8 *o)
     r.w = w;
     r.h = h;
     memcpy(&r, &r, 0x10);
-    sub_0800D8D8(o, &r);
+    setObjectPreviousBounds(o, &r);
 }

@@ -1,5 +1,5 @@
 typedef struct { s32 f0; s32 *data; s32 f8; s32 count; } Arr94FD4;
-s32 sub_08F903AC(s32);
+s32 mpGetObjectPlayerId(s32);
 s32 sub_08F903FC(s32);
 void sub_08F95514(s32, s32);
 static inline s32 Arr94FD4_At(Arr94FD4 *a, s32 i) { return a->data[i]; }
@@ -20,7 +20,7 @@ test:
             if (sub_08F903FC(e) == 0)
                 goto next;
             {
-                s32 v = sub_08F903AC(e);
+                s32 v = mpGetObjectPlayerId(e);
                 sub_08F95514(0x03002158, v);
             }
         }

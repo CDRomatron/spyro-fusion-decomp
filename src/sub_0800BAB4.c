@@ -1,8 +1,8 @@
 typedef struct { u8 b; } __attribute__((packed)) Byte1;
 typedef struct { s32 x; s32 y; } Vec2i;
 typedef struct { Vec2i v; s32 ext[0]; } PosBox;
-s32 sub_08036DBC(s32);
-void *sub_0800BC88(s32, s32, s32, s32, Byte1, Byte1);
+s32 allocateObject(s32);
+void *initBurstEffectObject(s32, s32, s32, s32, Byte1, Byte1);
 s32 sub_0800BC18(u8 *);
 void _call_via_r2(u8 *self, s32 a, void *fn);
 void sub_08012028(void *, s32);
@@ -39,9 +39,9 @@ s32 sub_0800BAB4(u8 *o, Vec2i *p, s32 arg2, u8 arg3)
                 base = (s32)o;
                 base += 0x18;
                 slot = (s32 *)(base + off);
-                t = sub_08036DBC(0x1E8);
+                t = allocateObject(0x1E8);
                 v = Flag((u8)((u8 *)D_02006950)[7]);
-                res = (s32)sub_0800BC88(t, pos.v.x, pos.v.y, arg2, (Byte1){arg3}, (Byte1){(u8)v});
+                res = (s32)initBurstEffectObject(t, pos.v.x, pos.v.y, arg2, (Byte1){arg3}, (Byte1){(u8)v});
                 *slot = res;
                 if (res != 0)
                     Notify(slot, arg3);

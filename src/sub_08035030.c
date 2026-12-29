@@ -1,6 +1,6 @@
 extern u32 sub_08000278(void *, s32);
-extern void sub_0800032C(void *, void *);
-extern void sub_0801D400(u8 *, s32, u8);
+extern void setInterpPosition(void *, void *);
+extern void applyObjectStateById(u8 *, s32, u8);
 extern s32 sub_0801E31C(void);
 extern s32 sub_0801E334(void **);
 extern void memset(void *, s32, s32);
@@ -30,9 +30,9 @@ second:
         memset(&sp, 0, 0xC);
         p = (void **)((u8 *)arg0 + 0x1BC);
 common:
-        sub_0800032C(*p, &sp);
+        setInterpPosition(*p, &sp);
         return;
     }
 last:
-    sub_0801D400(arg0, 1, 0);
+    applyObjectStateById(arg0, 1, 0);
 }

@@ -9,9 +9,9 @@ typedef struct {
 } Spawner;
 
 u16 sub_08F6C0AC(s32 *seed, u32 n);
-void sub_08F714CC(s32, s32);
+void appendToMpObjectList(s32, s32);
 s32 sub_08F71BFC(s32, s32, Vec2 *);
-s32 sub_08F76138(s32);
+s32 allocateMpObject(s32);
 
 void sub_08F71DA0(Spawner *o) {
     Vec2 v;
@@ -31,7 +31,7 @@ void sub_08F71DA0(Spawner *o) {
     {
         s32 kind = sub_08F6C0AC(o->seed, 4);
         s32 l = o->list;
-        sub_08F714CC(l, sub_08F71BFC(sub_08F76138(0x50), kind, &v));
+        appendToMpObjectList(l, sub_08F71BFC(allocateMpObject(0x50), kind, &v));
     }
     (*o->count)++;
 }

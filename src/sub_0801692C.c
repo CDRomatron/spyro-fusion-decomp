@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0802B0DC(s32, s32, s32);                /* extern */
+M2C_UNK playSpriteAnimation(s32, s32, s32);                /* extern */
 M2C_UNK sub_0802B1D4(s32, s32);                     /* extern */
 
 void sub_0801692C(void *arg0) {
     sub_0802B1D4(M2C_FIELD(arg0, s32 *, 0x1C0), M2C_FIELD(arg0, s32 *, 0x21C));
-    sub_0802B0DC(M2C_FIELD(arg0, s32 *, 0x1C0), M2C_FIELD(arg0, s32 *, 0x21C), 0);
+    playSpriteAnimation(M2C_FIELD(arg0, s32 *, 0x1C0), M2C_FIELD(arg0, s32 *, 0x21C), 0);
     M2C_FIELD(arg0, s32 *, 0x1E0) = 0;
 }

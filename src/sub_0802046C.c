@@ -11,14 +11,14 @@ typedef struct Obj {
     u8 x290;
 } Obj;
 extern void sub_08000278(void *, s32);
-extern u8 sub_0801CFA8(Obj *);
+extern u8 canMoveUpward(Obj *);
 extern void sub_0801D3C8(Obj *, s32, s32);
-extern void sub_0801D400(Obj *, s32, s32);
+extern void applyObjectStateById(Obj *, s32, s32);
 extern void sub_0801D438(Obj *, s32);
-extern u8 *sub_0801E6C8(Obj *);
-extern s32 sub_08029C8C(void);
-extern void sub_0802B0DC(u8 *, void *, s32);
-extern void sub_08029B0C(s32, void *, s32);
+extern u8 *getPlayerControlState(Obj *);
+extern s32 getSoundPlayer(void);
+extern void playSpriteAnimation(u8 *, void *, s32);
+extern void playSound(s32, void *, s32);
 extern u8 D_082EFF60[];
 extern u8 D_080E8AC8[];
 
@@ -38,15 +38,15 @@ void sub_0802046C(Obj *o)
         VCall(o, 0x128);
         return;
     }
-    if ((sub_0801E6C8(o)[8] & 1) && sub_0801CFA8(o)) {
+    if ((getPlayerControlState(o)[8] & 1) && canMoveUpward(o)) {
         sub_0801D438(o, 0xC);
-        sub_0802B0DC(Anim(o->x258), D_082EFF60, 0);
-        sub_0801D400(o, 0xC, 0);
+        playSpriteAnimation(Anim(o->x258), D_082EFF60, 0);
+        applyObjectStateById(o, 0xC, 0);
         {
             u8 v = o->x290;
             sub_0801D3C8(o, 0xC, v ^ 1);
         }
         o->x1E4 = 0xA;
-        sub_08029B0C(sub_08029C8C(), D_080E8AC8, 0x100);
+        playSound(getSoundPlayer(), D_080E8AC8, 0x100);
     }
 }

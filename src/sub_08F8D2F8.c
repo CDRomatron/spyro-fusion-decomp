@@ -24,7 +24,7 @@ void sub_08F8D27C(struct PtrList *l, s32 x) {
 
 extern void *D_03000000[1];
 void D_020010FD(void);
-void sub_08F8DC88(s32 arg0, s32 arg1) {
+void setMpInterruptHandler(s32 arg0, s32 arg1) {
     u16 old = *(vu16 *)0x04000208;
     *(vu16 *)0x04000208 = 0;
     if (arg1 == 0) {

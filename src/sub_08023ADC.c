@@ -21,13 +21,13 @@ typedef struct
 } Flags15C;
 void _call_via_r1(void *, void *);
 void _call_via_r2(void *, u8, void *);
-void sub_0800DBAC(void *);
+void removeObject(void *);
 void sub_080238D8(void *);
 void sub_080239AC(void *);
 void sub_08023CC4(Vec2 *, void *);
 u8 sub_080247E4(void *);
-s32 sub_08029C8C(void);
-void sub_08029B0C(s32, s32, s32);
+s32 getSoundPlayer(void);
+void playSound(s32, s32, s32);
 void sub_08023ADC(u8 *o)
 {
   int new_var;
@@ -38,7 +38,7 @@ void sub_08023ADC(u8 *o)
     u8 **p2 = (u8 **) (o + 0x2E0);
     if (((*p2) != 0) && (sub_080247E4(o) != 0))
     {
-      sub_08029B0C(sub_08029C8C(), (s32) (*p2), 0x100);
+      playSound(getSoundPlayer(), (s32) (*p2), 0x100);
     }
   }
   new_var = -0x1C0;
@@ -66,7 +66,7 @@ void sub_08023ADC(u8 *o)
   }
   if ((o[0x2E4] != 0) && (o[0x10] == 0))
   {
-    sub_0800DBAC(o);
+    removeObject(o);
   }
   sub_080238D8(o);
   {

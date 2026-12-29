@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08001F94(s32, s32);                     /* extern */
+M2C_UNK destroyBitSet(s32, s32);                     /* extern */
 
 void sub_0802EAD0(void) {
-    sub_08001F94(0x020070C8, 2);
+    destroyBitSet(0x020070C8, 2);
 }

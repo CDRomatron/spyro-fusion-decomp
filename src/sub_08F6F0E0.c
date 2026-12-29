@@ -1,11 +1,11 @@
 extern u32 D_0200E560[];
-extern u8 D_020000C8[];
+extern u8 gMpBootParams[];
 typedef struct 
 {
   u8 pad[0x3C];
   s32 bits[1];
 } S2368;
-extern S2368 D_03002368;
+extern S2368 gMpMatchState;
 s32 sub_08F6F0E0(u32 a, s32 b)
 {
   s32 i;
@@ -24,7 +24,7 @@ s32 sub_08F6F0E0(u32 a, s32 b)
   {
     goto loop;
   }
-  mode = D_020000C8[0x16];
+  mode = gMpBootParams[0x16];
   if (mode == 3)
   {
     r = 0;
@@ -50,7 +50,7 @@ s32 sub_08F6F0E0(u32 a, s32 b)
   return r;
   new_var = b;
   found:
-  return (D_03002368.bits[new_var] >> i) & 1;
+  return (gMpMatchState.bits[new_var] >> i) & 1;
 
   zero:
   return 0;

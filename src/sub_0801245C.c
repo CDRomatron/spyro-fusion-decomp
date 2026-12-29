@@ -3,36 +3,36 @@ typedef struct Obj2 { void *vt; } Obj2;
 typedef struct Input { u32 f0, held, b; u8 pressed; u8 pad[3]; } Input;
 typedef struct Tile { s32 a, b, f8; } Tile;
 
-extern Input D_02006C04;
+extern Input gInput;
 extern s32 D_02000E14[];
 extern s32 D_02000F08;
 extern s32 D_0805DD84[];
 extern char D_0200902C[], D_0805DB2C[], D_0805DC40[], D_0805DC58[];
 extern char D_080D873C[], D_080D8A30[], D_080D8AE0[], D_080D8B54[], D_080E86FC[], D_080E8708[];
 
-extern s32 sub_08014F20();
+extern s32 getGameProgress();
 extern s32 sub_08014BE8();
 extern s32 sub_08014DF8();
 extern s32 sub_08014DA8();
-extern s32 sub_08014DA4();
-extern s32 sub_08014E0C();
-extern s32 sub_08014E08();
+extern s32 setCurrentLevelIndex();
+extern s32 getCurrentWorld();
+extern s32 getCurrentLevelIndex();
 extern s32 sub_08014BD0();
 extern s32 sub_08014BB0();
 extern s32 sub_08014BB4();
 extern s32 sub_08014848();
 extern Tile *sub_08014CCC();
-extern s32 sub_080191F4();
-extern u8 sub_08022B9C();
+extern s32 getSaveSlot();
+extern u8 isSaveSlotEmpty();
 extern s32 sub_08022BB0();
 extern s32 sub_08018F98();
 extern s32 sub_08035A54();
 extern u8 sub_08034DCC();
 extern u8 sub_08036540();
-extern s32 sub_080368EC();
-extern s32 sub_08029C8C();
-extern s32 sub_08029B0C();
-extern s32 sub_08012978(), sub_08012C78(), sub_08012E40(), sub_08012ED8(), sub_08012F5C();
+extern s32 waitForVBlank();
+extern s32 getSoundPlayer();
+extern s32 playSound();
+extern s32 handleLevelCompletion(), loadRequestedScreen(), sub_08012E40(), sub_08012ED8(), sub_08012F5C();
 extern s32 sub_08013044(), sub_08013104(), sub_080133A8(), sub_080133E4(), sub_080133E8();
 extern s32 sub_08013418(), sub_080134D4(), sub_0801353C(), sub_080135A4(), sub_08013618();
 extern s32 sub_080136B8(), sub_08013728(), sub_0801379C(), sub_08013854(), sub_0801388C();
@@ -63,7 +63,7 @@ void sub_0801245C(Obj *o)
             sub_08013728(o, D_0200902C, D_0805DC58);
             break;
         case 3:
-            if (sub_08014BE8(sub_08014F20(), 4, 0xE, 0) > 1)
+            if (sub_08014BE8(getGameProgress(), 4, 0xE, 0) > 1)
                 sub_08013728(o, D_080D8B54, D_0805DC40);
             else
                 sub_08013728(o, D_080D8AE0, D_0805DC40);
@@ -82,11 +82,11 @@ void sub_0801245C(Obj *o)
             sub_080133E4(o);
             break;
         case 10:
-            sub_08014DF8(sub_08014F20(), 0);
-            g = sub_08014F20();
-            sub_08014DA8(g, sub_08014E0C(sub_08014F20()));
-            g = sub_08014F20();
-            t = sub_08014BD0(sub_08014F20());
+            sub_08014DF8(getGameProgress(), 0);
+            g = getGameProgress();
+            sub_08014DA8(g, getCurrentWorld(getGameProgress()));
+            g = getGameProgress();
+            t = sub_08014BD0(getGameProgress());
             goto tail;
         case 12:
             sub_08014048(o);
@@ -101,8 +101,8 @@ void sub_0801245C(Obj *o)
             sub_08013F68(o);
             break;
         case 32:
-            sub_08029B0C(sub_08029C8C(), D_080E8708, 0x100);
-            sub_08012978(o);
+            playSound(getSoundPlayer(), D_080E8708, 0x100);
+            handleLevelCompletion(o);
             break;
         case 34:
             sub_08013FF8(o);
@@ -115,11 +115,11 @@ void sub_0801245C(Obj *o)
             break;
         case 8:
             x = o->f1C;
-            if (!sub_08022B9C(sub_080191F4(x)))
+            if (!isSaveSlotEmpty(getSaveSlot(x)))
                 sub_08013984(o, x);
             break;
         case 9:
-            sub_08018F98(sub_08022BB0(sub_080191F4(sub_08014848(sub_08014F20()))));
+            sub_08018F98(sub_08022BB0(getSaveSlot(sub_08014848(getGameProgress()))));
             sub_080139CC(o);
             break;
         case 7:
@@ -173,28 +173,28 @@ void sub_0801245C(Obj *o)
         case 40:
             x = o->f1C;
             if (x != 0)
-                sub_08014BB0(sub_08014F20(), x);
+                sub_08014BB0(getGameProgress(), x);
             sub_080136B8(o, D_080D873C);
             break;
         case 39:
             o->f20 = 1;
-            g = sub_08014F20();
+            g = getGameProgress();
             t = sub_080133A8(o);
         tail:
-            sub_08014DA4(g, t);
+            setCurrentLevelIndex(g, t);
         case 11:
-            sub_08012C78(o);
+            loadRequestedScreen(o);
             break;
         case 41:
         {
-            s32 a = D_02000E14[sub_08014BB4(sub_08014F20())];
-            sub_08013618(o, a, D_0805DD84[sub_08014BB4(sub_08014F20())]);
+            s32 a = D_02000E14[sub_08014BB4(getGameProgress())];
+            sub_08013618(o, a, D_0805DD84[sub_08014BB4(getGameProgress())]);
             break;
         }
         case 42:
         {
-            s32 a = D_02000E14[sub_08014BB4(sub_08014F20())];
-            sub_08012F5C(o, a, D_0805DD84[sub_08014BB4(sub_08014F20())]);
+            s32 a = D_02000E14[sub_08014BB4(getGameProgress())];
+            sub_08012F5C(o, a, D_0805DD84[sub_08014BB4(getGameProgress())]);
             break;
         }
         case 46:
@@ -244,17 +244,17 @@ void sub_0801245C(Obj *o)
         break;
     case 21:
     {
-        s32 a = sub_08014E0C(sub_08014F20());
-        s32 b = sub_08014E08(sub_08014F20());
-        if ((D_02006C04.pressed & 8) && !sub_08034DCC()
-            && sub_08014CCC(sub_08014F20(), a, b)->f8 != 0x15 && !sub_08036540()) {
-            sub_08029B0C(sub_08029C8C(), D_080E86FC, 0x100);
+        s32 a = getCurrentWorld(getGameProgress());
+        s32 b = getCurrentLevelIndex(getGameProgress());
+        if ((gInput.pressed & 8) && !sub_08034DCC()
+            && sub_08014CCC(getGameProgress(), a, b)->f8 != 0x15 && !sub_08036540()) {
+            playSound(getSoundPlayer(), D_080E86FC, 0x100);
             sub_08013D84(o);
         } else {
             s32 i;
             VCALL(o->f0C, 0x10);
             for (i = 0; i < o->f08; i++)
-                sub_080368EC();
+                waitForVBlank();
         }
         break;
     }

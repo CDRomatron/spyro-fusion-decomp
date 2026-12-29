@@ -3,7 +3,7 @@ extern u8 D_0201E7E0[];
 extern u8 D_030006E4;
 void sub_08F73C98();
 void sub_08F73EA8();
-void sub_08F761F0();
+void gaxCalcWorkMemorySize();
 void sub_08F763A0();
 s32 sub_08F76788();
 void sub_08F772F4();
@@ -38,7 +38,7 @@ void sub_08F73D0C(Obj *o, s32 a) {
         o->f08 = 0;
         o->f46 = 0;
         o->f44 = 2;
-        sub_08F761F0(p);
+        gaxCalcWorkMemorySize(p);
         if ((sub_08F76788(p) << 24) != 0) {
             o->f04 = a;
             sub_08F73EA8((u8 *)o, 0x100);

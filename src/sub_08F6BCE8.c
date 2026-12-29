@@ -1,7 +1,7 @@
 typedef struct List { void **data; s32 a; s32 b; s32 c; s32 cap; } List;
 extern s32 D_03001180, D_03001184, D_03001188, D_0300118C;
 extern List *D_030011A8[4];
-void *sub_08F76138(s32);
+void *allocateMpObject(s32);
 void *sub_08F76148(s32);
 void sub_08F6CE0C(s32);
 void sub_08F6BDB8(void);
@@ -9,7 +9,7 @@ void sub_08F6BDB8(void);
 static inline List *NewList(s32 n)
 {
     s32 z = 0;
-    List *l = sub_08F76138(sizeof(List));
+    List *l = allocateMpObject(sizeof(List));
     l->a = z;
     l->b = z;
     l->c = z;

@@ -8,7 +8,7 @@ typedef struct
   s32 pad;
   Pair p;
 } Ctr;
-s32 sub_0802D174(s32);
+s32 getTextLabelPosition(s32);
 void sub_0802D17C(u8 *, Pair *);
 void sub_08015B7C(u8 *o)
 {
@@ -24,7 +24,7 @@ void sub_08015B7C(u8 *o)
   v = c->p;
   v.b -= 1;
   c->p = v;
-  q = (Pair *) sub_0802D174(*((s32 *) (o + 0x28)));
+  q = (Pair *) getTextLabelPosition(*((s32 *) (o + 0x28)));
   v = *q;
   v.b -= 1;
   sub_0802D17C(*((u8 **) (o + 0x28)), &v);

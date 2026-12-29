@@ -1,4 +1,4 @@
-/* identical to sub_0802D18C (matched), with its names changed by decompdecomp */
+/* identical to setTextLabelText (matched), with its names changed by decompdecomp */
 typedef struct { s32 a, b, c; } S1;
 typedef struct { s32 x, y; } S2;
 typedef struct { s16 delta; s16 idx; void (*fn)(); } VtEntry;

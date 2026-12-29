@@ -1,8 +1,8 @@
 typedef struct { u8 b; } __attribute__((packed)) Byte1;
 extern u8 D_02001AC8[];
-extern void sub_0802F9DC(void *, s32, s32, u8, Byte1);
+extern void initSpriteLevelObject(void *, s32, s32, u8, Byte1);
 void *sub_08004D40(void *o, s32 a1, s32 a2, u8 a3, Byte1 a4) {
-    sub_0802F9DC(o, a1, a2, a3, a4);
+    initSpriteLevelObject(o, a1, a2, a3, a4);
     *(u8 **)o = D_02001AC8;
     *(s32 *)((u8 *)o + 0x1DC) = 0;
     return o;
@@ -10,7 +10,7 @@ void *sub_08004D40(void *o, s32 a1, s32 a2, u8 a3, Byte1 a4) {
 
 extern void sub_08028E1C(void);
 extern s32 sub_08036540(void);
-extern s32 sub_08029C8C(void);
+extern s32 getSoundPlayer(void);
 extern s32 D_080D94A0;
 extern void sub_08029904(s32, s32);
 extern void sub_0800021C(s32);
@@ -22,7 +22,7 @@ void *sub_0800477C(void *o) {
     *(void **)o = D_02001760;
     *(s32 *)((u8 *)o + 0x40) = -1;
     if ((sub_08036540() << 24) != 0) {
-        sub_08029904(sub_08029C8C(), D_080D94A0);
+        sub_08029904(getSoundPlayer(), D_080D94A0);
         sub_0800021C(0);
     } else {
         sub_0800021C(D_02007200);

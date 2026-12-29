@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK sub_080156A8(void *);                       /* extern */
 M2C_UNK sub_08015724(void *);                       /* extern */
-M2C_UNK sub_08015944(void *);                       /* extern */
+M2C_UNK initLevelInfoPanel(void *);                       /* extern */
 M2C_UNK sub_08015A44(void *);                       /* extern */
 
 void sub_08015C08(void *arg0) {
     if ((s32) M2C_FIELD(arg0, s32 *, 0x50) > 0) {
         if (M2C_FIELD(arg0, u8 *, 0x58) == 0) {
-            sub_08015944(arg0);
+            initLevelInfoPanel(arg0);
         }
         M2C_FIELD(arg0, s32 *, 0x50) = (s32) (M2C_FIELD(arg0, s32 *, 0x50) - 1);
         if ((s32) M2C_FIELD(arg0, s32 *, 0x48) < 0) {

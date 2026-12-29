@@ -1,16 +1,16 @@
 
 extern u8 D_0200A0EC;
-void sub_08035C9C(void);
+void resetLink(void);
 void sub_0803654C(void) {
     if (D_0200A0EC != 0) {
         D_0200A0EC = 0;
-        sub_08035C9C();
+        resetLink();
         *(vu16 *)0x04000134 = 0x8000;
         *(vu16 *)0x04000128 = 0;
     }
 }
 
-void sub_0800DB74(u8 *o, s16 a, s16 b, s8 c, s32 d) {
+void setObjectHitbox(u8 *o, s16 a, s16 b, s8 c, s32 d) {
     *(s16 *)(o + 0x170) = a;
     *(s16 *)(o + 0x172) = b;
     *(u8 *)(o + 0x174) = c;

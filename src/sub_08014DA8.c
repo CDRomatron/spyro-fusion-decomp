@@ -1,4 +1,4 @@
-s32 sub_08014E0C(u8 *a) {
+s32 getCurrentWorld(u8 *a) {
     s32 r;
     if (*(s32*)(a + 0x28) != 0)
         r = *(s32*)(a + 0x1E8);
@@ -6,7 +6,7 @@ s32 sub_08014E0C(u8 *a) {
         r = *(s32*)(a + 0x14);
     return r;
 }
-void sub_08014DD0(u8 *o, s32 d) {
+void addGems(u8 *o, s32 d) {
     s32 v = *(s32*)(o + 0x30) + d;
     *(s32*)(o + 0x30) = v;
     if (v < 0) {

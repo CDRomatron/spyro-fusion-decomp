@@ -35,7 +35,7 @@ static inline void SetRect(Rect *d, s32 x, s32 y, s32 w, s32 h) {
     d->w = w;
     d->h = h;
 }
-void sub_08F95660(struct Cam *o, Pos *pos, Rect *r) {
+void mpSetSessionView(struct Cam *o, Pos *pos, Rect *r) {
     o->pos.x = pos->x - 0x78;
     o->pos.y = pos->y - 0x50;
     SetRect(&o->r, r->x >> 8, r->y >> 8, r->w >> 8, r->h >> 8);

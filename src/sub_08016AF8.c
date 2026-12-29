@@ -5,10 +5,10 @@ void sub_08016AF8(void) {
     D_02006C00 = 0;
 }
 extern u8 D_05000020[];
-s32 sub_0803B2F8(s32 *, s32, void *);
+s32 CpuSet(s32 *, s32, void *);
 void sub_08016AD8(void) {
     s32 sp0 = 0;
-    sub_0803B2F8(&sp0, (s32)D_02006C00, D_05000020);
+    CpuSet(&sp0, (s32)D_02006C00, D_05000020);
 }
 s32 sub_08016ACC(s32 x) {
     if (x < 0) x += 0x1F;

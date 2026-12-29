@@ -1,4 +1,4 @@
-extern void sub_0800C59C(void *, void *, void *);
+extern void initLevelObject(void *, void *, void *);
 
 void *sub_0800DD7C(u8 *o, void *arg1, void *arg2) {
     s32 z;
@@ -39,6 +39,6 @@ void *sub_0800DD7C(u8 *o, void *arg1, void *arg2) {
     *(s32 *)(o + 0x130) = z;
     *(s32 *)(o + 0x164) = z;
     *(s32 *)(o + 0x168) = 0xD;
-    sub_0800C59C(o, arg1, arg2);
+    initLevelObject(o, arg1, arg2);
     return o;
 }

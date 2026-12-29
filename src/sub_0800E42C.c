@@ -19,29 +19,29 @@ typedef struct {
 } Obj;
 
 extern void sub_0803BCFC(void *, s32, s32);
-extern void *sub_08036DBC(s32 size);
-extern void *sub_08014F20(void);
+extern void *allocateObject(s32 size);
+extern void *getGameProgress(void);
 extern u8 sub_080149CC(void *);
 extern s32 sub_08014E04(void *);
-extern u8 sub_08014908(void *);
+extern u8 isCurrentLevelType0(void *);
 extern u8 sub_0801487C(void *, s32);
 extern s32 sub_08014830(void *);
 extern u8 sub_08036540(void);
 extern s32 sub_080364B4(void);
 
-extern Obj *sub_0801E850(void *, const void *, Vec2, Bool8, Bool8);
+extern Obj *initPlayerCharacterWithSavedHealth(void *, const void *, Vec2, Bool8, Bool8);
 extern Obj *sub_0802CF40(void *, const void *, Vec2, Bool8, Bool8, s32);
 extern Obj *sub_0802BB84(void *, const void *, Vec2, Bool8, Bool8, s32);
-extern Obj *sub_0801D9D0(void *, const void *, Vec2, Bool8, Bool8, Bool8);
+extern Obj *initPlayerCharacter(void *, const void *, Vec2, Bool8, Bool8, Bool8);
 extern Obj *sub_0802C6CC(void *, const void *, Vec2, Bool8, Bool8);
-extern Obj *sub_08020170(void *, const void *, Vec2, Bool8, Bool8);
+extern Obj *initPlayerEntity(void *, const void *, Vec2, Bool8, Bool8);
 extern Obj *sub_0802C7B8(void *, const void *, Vec2, Bool8, Bool8, s32);
 extern Obj *sub_0802BCA8(void *, const void *, Vec2, Bool8, Bool8, s32);
 extern Obj *sub_0801C4F4(void *, const void *, Vec2, Bool8, Bool8);
 extern Obj *sub_0803528C(void *, const void *, Vec2, Bool8, Bool8);
-extern Obj *sub_08021300(void *, const void *, Vec2, Bool8, Bool8, s32);
+extern Obj *initLevelObjectBase(void *, const void *, Vec2, Bool8, Bool8, s32);
 extern Obj *sub_080150C4(void *, const void *, Vec2, s32, s32);
-extern Obj *sub_0803530C(void *, const void *, Vec2, s32, s32, s32, s32);
+extern Obj *initLevelIconObject(void *, const void *, Vec2, s32, s32, s32, s32);
 extern Obj *sub_080022A4(void *, const void *, Vec2, s32, s32, s32, s32);
 extern Obj *sub_08028468(void *, const void *, Vec2, s32, s32, s32);
 extern Obj *sub_080310A4(void *, const void *, Vec2, s32);
@@ -49,16 +49,16 @@ extern Obj *sub_080024B4(void *, const void *, Vec2, s32);
 extern Obj *sub_08030A10(void *, const void *, Vec2, s32);
 extern Obj *sub_08009108(void *, const void *, const void *, Vec2, s32);
 extern Obj *sub_0800A804(void *, Vec2 *, s32);
-extern Obj *sub_08026DE8(void *, s32, s32, Bounds *);
+extern Obj *initBoundedSpriteObject(void *, s32, s32, Bounds *);
 extern Obj *sub_08001320(void *, Vec2 *, Vec2 *, s32, s32);
 extern Obj *sub_080033C4(void *, void *, Vec2 *);
 extern Obj *sub_080359E8(void *, const void *, Vec2 *, SpawnArgs *);
 extern Obj *sub_080049F0(void *, const void *, Vec2 *, s32, Bool8, Bool8);
-extern Obj *sub_08016644(void *, const void *, const void *, const void *, const void *, Vec2 *, Bool8, s32, s32, Bool8, Bool8);
-extern Obj *sub_0802F5DC(void *, const void *, const void *, const void *, const void *, Vec2 *, Bool8, s32, s32, Bool8, Bool8);
+extern Obj *initProgressVariantLevelObject(void *, const void *, const void *, const void *, const void *, Vec2 *, Bool8, s32, s32, Bool8, Bool8);
+extern Obj *initProgressVariantObject(void *, const void *, const void *, const void *, const void *, Vec2 *, Bool8, s32, s32, Bool8, Bool8);
 
 #define CTOR(fn) extern Obj *fn(void *, const void *, Vec2 *, Bool8, Bool8);
-CTOR(sub_0802F9DC) CTOR(sub_0802364C) CTOR(sub_08023608) CTOR(sub_08002138)
+CTOR(initSpriteLevelObject) CTOR(initStandardLevelObject) CTOR(sub_08023608) CTOR(sub_08002138)
 CTOR(sub_08021AE0) CTOR(sub_08021908) CTOR(sub_08017478) CTOR(sub_080170B8)
 CTOR(sub_08016DD0) CTOR(sub_080172D4) CTOR(sub_08016F58) CTOR(sub_0802E1E0)
 CTOR(sub_0802DF1C) CTOR(sub_0802DAC4) CTOR(sub_0802DCC8) CTOR(sub_08022690)
@@ -72,22 +72,22 @@ CTOR(sub_080049B0) CTOR(sub_080036A0)
 #define PDATA(a) (*(const void **)(a))
 #define gCounter (*(s32 *)0x02000E10)
 
-#define NEW(fn, size, data) obj = fn(sub_08036DBC(size), data, pos, FLAGS)
+#define NEW(fn, size, data) obj = fn(allocateObject(size), data, pos, FLAGS)
 #define SPAWN(n, fn, size, data) case n: NEW(fn, size, data); break;
 #define SPAWNK(n, fn, size, data, k) case n: NEW(fn, size, data); SetKind(obj, k); break;
-#define STD(n, data) SPAWN(n, sub_0802364C, 0x2E8, DATA(data))
-#define STDK(n, data, k) SPAWNK(n, sub_0802364C, 0x2E8, DATA(data), k)
-#define GEM(n, data) SPAWNK(n, sub_0802F9DC, 0x1DC, DATA(data), 3)
+#define STD(n, data) SPAWN(n, initStandardLevelObject, 0x2E8, DATA(data))
+#define STDK(n, data, k) SPAWNK(n, initStandardLevelObject, 0x2E8, DATA(data), k)
+#define GEM(n, data) SPAWNK(n, initSpriteLevelObject, 0x1DC, DATA(data), 3)
 #define NPC(n, data) SPAWN(n, sub_08023608, 0x4C8, DATA(data))
-#define ITEM(n, data) case n: obj = sub_080049F0(sub_08036DBC(0x1E8), DATA(data), pos, args->f10, FLAGS); break;
+#define ITEM(n, data) case n: obj = sub_080049F0(allocateObject(0x1E8), DATA(data), pos, args->f10, FLAGS); break;
 #define DOOR(n, fn, a, b, c, d) case n: \
-    obj = fn(sub_08036DBC(0x220), DATA(a), DATA(b), DATA(c), DATA(d), pos, B8(args->fC != 0), args->f4, args->f8, FLAGS); break;
+    obj = fn(allocateObject(0x220), DATA(a), DATA(b), DATA(c), DATA(d), pos, B8(args->fC != 0), args->f4, args->f8, FLAGS); break;
 #define COUNTED(n, data, kind) case n: \
-    if (sub_0801487C(sub_08014F20(), gCounter)) { gCounter++; break; } \
-    obj = sub_080150C4(sub_08036DBC(0x1E0), PDATA(data), *pos, kind, gCounter); \
+    if (sub_0801487C(getGameProgress(), gCounter)) { gCounter++; break; } \
+    obj = sub_080150C4(allocateObject(0x1E0), PDATA(data), *pos, kind, gCounter); \
     gCounter++; SetKind(obj, 3); break;
 #define SIGN(n, a, b) case n: \
-    obj = sub_08009108(sub_08036DBC(0x1FC), PDATA(a), PDATA(b), *pos, args->fC); break;
+    obj = sub_08009108(allocateObject(0x1FC), PDATA(a), PDATA(b), *pos, args->fC); break;
 
 static inline void SetKind(Obj *o, s32 kind)
 {
@@ -118,38 +118,38 @@ Obj *sub_0800E42C(u32 id, Vec2 *pos, SpawnArgs *args)
     case 210:
         break;
     case 2:
-        if (sub_080149CC(sub_08014F20()))
+        if (sub_080149CC(getGameProgress()))
             break;
-        if (args->fC != sub_08014E04(sub_08014F20()) && sub_08014908(sub_08014F20()))
+        if (args->fC != sub_08014E04(getGameProgress()) && isCurrentLevelType0(getGameProgress()))
             break;
-        obj = sub_0801E850(sub_08036DBC(0x280), DATA(0x080DA41C), *pos, FLAGS);
+        obj = initPlayerCharacterWithSavedHealth(allocateObject(0x280), DATA(0x080DA41C), *pos, FLAGS);
         break;
     case 3:
-        obj = sub_0802CF40(sub_08036DBC(0x274), DATA(0x080DA82C), *pos, FLAGS, args->fC);
+        obj = sub_0802CF40(allocateObject(0x274), DATA(0x080DA82C), *pos, FLAGS, args->fC);
         break;
     case 9:
-        obj = sub_0802BB84(sub_08036DBC(0x278), DATA(0x080DAA34), *pos, FLAGS, args->fC);
+        obj = sub_0802BB84(allocateObject(0x278), DATA(0x080DAA34), *pos, FLAGS, args->fC);
         break;
     case 6:
-        obj = sub_0801D9D0(sub_08036DBC(0x300), DATA(0x080DB04C), *pos, FLAGS, B8(1));
+        obj = initPlayerCharacter(allocateObject(0x300), DATA(0x080DB04C), *pos, FLAGS, B8(1));
         break;
     case 8:
-        obj = sub_0802C6CC(sub_08036DBC(0x278), DATA(0x080DAE44), *pos, FLAGS);
+        obj = sub_0802C6CC(allocateObject(0x278), DATA(0x080DAE44), *pos, FLAGS);
         break;
     case 7:
-        obj = sub_08020170(sub_08036DBC(0x294), DATA(0x080DB254), *pos, FLAGS);
+        obj = initPlayerEntity(allocateObject(0x294), DATA(0x080DB254), *pos, FLAGS);
         break;
     case 4:
-        obj = sub_0802C7B8(sub_08036DBC(0x28C), DATA(0x080DA41C), *pos, FLAGS, args->fC);
+        obj = sub_0802C7B8(allocateObject(0x28C), DATA(0x080DA41C), *pos, FLAGS, args->fC);
         break;
     case 5:
-        obj = sub_0802BCA8(sub_08036DBC(0x3E0), DATA(0x080DA41C), *pos, FLAGS, args->fC);
+        obj = sub_0802BCA8(allocateObject(0x3E0), DATA(0x080DA41C), *pos, FLAGS, args->fC);
         break;
     case 279:
-        obj = sub_0801C4F4(sub_08036DBC(0x274), DATA(0x080DAC3C), *pos, FLAGS);
+        obj = sub_0801C4F4(allocateObject(0x274), DATA(0x080DAC3C), *pos, FLAGS);
         break;
     case 10:
-        obj = sub_0803528C(sub_08036DBC(0x300), DATA(0x080DB04C), *pos, FLAGS);
+        obj = sub_0803528C(allocateObject(0x300), DATA(0x080DB04C), *pos, FLAGS);
         break;
     GEM(142, 0x08287B14)
     GEM(143, 0x08287AFC)
@@ -185,13 +185,13 @@ Obj *sub_0800E42C(u32 id, Vec2 *pos, SpawnArgs *args)
     COUNTED(19, 0x08062870, 0xF)
     COUNTED(18, 0x08062874, 0x11)
     case 21:
-        obj = sub_080150C4(sub_08036DBC(0x1E0), PDATA(0x08062878), *pos, 0xE, -1);
+        obj = sub_080150C4(allocateObject(0x1E0), PDATA(0x08062878), *pos, 0xE, -1);
         SetKind(obj, 3);
         break;
     COUNTED(20, 0x0806287C, 0x10)
     COUNTED(17, 0x08062880, 0x12)
     case 23:
-        obj = sub_080150C4(sub_08036DBC(0x1E0), PDATA(0x08062878), *pos, 0xE, -1);
+        obj = sub_080150C4(allocateObject(0x1E0), PDATA(0x08062878), *pos, 0xE, -1);
         SetKind(obj, 3);
         break;
     STD(22, 0x080E440C)
@@ -199,29 +199,29 @@ Obj *sub_0800E42C(u32 id, Vec2 *pos, SpawnArgs *args)
     STD(25, 0x080E443C)
     STD(26, 0x080E4454)
     case 47:
-        obj = sub_0803530C(sub_08036DBC(0x1FC), PDATA(0x080DBB2C), *pos, 0x13, args->fC, args->f10, -1);
+        obj = initLevelIconObject(allocateObject(0x1FC), PDATA(0x080DBB2C), *pos, 0x13, args->fC, args->f10, -1);
         SetKind(obj, 3);
         break;
     case 49:
-        obj = sub_080310A4(sub_08036DBC(0x1FC), PDATA(0x080DBB34), *pos, args->fC);
+        obj = sub_080310A4(allocateObject(0x1FC), PDATA(0x080DBB34), *pos, args->fC);
         SetKind(obj, 3);
         break;
     case 53:
-        obj = sub_080310A4(sub_08036DBC(0x1FC), PDATA(0x080DBB38), *pos, args->fC);
+        obj = sub_080310A4(allocateObject(0x1FC), PDATA(0x080DBB38), *pos, args->fC);
         SetKind(obj, 3);
         break;
     case 48:
-        obj = sub_080024B4(sub_08036DBC(0x218), PDATA(0x080DBB3C), *pos, args->fC);
+        obj = sub_080024B4(allocateObject(0x218), PDATA(0x080DBB3C), *pos, args->fC);
         SetKind(obj, 3);
         break;
     case 12:
-        obj = sub_0803530C(sub_08036DBC(0x1FC), PDATA(0x080DBB40), *pos, 0x15, args->fC, 0, args->f10);
+        obj = initLevelIconObject(allocateObject(0x1FC), PDATA(0x080DBB40), *pos, 0x15, args->fC, 0, args->f10);
         break;
     case 50:
-        obj = sub_080022A4(sub_08036DBC(0x1FC), PDATA(0x080DBB44), *pos, 0x18, args->fC, args->f10, -1);
+        obj = sub_080022A4(allocateObject(0x1FC), PDATA(0x080DBB44), *pos, 0x18, args->fC, args->f10, -1);
         break;
     case 52:
-        obj = sub_08028468(sub_08036DBC(0x1FC), PDATA(0x080DBB48), *pos, 0x1B, args->fC, -1);
+        obj = sub_08028468(allocateObject(0x1FC), PDATA(0x080DBB48), *pos, 0x1B, args->fC, -1);
         break;
     SPAWN(51, sub_08002138, 0x1DC, PDATA(0x080DBB44))
     STD(263, 0x080E57E8)
@@ -229,7 +229,7 @@ Obj *sub_0800E42C(u32 id, Vec2 *pos, SpawnArgs *args)
     STD(264, 0x080E57F8)
     STD(67, 0x080E5900)
     case 54:
-        obj = sub_080022A4(sub_08036DBC(0x1FC), PDATA(0x080DBB30), *pos, 0x18, args->fC, args->f10, -1);
+        obj = sub_080022A4(allocateObject(0x1FC), PDATA(0x080DBB30), *pos, 0x18, args->fC, args->f10, -1);
         break;
     STD(55, 0x080E58A0)
     STD(56, 0x080E58A8)
@@ -299,7 +299,7 @@ Obj *sub_0800E42C(u32 id, Vec2 *pos, SpawnArgs *args)
     STDK(80, 0x080E3250, 3)
     STD(81, 0x080E3258)
     case 103:
-        obj = sub_08021300(sub_08036DBC(0x1E4), DATA(0x080DD3CC), *pos, FLAGS, 0);
+        obj = initLevelObjectBase(allocateObject(0x1E4), DATA(0x080DD3CC), *pos, FLAGS, 0);
         break;
     STD(86, 0x080E797C)
     STD(98, 0x080E7984)
@@ -315,7 +315,7 @@ Obj *sub_0800E42C(u32 id, Vec2 *pos, SpawnArgs *args)
     STD(83, 0x080DFFBC)
     STD(90, 0x080DFFC4)
     case 91:
-        obj = sub_08021300(sub_08036DBC(0x1E4), DATA(0x080DD374), *pos, FLAGS, 0);
+        obj = initLevelObjectBase(allocateObject(0x1E4), DATA(0x080DD374), *pos, FLAGS, 0);
         break;
     STD(92, 0x080DFFCC)
     STD(93, 0x080DFFD4)
@@ -345,7 +345,7 @@ Obj *sub_0800E42C(u32 id, Vec2 *pos, SpawnArgs *args)
     STDK(167, 0x080E5810, 3)
     STDK(157, 0x080E5818, 3)
     case 276:
-        obj = sub_0800A804(sub_08036DBC(0x1C4), pos, 1);
+        obj = sub_0800A804(allocateObject(0x1C4), pos, 1);
         break;
     STD(120, 0x080E24A0)
     STD(121, 0x080E24A8)
@@ -362,7 +362,7 @@ Obj *sub_0800E42C(u32 id, Vec2 *pos, SpawnArgs *args)
     STD(129, 0x080E24C8)
     STD(130, 0x080E24D0)
     case 131:
-        obj = sub_08021300(sub_08036DBC(0x1E4), DATA(0x080DD3A0), *pos, FLAGS, 0);
+        obj = initLevelObjectBase(allocateObject(0x1E4), DATA(0x080DD3A0), *pos, FLAGS, 0);
         break;
     SPAWN(183, sub_08021AE0, 0x1E0, DATA(0x082A1BD8))
     SPAWN(182, sub_08021908, 0x1E0, PDATA(0x0805F7B8))
@@ -385,7 +385,7 @@ Obj *sub_0800E42C(u32 id, Vec2 *pos, SpawnArgs *args)
     SPAWN(176, sub_0800B7E0, 0x1E8, DATA(0x082A2190))
     case 208:
         if (sub_08036540()) {
-            if (sub_08014830(sub_08014F20()) == 3) {
+            if (sub_08014830(getGameProgress()) == 3) {
                 if (sub_080364B4() == 0)
                     NEW(sub_08004D74, 0x288, DATA(0x080DB484));
                 else
@@ -399,7 +399,7 @@ Obj *sub_0800E42C(u32 id, Vec2 *pos, SpawnArgs *args)
         break;
     case 209:
         if (sub_08036540()) {
-            if (sub_08014830(sub_08014F20()) == 3) {
+            if (sub_08014830(getGameProgress()) == 3) {
                 if (sub_080364B4() == 0)
                     NEW(sub_080049B0, 0x288, DATA(0x080DB6B4));
                 else
@@ -449,25 +449,25 @@ Obj *sub_0800E42C(u32 id, Vec2 *pos, SpawnArgs *args)
     ITEM(248, 0x082BFC48)
     ITEM(249, 0x082BFC60)
     ITEM(250, 0x082BFBD0)
-    DOOR(261, sub_08016644, 0x082DC79C, 0x082DC79C, 0x082DC7CC, 0x082DC694)
-    DOOR(255, sub_0802F5DC, 0x082DC79C, 0x082DC7E4, 0x082DC7CC, 0x082DC694)
-    DOOR(259, sub_08016644, 0x082DC8EC, 0x082DC91C, 0x082DC904, 0x082DC694)
-    DOOR(260, sub_08016644, 0x082DC934, 0x082DC964, 0x082DC94C, 0x082DC694)
-    DOOR(265, sub_0802F5DC, 0x082DC934, 0x082DC964, 0x082DC94C, 0x082DC694)
-    DOOR(256, sub_08016644, 0x082DC7FC, 0x082DC82C, 0x082DC814, 0x082DC694)
-    DOOR(257, sub_08016644, 0x082DC844, 0x082DC88C, 0x082DC874, 0x082DC694)
-    DOOR(258, sub_0802F5DC, 0x082DC8A4, 0x082DC88C, 0x082DC874, 0x082DC694)
-    DOOR(251, sub_0802F5DC, 0x082DC6DC, 0x082DC784, 0x082DC76C, 0x082DC724)
-    DOOR(254, sub_0802F5DC, 0x082DC6AC, 0x082DC784, 0x082DC76C, 0x082DC73C)
-    DOOR(253, sub_08016644, 0x082DC6F4, 0x082DC784, 0x082DC76C, 0x082DC754)
-    DOOR(252, sub_08016644, 0x082DC6C4, 0x082DC784, 0x082DC76C, 0x082DC70C)
+    DOOR(261, initProgressVariantLevelObject, 0x082DC79C, 0x082DC79C, 0x082DC7CC, 0x082DC694)
+    DOOR(255, initProgressVariantObject, 0x082DC79C, 0x082DC7E4, 0x082DC7CC, 0x082DC694)
+    DOOR(259, initProgressVariantLevelObject, 0x082DC8EC, 0x082DC91C, 0x082DC904, 0x082DC694)
+    DOOR(260, initProgressVariantLevelObject, 0x082DC934, 0x082DC964, 0x082DC94C, 0x082DC694)
+    DOOR(265, initProgressVariantObject, 0x082DC934, 0x082DC964, 0x082DC94C, 0x082DC694)
+    DOOR(256, initProgressVariantLevelObject, 0x082DC7FC, 0x082DC82C, 0x082DC814, 0x082DC694)
+    DOOR(257, initProgressVariantLevelObject, 0x082DC844, 0x082DC88C, 0x082DC874, 0x082DC694)
+    DOOR(258, initProgressVariantObject, 0x082DC8A4, 0x082DC88C, 0x082DC874, 0x082DC694)
+    DOOR(251, initProgressVariantObject, 0x082DC6DC, 0x082DC784, 0x082DC76C, 0x082DC724)
+    DOOR(254, initProgressVariantObject, 0x082DC6AC, 0x082DC784, 0x082DC76C, 0x082DC73C)
+    DOOR(253, initProgressVariantLevelObject, 0x082DC6F4, 0x082DC784, 0x082DC76C, 0x082DC754)
+    DOOR(252, initProgressVariantLevelObject, 0x082DC6C4, 0x082DC784, 0x082DC76C, 0x082DC70C)
     STD(266, 0x080E3260)
     case 268:
         if (*(s32 *)0x020069F0 == 0) {
             SetBounds((Bounds *)0x020069E0, 0, 0x800, 0xF000, 0x9000);
             *(s32 *)0x020069F0 = 1;
         }
-        obj = sub_08026DE8(sub_08036DBC(0x30C), 0, 0, (Bounds *)0x020069E0);
+        obj = initBoundedSpriteObject(allocateObject(0x30C), 0, 0, (Bounds *)0x020069E0);
         break;
     STD(269, 0x080E7C64)
     STD(271, 0x080E7C6C)
@@ -477,20 +477,20 @@ Obj *sub_0800E42C(u32 id, Vec2 *pos, SpawnArgs *args)
     STD(273, 0x080E7C84)
     case 270: {
         Vec2 v = *(const Vec2 *)0x0805DB18;
-        obj = sub_08001320(sub_08036DBC(0x200), pos, &v, 0x40, 0x300);
+        obj = sub_08001320(allocateObject(0x200), pos, &v, 0x40, 0x300);
         break;
     }
     case 281:
-        obj = sub_08030A10(sub_08036DBC(0x1DC), DATA(0x082F0080), *pos, 0x48);
+        obj = sub_08030A10(allocateObject(0x1DC), DATA(0x082F0080), *pos, 0x48);
         break;
     case 278:
-        obj = sub_080033C4(sub_08036DBC(0x2B0), (void *)0x02006954, pos);
+        obj = sub_080033C4(allocateObject(0x2B0), (void *)0x02006954, pos);
         break;
     SPAWN(280, sub_080036A0, 0x43C, DATA(0x080E799C))
     STD(262, 0x080E79A4)
     STD(41, 0x080E79AC)
     case 99:
-        obj = sub_080359E8(sub_08036DBC(0x304), DATA(0x080E7A28), pos, args);
+        obj = sub_080359E8(allocateObject(0x304), DATA(0x080E7A28), pos, args);
         break;
     STD(100, 0x080E79B4)
     STD(101, 0x080E79BC)

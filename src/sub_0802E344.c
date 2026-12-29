@@ -1,4 +1,4 @@
-void sub_0803B2F8(void *, s32, s32);
+void CpuSet(void *, s32, s32);
 
 struct Arg344 {
     s32 f00;
@@ -22,5 +22,5 @@ void sub_0802E344(struct Arg344 *a) {
     for (j = 0; j < 0x1000; j++)
         a->buf[j] = 0x1000;
     tmp = 0;
-    sub_0803B2F8(&tmp, a->unk18, (a->n & 0x1FFFFF) | 0x01000000);
+    CpuSet(&tmp, a->unk18, (a->n & 0x1FFFFF) | 0x01000000);
 }

@@ -1,8 +1,8 @@
-/* identical to sub_0800E40C (matched), with its names changed by decompdecomp */
+/* identical to getObjectListItem (matched), with its names changed by decompdecomp */
 typedef struct SpyroArr { s32 unk0; void **unk4; s32 unk8; s32 unkC; } SpyroArr;
 typedef struct Elem { u8 pad[0x10]; u8 flag; } Elem;
 typedef struct Vec3S { s32 a, b, c; } Vec3S;
-void sub_0801B2F4(void *);
+void appendToObjectList(void *);
 void _0803C250(void *, void *, s32, s32, s32);
 void _0803C3D8(void *, void *, s32);
 
@@ -34,12 +34,12 @@ void sub_0800E3C4(SpyroArr *arg0) {
     }
 }
 
-void sub_0800E39C(SpyroArr *arg0, void *arg1) {
+void appendActiveObjects(SpyroArr *arg0, void *arg1) {
     s32 i;
 
     for (i = 0; i < arg0->unkC; i++) {
         if (((Elem *)arg0->unk4[i])->flag != 0) {
-            sub_0801B2F4(arg1);
+            appendToObjectList(arg1);
         }
     }
 }

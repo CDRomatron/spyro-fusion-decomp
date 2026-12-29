@@ -1,10 +1,10 @@
-void sub_08007540(u8 *);
-void sub_08007608(u8 *);
+void drawCardCellSprite(u8 *);
+void drawCardPreviewSprite(u8 *);
 void sub_080076DC(u8 *o) {
     switch (*(s32 *)(o + 0x30)) {
     case 0: break;
-    case 1: sub_08007540(o); break;
-    case 2: sub_08007608(o); break;
+    case 1: drawCardCellSprite(o); break;
+    case 2: drawCardPreviewSprite(o); break;
     }
 }
 

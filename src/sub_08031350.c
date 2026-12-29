@@ -1,14 +1,14 @@
 struct S7108 { u8 a:3; u8 b:5; };
 extern struct S7108 D_02007108;
-void sub_0803175C(u32 arg0) {
+void setBgMode(u32 arg0) {
     D_02007108.a = arg0;
 }
 
 struct S7100 { u32 x; u8 y:5; };
-extern struct S7100 D_02007100;
-void sub_08031418(void) {
-    *(vu32 *)0x04000050 = D_02007100.x;
-    *(vu16 *)0x04000054 = D_02007100.y;
+extern struct S7100 gBlendRegisters;
+void applyBlendRegisters(void) {
+    *(vu32 *)0x04000050 = gBlendRegisters.x;
+    *(vu16 *)0x04000054 = gBlendRegisters.y;
 }
 
 struct S70DC { u16 a; u16 b; };

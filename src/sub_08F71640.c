@@ -47,7 +47,7 @@ void sub_08F715E4(u8 *o, s32 a) {
         sub_08F76140(o);
 }
 
-u8 *sub_08F715B8(u8 *o) {
+u8 *initMpScreen(u8 *o) {
     sub_08F78DB8();
     *(u32 *)o = 0x03000CB4;
     *(u32 *)(o + 0x14) = sub_08F6B248(3, 0);

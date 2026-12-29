@@ -1,4 +1,4 @@
-u8 sub_0800DC50(void *);
+u8 handleDefaultMessage(void *);
 void sub_0801692C(void *);
 
 u8 sub_08016A00(void *arg0, void *arg1) {
@@ -15,5 +15,5 @@ u8 sub_08016A00(void *arg0, void *arg1) {
         }
         return 1;
     }
-    return sub_0800DC50(arg0);
+    return handleDefaultMessage(arg0);
 }

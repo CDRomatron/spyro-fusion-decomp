@@ -1,8 +1,8 @@
 typedef struct { s32 x, y; } P;
 u16 sub_08F6C0AC(s32, s32);
 s32 sub_08F6D8AC(s32, s32, s32 *, s32, s32);
-void sub_08F714CC(s32, s32);
-s32 sub_08F76138(s32);
+void appendToMpObjectList(s32, s32);
+s32 allocateMpObject(s32);
 
 static inline s32 WrapX(s32 x) { s32 r = x + 0x20; if (x < 0) r -= 0x40; return r; }
 
@@ -21,8 +21,8 @@ void sub_08F713A8(s32 a) {
     sp[1] = rb;
 
     t = *(s32 *)(a + 0x54);
-    ra = sub_08F6D8AC(sub_08F76138(0x64), a + 0xC, sp, 0x40, 0x600);
-    sub_08F714CC(t, ra);
+    ra = sub_08F6D8AC(allocateMpObject(0x64), a + 0xC, sp, 0x40, 0x600);
+    appendToMpObjectList(t, ra);
     {
         s32 *cnt = (s32 *)(*(s32 *)(a + 0x58));
         *cnt += 1;

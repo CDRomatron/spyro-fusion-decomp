@@ -1,4 +1,4 @@
-void sub_08F740DC(void *);
+void playMpSpriteAnimation(void *);
 void sub_08F77644(s32);
 extern u8 D_03000EAC[];
 
@@ -26,7 +26,7 @@ struct Obj73F *sub_08F73F2C(struct Obj73F *o) {
     o->b28 = 0;
     o->b29 = 0;
     o->u18 = 0;
-    sub_08F740DC(o);
+    playMpSpriteAnimation(o);
     return o;
 }
 

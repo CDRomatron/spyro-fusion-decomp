@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK sub_08017A5C(s32, s32);                     /* extern */
-M2C_UNK sub_0801BC4C(void *);                       /* extern */
+M2C_UNK resetPaletteCache(void *);                       /* extern */
 
 void *sub_0801BC90(void *arg0, s32 arg1) {
     sub_08017A5C(arg0 + 0x104, 0x10);
     M2C_FIELD(arg0, s32 *, 0x110) = arg1;
-    sub_0801BC4C(arg0);
+    resetPaletteCache(arg0);
     return arg0;
 }

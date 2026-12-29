@@ -14,8 +14,8 @@ struct GsmState {
     void (*ltp)(GsmState *, s16, s16, s16 *, s16 *);
 };
 
-extern void sub_08039534(GsmState *, s16, s16, s16 *, s16 *);
-extern void sub_080392E0(GsmState *, s16 *, s16 *, s32);
+extern void gsmRpeDequantizeAndPosition(GsmState *, s16, s16, s16 *, s16 *);
+extern void gsmShortTermSynthesis(GsmState *, s16 *, s16 *, s32);
 
 #define SUBFRAME(j) \
     s->Nc[j] = (*c >> 1) & 0x7F; \
@@ -48,12 +48,12 @@ static inline void Decoder(GsmState *s, s16 *LARcr, s16 *Ncr, s16 *bcr, s16 *Mcr
     s16 *drp = s->drp;
 
     for (j = 0; j <= 3; j++, xmaxcr++, bcr++, Ncr++, Mcr++, xMcr += 13) {
-        sub_08039534(s, *xmaxcr, *Mcr, xMcr, s->erp);
+        gsmRpeDequantizeAndPosition(s, *xmaxcr, *Mcr, xMcr, s->erp);
         s->ltp(s, *Ncr, *bcr, s->erp, drp);
         for (k = 0; k <= 39; k++)
             s->wt[j * 40 + k] = drp[k];
     }
-    sub_080392E0(s, LARcr, s->wt, out);
+    gsmShortTermSynthesis(s, LARcr, s->wt, out);
 }
 
 s32 Gsm_Decode(GsmState *s, u8 *c, s32 out)

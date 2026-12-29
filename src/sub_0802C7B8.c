@@ -5,8 +5,8 @@ typedef struct { void *vt; u8 pad4[0x27C]; s32 f280; Pair f284; } Obj;
 
 extern u8 D_02005628[];
 extern Pair D_0805F1D4;
-void *sub_0801E850(Obj *o, s32 a1, s32 a2, s32 a3, Byte1 a4, Byte1 a5);
-void sub_0801B5F8(Msg *m);
+void *initPlayerCharacterWithSavedHealth(Obj *o, s32 a1, s32 a2, s32 a3, Byte1 a4, Byte1 a5);
+void sendGameMessage(Msg *m);
 
 void *sub_0802C7B8(Obj *o, s32 a1, s32 a2, s32 a3, Byte1 a4, Byte1 a5, s32 a6)
 {
@@ -14,7 +14,7 @@ void *sub_0802C7B8(Obj *o, s32 a1, s32 a2, s32 a3, Byte1 a4, Byte1 a5, s32 a6)
     s32 *p;
     u8 b4 = (&a4)->b;
     u8 b5 = a5.b;
-    sub_0801E850(o, a1, a2, a3, (Byte1){b4}, (Byte1){b5});
+    initPlayerCharacterWithSavedHealth(o, a1, a2, a3, (Byte1){b4}, (Byte1){b5});
     o->vt = D_02005628;
     o->f284 = D_0805F1D4;
     p = &o->f280;
@@ -22,6 +22,6 @@ void *sub_0802C7B8(Obj *o, s32 a1, s32 a2, s32 a3, Byte1 a4, Byte1 a5, s32 a6)
     m.type = 2;
     m.size = 6;
     m.data = p;
-    sub_0801B5F8(&m);
+    sendGameMessage(&m);
     return o;
 }

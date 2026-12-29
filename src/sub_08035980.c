@@ -37,8 +37,8 @@ u8 *sub_080357F0(s32 a, s32 n) {
 }
 
 void sub_08000278(void *, s32);
-void sub_0802FC68(void *);
-void sub_08035700(u8 *o) {
+void drawLevelObject(void *);
+void drawGateBase(u8 *o) {
     void *p;
     void *v;
     p = *(void **)(o + 0x1F8);
@@ -51,5 +51,5 @@ void sub_08035700(u8 *o) {
         v = *(void **)p;
         sub_08000278(p + ((s16 *)v)[0xC], *(s32 *)((u8 *)v + 0x1C));
     }
-    sub_0802FC68(o);
+    drawLevelObject(o);
 }

@@ -12,11 +12,11 @@ void sub_0801D860(OE380 *o) {
     }
 }
 
-u8 sub_0800D94C(void *);
+u8 isOnGround(void *);
 void sub_0801D824(OE380 *o) {
     struct VEntry0 *e1 = (struct VEntry0 *)((u8 *)o->vt + 0x188);
     e1->fn((u8 *)o + e1->delta);
-    if ((u8)sub_0800D94C(o) != 0) {
+    if ((u8)isOnGround(o) != 0) {
         struct VEntry0 *e2 = (struct VEntry0 *)((u8 *)o->vt + 0x150);
         e2->fn((u8 *)o + e2->delta);
     }

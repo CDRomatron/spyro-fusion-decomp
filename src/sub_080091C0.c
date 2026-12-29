@@ -1,15 +1,15 @@
-/* ---- sub_0801BC4C ---- */
+/* ---- resetPaletteCache ---- */
 extern u8 D_05000010[];
 void sub_08017A20(void *);
-void sub_0803B2F8(s32 *, void *, s32);
-void sub_0801BC4C(u8 *o) {
+void CpuSet(s32 *, void *, s32);
+void resetPaletteCache(u8 *o) {
     s32 sp0;
     *(s32 *)(o + 0x100) = 0;
     sub_08017A20(o + 0x104);
     sp0 = 0;
-    sub_0803B2F8(&sp0, o + 0x114, (s32)D_05000010);
+    CpuSet(&sp0, o + 0x114, (s32)D_05000010);
     sp0 = 0;
-    sub_0803B2F8(&sp0, o + 0x154, (s32)D_05000010);
+    CpuSet(&sp0, o + 0x154, (s32)D_05000010);
 }
 
 /* ---- sub_080091D8 ---- */
@@ -30,11 +30,11 @@ void sub_080091C0(u8 *dst, u8 *src) {
 }
 
 /* ---- sub_08008F80 ---- */
-s32 sub_0800025C(s32, s32);
+s32 divide(s32, s32);
 u16 sub_08008F80(u16 c) {
     s32 s, v, g, t, r, q;
     s = (c & 0x1F) + ((c & 0x3E0) >> 5) + ((c & 0x7F00) >> 10);
-    v = sub_0800025C(s, 3);
+    v = divide(s, 3);
     g = (v + (v >> 31)) >> 1;
     t = v < 0 ? v + 3 : v;
     r = v + (t >> 2);

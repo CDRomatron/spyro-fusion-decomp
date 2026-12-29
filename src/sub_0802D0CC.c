@@ -6,7 +6,7 @@ void sub_080312A0(s32, s32);
 void sub_08031230(s32, s32);
 void sub_0803124C(s32);
 void sub_080312D4(s32, s32);
-void sub_080316AC(s32);
+void enableBg(s32);
 
 typedef struct {
     s32 m0, m4, m8, mC, m10, m14;
@@ -34,6 +34,6 @@ Bg *sub_0802D0CC(Bg *o, s32 id, Desc *d, s32 prio, s32 block) {
     sub_08031230(id, block);
     sub_0803124C(id);
     sub_080312D4(id, d->m14);
-    sub_080316AC(id);
+    enableBg(id);
     return o;
 }

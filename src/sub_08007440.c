@@ -1,2 +1,2 @@
-extern s32 sub_08001D88(s32 *o);
-s32 sub_08007440(s32 *o) { return sub_08001D88(o) ^ 1; }
+extern s32 isBitSetEmpty(s32 *o);
+s32 sub_08007440(s32 *o) { return isBitSetEmpty(o) ^ 1; }

@@ -7,12 +7,12 @@ typedef struct {
     void *bufB;
 } SoundInfo08037450;
 
-extern SoundInfo08037450 *D_03002EFC;
+extern SoundInfo08037450 *gMpGaxState;
 
 void sub_08F98668(void) {
     s32 i;
 
-    if (D_03002EFC->stereo) {
+    if (gMpGaxState->stereo) {
         *(vu32 *)0x040000C4 = 4;
         *(vu32 *)0x040000D0 = 4;
         *(vu16 *)0x04000084 = 0;
@@ -27,7 +27,7 @@ void sub_08F98668(void) {
             }
         }
         *(vu32 *)0x040000CC = 0x040000A4;
-        *(void *volatile *)0x040000C8 = D_03002EFC->bufB;
+        *(void *volatile *)0x040000C8 = gMpGaxState->bufB;
     } else {
         *(vu32 *)0x040000C4 = 4;
         *(vu16 *)0x04000084 = 0;
@@ -42,5 +42,5 @@ void sub_08F98668(void) {
     }
     *(vu8 *)0x04000089 = 0x42;
     *(vu32 *)0x040000C0 = 0x040000A0;
-    *(void *volatile *)0x040000BC = D_03002EFC->bufA;
+    *(void *volatile *)0x040000BC = gMpGaxState->bufA;
 }

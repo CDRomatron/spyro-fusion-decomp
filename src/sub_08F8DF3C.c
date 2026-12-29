@@ -1,6 +1,6 @@
 void sub_08F8DF1C(void *, s32);
 
-void *sub_08F8DF20(void *o) {
+void *mpInitRandom(void *o) {
     sub_08F8DF1C(o, 0);
     return o;
 }
@@ -10,8 +10,8 @@ void *sub_08F8DF2C(void *o) {
     return o;
 }
 
-extern s32 D_030012EC[2];
-void sub_08F8DF3C(void) { D_030012EC[0] = 0x100; D_030012EC[1] = 0x100; }
+extern s32 gMpSpriteScaleOne[2];
+void sub_08F8DF3C(void) { gMpSpriteScaleOne[0] = 0x100; gMpSpriteScaleOne[1] = 0x100; }
 
 typedef struct { s32 a; s32 b; s32 c; } S1;
 typedef struct { s32 x; s32 y; } S2;

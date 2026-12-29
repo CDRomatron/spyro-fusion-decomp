@@ -8,7 +8,7 @@ void sub_08F740D0(struct TimerB *t, struct AnimB *a) {
         t->anim = a;
 }
 
-void sub_08F740DC(struct TimerB *t, struct AnimB *a, s32 mode) {
+void playMpSpriteAnimation(struct TimerB *t, struct AnimB *a, s32 mode) {
     sub_08F740D0(t, a);
     t->mode = mode;
     switch (mode) {

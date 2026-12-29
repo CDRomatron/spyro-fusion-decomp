@@ -17,10 +17,10 @@ void *sub_08022F78(u8 *o) {
 
 extern void sub_0801B634(void *);
 extern void sub_08036DB4(void *);
-extern void *D_02000F70;
+extern void *gBaseObjectVtable;
 void sub_08022F4C(u8 *o, s32 flags) {
     *(void **)o = &D_020048D8;
     sub_0801B634(o);
-    *(void **)o = &D_02000F70;
+    *(void **)o = &gBaseObjectVtable;
     if (flags & 1) sub_08036DB4(o);
 }

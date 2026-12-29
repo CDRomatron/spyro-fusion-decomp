@@ -1,8 +1,8 @@
 typedef struct { s32 x, y; } Vec2;
 
 Vec2 *sub_08F6D96C(s32);
-u8 sub_08F749E4(void *, s32);
-Vec2 *sub_08F74CDC(s32);
+u8 bounceObjectOffBoundary(void *, s32);
+Vec2 *getObjectPosition(s32);
 Vec2 sub_08F75518(Vec2 *, s32);
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
@@ -23,17 +23,17 @@ s32 sub_08F71B10(Obj *obj, s32 id) {
     switch (obj->axis) {
     case 0:
     case 2:
-        hit = ABS(sub_08F74CDC(id)->x - obj->x) <= 0x1000;
+        hit = ABS(getObjectPosition(id)->x - obj->x) <= 0x1000;
         break;
     case 1:
     case 3:
-        hit = ABS(sub_08F74CDC(id)->y - obj->y) <= 0x1000;
+        hit = ABS(getObjectPosition(id)->y - obj->y) <= 0x1000;
         break;
     }
     if (hit) {
         save = *sub_08F6D96C(id);
-        if (sub_08F749E4(obj, id)) {
-            *sub_08F74CDC(id) = sub_08F75518(sub_08F74CDC(id), 2);
+        if (bounceObjectOffBoundary(obj, id)) {
+            *getObjectPosition(id) = sub_08F75518(getObjectPosition(id), 2);
             *sub_08F6D96C(id) = save;
             return 1;
         }

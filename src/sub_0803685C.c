@@ -22,7 +22,7 @@ u32 sub_08036848(u32 *p) {
     return r;
 }
 
-void sub_08036890(s32 x) {
+void removeVBlankCallback(s32 x) {
     s32 i;
     for (i = 0; i < D_0200A1C0.count; i++) {
         if (x == D_0200A1C0.list[i]) {
@@ -32,7 +32,7 @@ void sub_08036890(s32 x) {
     }
 }
 
-void sub_080368CC(s32 x) {
+void addVBlankCallback(s32 x) {
     s32 n = D_0200A1C0.count;
     if (n < 8) {
         D_0200A1C0.list[n] = x;

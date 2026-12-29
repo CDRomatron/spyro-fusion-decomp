@@ -21,12 +21,12 @@ typedef struct {
     u8 done;
     u8 single;
 } Obj;
-void *sub_0802F9DC(void *o, void *data, void *pos, u8 flipX, Byte1 flipY);
-void sub_0802B00C(Anim *a, s32 b);
+void *initSpriteLevelObject(void *o, void *data, void *pos, u8 flipX, Byte1 flipY);
+void setSpriteAnimationMode(Anim *a, s32 b);
 void sub_08004AB8(Obj *o, u8 arg);
-void *sub_08014F20(void);
-s32 sub_08014E0C(void *a);
-s32 sub_08014E08(void *a);
+void *getGameProgress(void);
+s32 getCurrentWorld(void *a);
+s32 getCurrentLevelIndex(void *a);
 extern u8 D_02001A00[];
 extern s32 D_0803C9CC[];
 extern s32 D_0803CA0C[];
@@ -40,7 +40,7 @@ extern s32 D_0803CA0C[];
 void *sub_080049F0(Obj *o, void *data, void *pos, s32 index, Byte1 a4, Byte1 a5) {
     u8 b4 = a4.b;
     u8 b5 = a5.b;
-    sub_0802F9DC(o, data, pos, b4, (Byte1){b5});
+    initSpriteLevelObject(o, data, pos, b4, (Byte1){b5});
     o->vt = D_02001A00;
     o->f1DC = 0;
     o->index = index;
@@ -48,10 +48,10 @@ void *sub_080049F0(Obj *o, void *data, void *pos, s32 index, Byte1 a4, Byte1 a5)
     o->single = 0;
     o->f15C_1 = 0;
     o->f15C_2 = 0;
-    sub_0802B00C(o->anim, 2);
+    setSpriteAnimationMode(o->anim, 2);
     sub_08004AB8(o, 0);
-    if (sub_08014E0C(sub_08014F20()) == 0) {
-        if (sub_08014E08(sub_08014F20()) == 14)
+    if (getCurrentWorld(getGameProgress()) == 0) {
+        if (getCurrentLevelIndex(getGameProgress()) == 14)
             SetAnim(o->anim, D_0803CA0C[index]);
         else
             SetAnim(o->anim, D_0803C9CC[index]);

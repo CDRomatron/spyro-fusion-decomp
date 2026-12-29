@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0801B5D0(s32);                          /* extern */
+M2C_UNK initScreen(s32);                          /* extern */
 M2C_UNK sub_08036DFC(M2C_UNK *);                    /* extern */
 extern M2C_UNK sub_0801B6C8;
 
 s32 sub_0801B69C(void) {
     if (*(s32 *)0x02006F78 == 0) {
-        sub_0801B5D0(0x02006F60);
+        initScreen(0x02006F60);
         *(s32 *)0x02006F78 = 1;
         sub_08036DFC(&sub_0801B6C8);
     }

@@ -17,7 +17,7 @@ void sub_08F6BEA0(void) {
 
 extern void *D_03000000[1];
 void D_020010FD(void);
-void sub_08F6BE5C(s32 arg0, s32 arg1) {
+void multibootSetInterruptHandler(s32 arg0, s32 arg1) {
     u16 old = *(vu16 *)0x04000208;
     *(vu16 *)0x04000208 = 0;
     if (arg1 == 0) {

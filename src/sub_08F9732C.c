@@ -36,7 +36,7 @@ void sub_08F9732C(s32 i)
     }
 }
 
-void sub_080316AC(s32 i)
+void enableBg(s32 i)
 {
     switch (i) {
     case 0:

@@ -44,7 +44,7 @@ s32 sub_0802D69C(s32 *p) {
 }
 
 extern u32 D_020059C0;
-extern u32 D_02000F70;
+extern u32 gBaseObjectVtable;
 extern void sub_0801B634(void *);
 extern void sub_0802D6F8(void *);
 extern void sub_08036DB4(void *);
@@ -53,7 +53,7 @@ void sub_0802D7B8(void *o, s32 flags) {
     *(u32 *)o = (u32)&D_020059C0;
     sub_0801B634(o);
     sub_0802D6F8(o);
-    *(u32 *)o = (u32)&D_02000F70;
+    *(u32 *)o = (u32)&gBaseObjectVtable;
     if (flags & 1) sub_08036DB4(o);
 }
 

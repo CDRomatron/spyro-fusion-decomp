@@ -1,5 +1,5 @@
-extern void *sub_08036DBC(s32 n);
-extern void sub_080316AC(s32 a);
+extern void *allocateObject(s32 n);
+extern void enableBg(s32 a);
 extern void sub_080188E8(void *o, s32 a, s32 b);
 extern void sub_08019290(void);
 extern s32 sub_0802E2CC(s32 a);
@@ -18,11 +18,11 @@ void *sub_08018E70(u8 *o, s32 a1, s32 *a2, s32 a3, s32 a4)
     *(s32 *)(o + 0x68) = 0x02003550;
     *(s32 *)(o + 0x28) = a3;
     *(s32 *)(o + 0x64) = a1;
-    t = sub_08036DBC(0x10);
+    t = allocateObject(0x10);
     sub_08019290();
     *(s32 *)(t + 0x0C) = 0x020022F0;
     *(u8 **)(o + 0x40) = t;
-    t = sub_08036DBC(0x10);
+    t = allocateObject(0x10);
     sub_08019290();
     *(s32 *)(t + 0x0C) = 0x020044A0;
     *(u8 **)(o + 0x30) = t;
@@ -49,6 +49,6 @@ void *sub_08018E70(u8 *o, s32 a1, s32 *a2, s32 a3, s32 a4)
         w += 0xF;
     }
     sub_080188E8(o, a4, w >> 4);
-    sub_080316AC(a1);
+    enableBg(a1);
     return o;
 }

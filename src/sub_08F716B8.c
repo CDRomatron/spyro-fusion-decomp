@@ -17,7 +17,7 @@ void sub_08F716B8(struct List *l)
     }
 }
 
-s32 sub_0800026A(s32, s32);
+s32 modulo(s32, s32);
 void sub_0800027C(void *, s32, s32);
 
 void sub_080197A8(u8 *arg0) {
@@ -27,11 +27,11 @@ void sub_080197A8(u8 *arg0) {
     s32 x = *(s32 *)(arg0 + 0x28);
     s32 y = *(s32 *)(*(u8 **)(arg0 + 0x1C) + 0xC);
     s32 z = *(s32 *)(arg0 + 0x2C);
-    s32 v = sub_0800026A(x + z, y);
+    s32 v = modulo(x + z, y);
     sub_0800027C(r4, v, *(s32 *)(t + 4));
 }
 
-s32 sub_0801980C(void *);
+s32 getSelectedMenuButton(void *);
 
 void sub_0801974C(u8 *arg0) {
     s32 a = *(s32 *)(arg0 + 0x2C);
@@ -41,14 +41,14 @@ void sub_0801974C(u8 *arg0) {
 
     if (a != 0) {
         base = *(s32 *)(arg0 + 0x28);
-        if (sub_0800026A(base, a) == 0) {
+        if (modulo(base, a) == 0) {
             q = *(u8 **)arg0;
             sub_0800027C(arg0 + *(s16 *)(q + 0x38), base + a - 1, *(s32 *)(q + 0x3C));
             return;
         }
     }
-    v = sub_0801980C(arg0) - 1;
-    if (v != sub_0801980C(arg0)) {
+    v = getSelectedMenuButton(arg0) - 1;
+    if (v != getSelectedMenuButton(arg0)) {
         if (v < 0) {
             v += *(s32 *)(*(u8 **)(arg0 + 0x1C) + 0xC);
         }
@@ -66,15 +66,15 @@ void sub_080196F0(u8 *arg0) {
 
     if (n != 0) {
         base = *(s32 *)(arg0 + 0x28);
-        if (sub_0800026A(base, n) == n - 1) {
+        if (modulo(base, n) == n - 1) {
             q = *(u8 **)arg0;
             sub_0800027C(arg0 + *(s16 *)(q + 0x38), base - n + 1, *(s32 *)(q + 0x3C));
             return;
         }
     }
-    tmp = sub_0801980C(arg0) + 1;
-    if (tmp != sub_0801980C(arg0)) {
-        v = sub_0800026A(tmp, *(s32 *)(*(u8 **)(arg0 + 0x1C) + 0xC));
+    tmp = getSelectedMenuButton(arg0) + 1;
+    if (tmp != getSelectedMenuButton(arg0)) {
+        v = modulo(tmp, *(s32 *)(*(u8 **)(arg0 + 0x1C) + 0xC));
         q = *(u8 **)arg0;
         sub_0800027C(arg0 + *(s16 *)(q + 0x38), v, *(s32 *)(q + 0x3C));
     }

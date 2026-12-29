@@ -4,7 +4,7 @@ extern s32 D_02006F7C;
 extern void sub_08030F20(void);
 extern s32 sub_08001CE0(void *);
 extern void sub_080318C0(Vec2_C70 *, Vec2_C70 *, s32);
-extern void sub_08016154(void *, void *, void *, void *, s32);
+extern void drawSpriteAnimation(void *, void *, void *, void *, s32);
 void sub_08027C70(u8 *o) {
     Vec2_C70 q;
     s32 r;
@@ -15,7 +15,7 @@ void sub_08027C70(u8 *o) {
         p.y = *(s32 *)(o + 0x1E8) >> 8;
         r = sub_08001CE0(&D_02006890);
         sub_080318C0(&q, &p, r);
-        sub_08016154(o + 0x258, &q, &D_02006F7C, &D_02006F7C, *(s32 *)(o + 0x1E0));
-        sub_08016154(o + 0x294, &q, &D_02006F7C, &D_02006F7C, *(s32 *)(o + 0x1E0));
+        drawSpriteAnimation(o + 0x258, &q, &D_02006F7C, &D_02006F7C, *(s32 *)(o + 0x1E0));
+        drawSpriteAnimation(o + 0x294, &q, &D_02006F7C, &D_02006F7C, *(s32 *)(o + 0x1E0));
     }
 }

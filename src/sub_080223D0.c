@@ -1,13 +1,13 @@
-extern u8 D_02006924[];
+extern u8 gScriptController[];
 extern u8 D_082A1FC8[];
-s32 sub_08005F04(u8 *);
-s32 sub_08005EDC(u8 *, s32);
+s32 getScriptState(u8 *);
+s32 calcScriptFrameIndex(u8 *, s32);
 void sub_0802249C(void *, s32);
 void sub_080224C4(void *);
-void sub_0802B0DC(void *, void *);
-void sub_0802B00C(void *, s32);
-void sub_0802B1B0(void *, s32);
-void sub_0802FB48(void *);
+void playSpriteAnimation(void *, void *);
+void setSpriteAnimationMode(void *, s32);
+void setSpriteFrame(void *, s32);
+void updateLevelObject(void *);
 
 typedef struct {
     u8 pad0[0x17C];
@@ -23,12 +23,12 @@ typedef struct {
 static inline void SetY(Obj *o, s32 y) { o->y = y; }
 
 void sub_080223D0(Obj *o) {
-    if (sub_08005F04(D_02006924) != o->state)
-        sub_0802249C(o, sub_08005F04(D_02006924));
+    if (getScriptState(gScriptController) != o->state)
+        sub_0802249C(o, getScriptState(gScriptController));
     switch (o->state) {
     case 4:
         sub_080224C4(o);
-        SetY(o, 0x5000 - sub_08005EDC(D_02006924, 0x1E) * 0x300);
+        SetY(o, 0x5000 - calcScriptFrameIndex(gScriptController, 0x1E) * 0x300);
         break;
     case 6:
         sub_080224C4(o);
@@ -37,11 +37,11 @@ void sub_080223D0(Obj *o) {
         if (o->trig) {
             o->done = TRUE;
             o->trig = FALSE;
-            sub_0802B0DC(o->spr, D_082A1FC8);
-            sub_0802B00C(o->spr, 0);
-            sub_0802B1B0(o->spr, 1);
+            playSpriteAnimation(o->spr, D_082A1FC8);
+            setSpriteAnimationMode(o->spr, 0);
+            setSpriteFrame(o->spr, 1);
         }
         break;
     }
-    sub_0802FB48(o);
+    updateLevelObject(o);
 }

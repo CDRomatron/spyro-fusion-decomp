@@ -3,7 +3,7 @@ void sub_0803C078(void) { sub_0801B590(); }
 
 void sub_0803BEF4(void) {}
 
-s32 sub_0803BE40(const u8 *s) {
+s32 stringLength(const u8 *s) {
     const u8 *p = s;
     if (((u32)p & 3) == 0) {
         const u32 *w = (const u32 *)p;
@@ -20,7 +20,7 @@ s32 sub_0803BE40(const u8 *s) {
     return p - s;
 }
 
-u8 *sub_0803BDF4(u8 *dst, const u8 *src) {
+u8 *copyString(u8 *dst, const u8 *src) {
     u8 *d = dst;
     const u8 *s = src;
     if ((((u32)s | (u32)d) & 3) == 0) {

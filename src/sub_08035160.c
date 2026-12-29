@@ -3,10 +3,10 @@ struct VObj2 { void *vt; u8 pad[0xC]; u8 active; };
 struct S3510 { u8 pad[0x258]; struct VObj2 *a; struct VObj2 *b; };
 extern u8 D_0829E670[];
 void sub_0801E218(void *);
-void sub_0802B0DC(void *, void *, s32);
+void playSpriteAnimation(void *, void *, s32);
 void sub_08035160(struct S3510 *o) {
     sub_0801E218(o);
-    sub_0802B0DC(*(void **)((u8 *)o->b + 0x1C0), D_0829E670, 0);
+    playSpriteAnimation(*(void **)((u8 *)o->b + 0x1C0), D_0829E670, 0);
 }
 
 extern s32 D_02009FE0, D_02009FE4, D_020097D8;
@@ -41,9 +41,9 @@ void sub_08034C04(void) {
     }
 }
 
-extern u8 D_02009644[], D_020094B0[];
+extern u8 gBgPaletteCache[], gObjPaletteCache[];
 void sub_0801BA94(void *);
 void sub_08034BBC(void) {
-    sub_0801BA94(D_02009644);
-    sub_0801BA94(D_020094B0);
+    sub_0801BA94(gBgPaletteCache);
+    sub_0801BA94(gObjPaletteCache);
 }

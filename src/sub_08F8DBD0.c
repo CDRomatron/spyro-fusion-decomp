@@ -24,7 +24,7 @@ u8 *sub_08F8DBD0(s32 i) {
     return e->unk14;
 }
 
-s32 sub_08F903AC(u8 *o) {
+s32 mpGetObjectPlayerId(u8 *o) {
     return *(s32 *)(o + 0xC4);
 }
 

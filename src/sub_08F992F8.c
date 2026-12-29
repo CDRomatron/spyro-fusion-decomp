@@ -4,11 +4,11 @@ void sub_0803C530(void) { sub_080304D0(); }
 
 extern u8 D_08FB3CC0[];
 extern u8 D_08FB3CCC[];
-void sub_080386CC(void *, void *);
+void gaxError(void *, void *);
 typedef struct { u16 a; s16 b; s32 c; s32 d; s16 e; } Rec;
 void GAX2_new_fx(Rec *r) {
     if (r == NULL) {
-        sub_080386CC(D_08FB3CC0, D_08FB3CCC);
+        gaxError(D_08FB3CC0, D_08FB3CCC);
         return;
     }
     r->a = 0xFFFF;
@@ -20,14 +20,14 @@ void GAX2_new_fx(Rec *r) {
 
 typedef struct { u8 pad[0x40]; s32 v; u8 pad2[0xC]; } Ent50;
 typedef struct { u8 pad[0xC]; Ent50 *ents; u32 count; u8 pad2[0x74]; u8 flags[1]; } Mgr;
-extern Mgr *D_03002EFC;
+extern Mgr *gMpGaxState;
 u8 sub_08F992F8(s32 i) {
     Mgr *m;
-    if (i < 0 || (m = D_03002EFC, (u32)i >= m->count))
+    if (i < 0 || (m = gMpGaxState, (u32)i >= m->count))
         return 0;
     if (m->ents[i].v == (s32)0x80000000)
         m->flags[i] = 0;
-    return D_03002EFC->flags[i];
+    return gMpGaxState->flags[i];
 }
 
 typedef struct { s32 a; s32 b; } Sub8;

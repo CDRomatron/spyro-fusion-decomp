@@ -1,7 +1,7 @@
 extern u32 D_030024F0[];
 s32 sub_08F74D04(s32 i) { return (s32)&D_030024F0[i]; }
 
-s32 sub_08F74D00(u8 *o) { return *(s32 *)(o + 4); }
+s32 mpGetObjectType(u8 *o) { return *(s32 *)(o + 4); }
 
 extern void sub_08F74D48(void);
 extern void sub_08F74D80(s32);

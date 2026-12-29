@@ -1,4 +1,4 @@
-/* identical to sub_08036890 (matched), with its names changed by decompdecomp */
+/* identical to removeVBlankCallback (matched), with its names changed by decompdecomp */
 struct Tmr0200A1C0 {
     s32 unk0;
     s32 unk4;

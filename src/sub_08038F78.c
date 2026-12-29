@@ -1,5 +1,5 @@
 void sub_08038834(u8 *dest, s32 size);
-s32 sub_08038D78(s32 x);
+s32 gaxMixPlayer(s32 x);
 void sub_08000278(s32 *args, s32 extra);
 
 void sub_08038F78(s32 arg0, s32 arg1) {
@@ -13,7 +13,7 @@ void sub_08038F78(s32 arg0, s32 arg1) {
     n = *(u16 *)(a + 4) * a[1];
     *(u16 *)(*pp + 0x76) = 0;
     sub_08038834(*(u8 **)(*pp + 0x38), n * 2);
-    if (sub_08038D78(arg0) << 0x18) {
+    if (gaxMixPlayer(arg0) << 0x18) {
         sp[0] = *(s32 *)(*pp + 0x38);
         sp[1] = arg1;
         sp[2] = n;

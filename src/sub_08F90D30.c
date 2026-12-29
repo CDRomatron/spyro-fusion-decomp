@@ -14,7 +14,7 @@ struct S0 { u32 a, b, c; };
 extern u32 D_0200E6E0[2];
 extern struct S0 D_0200E934;
 extern void sub_08F90E14(void);
-extern u32 *sub_08F903B8(struct A90D30 *);
+extern u32 *mpPaddleGetTimers(struct A90D30 *);
 extern void sub_08F903BC(struct B90D30 *);
 extern void sub_08F90B80(struct A90D30 *);
 extern void sub_08F90BAC(struct B90D30 *, void *, u32);
@@ -26,7 +26,7 @@ extern void sub_08F95FFC(u32, u32, u32);
 
 void sub_08F90D30(struct A90D30 *a, struct B90D30 *b) {
     sub_08F90E14();
-    if (*sub_08F903B8(a) & 0x1FFFE) {
+    if (*mpPaddleGetTimers(a) & 0x1FFFE) {
         u32 bc, bd, v10;
         sub_08F95FFC(sub_08F95DA0(), 0x0200F4D8, 0x100);
         b->fCC = (b->fCC & 0xFFFE0001) | 0x5A;

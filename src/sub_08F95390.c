@@ -1,5 +1,5 @@
 /* identical to sub_08F6E9EC (matched), with its names changed by decompdecomp */
-extern u8 D_020000C8[];
+extern u8 gMpBootParams[];
 void sub_08F8D9A4(s32);
 typedef struct 
 {
@@ -17,12 +17,12 @@ void sub_08F95390(Obj *o)
   s16 y;
   s32 lo;
   s32 i;
-  sub_08F8D9A4(D_020000C8[0x16]);
-  lo = D_020000C8[0x10];
-  x = (s16) ((D_020000C8[0x11] << 8) | lo);
+  sub_08F8D9A4(gMpBootParams[0x16]);
+  lo = gMpBootParams[0x10];
+  x = (s16) ((gMpBootParams[0x11] << 8) | lo);
   o->x4 = x;
-  i = D_020000C8[0x12];
-  y = (s16) ((D_020000C8[0x13] << 8) | i);
+  i = gMpBootParams[0x12];
+  y = (s16) ((gMpBootParams[0x13] << 8) | i);
   o->x8 = y;
   sub_08F8D9A4(x & 0x1FFF);
   sub_08F8D9A4(o->x8 & 0x1FFF);
@@ -32,7 +32,7 @@ void sub_08F95390(Obj *o)
   o->b[i] = -1;
   i++;
   if (i <= 3) goto loop;
-  sub_08F8D9A4(D_020000C8[0x15]);
-  sub_08F8D9A4(D_020000C8[0x14]);
+  sub_08F8D9A4(gMpBootParams[0x15]);
+  sub_08F8D9A4(gMpBootParams[0x14]);
   o->x4C = 0;
 }

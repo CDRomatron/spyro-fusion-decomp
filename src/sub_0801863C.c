@@ -7,7 +7,7 @@ struct Queue
   s32 size;
 };
 extern struct Queue *D_02006D00[];
-s32 sub_08018194(s32 idx, s32 *out)
+s32 PopLinkQueue(s32 idx, s32 *out)
 {
   struct Queue *q = D_02006D00[idx];
   s32 n = q->count;

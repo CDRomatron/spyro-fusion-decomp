@@ -1,9 +1,9 @@
-void sub_0802FB48(u8 *);
-void sub_0800DBAC(u8 *);
+void updateLevelObject(u8 *);
+void removeObject(u8 *);
 extern s32 sub_08014BE8(u8 *, s32, s32, u8);
-s32 sub_08014E08(void);
-s32 sub_08014E0C(void);
-s32 sub_08014F20(void);
+s32 getCurrentLevelIndex(void);
+s32 getCurrentWorld(void);
+s32 getGameProgress(void);
 void sub_080168D0(u8 *);
 void sub_0801692C(u8 *);
 void sub_080169DC(u8 *);
@@ -22,11 +22,11 @@ void sub_080167E4(u8 *o) {
     if (n > 0) {
         *(u8 **)(*pp + 0x18) = o + 0x1EA;
         if ((*(s32 *)(o + 0x20C) = n - 1) == 0) {
-            sub_08014F20();
-            a = sub_08014E0C();
-            sub_08014F20();
-            b = sub_08014E08();
-            r = sub_08014BE8(sub_08014F20(), a, b, 0);
+            getGameProgress();
+            a = getCurrentWorld();
+            getGameProgress();
+            b = getCurrentLevelIndex();
+            r = sub_08014BE8(getGameProgress(), a, b, 0);
             if (r == 1) {
                 sub_0802B1D4(*pp, *(s32 *)(o + 0x210));
             } else if (r == 2) {
@@ -46,7 +46,7 @@ void sub_080167E4(u8 *o) {
         o[0x1E9] = 1;
     }
     if (**pp != 0) {
-        sub_0800DBAC(o);
+        removeObject(o);
     }
-    sub_0802FB48(o);
+    updateLevelObject(o);
 }

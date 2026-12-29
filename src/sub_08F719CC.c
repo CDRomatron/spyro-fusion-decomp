@@ -1,5 +1,5 @@
 s32 sub_08F71998(void *, s32);
-void sub_0802FC68(void *);
+void drawLevelObject(void *);
 s32 sub_08000278(void *, s32);
 void sub_08024A38(u8 *, s32);
 
@@ -21,7 +21,7 @@ void sub_08024AB4(u8 *o) {
         h = *(u8 **)p;
         sub_08000278(p + *(s16 *)(h + 0x18), *(s32 *)(h + 0x1C));
     }
-    sub_0802FC68(o);
+    drawLevelObject(o);
     if (*(u8 *)(o + 0x2CC) != 0) {
         q = *(u8 **)(o + 0x1DC);
         h = *(u8 **)q;

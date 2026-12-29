@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0803B2F8(s32 *, s32, s32);              /* extern */
+M2C_UNK CpuSet(s32 *, s32, s32);              /* extern */
 
 void sub_08034FAC(void) {
     s32 sp0;
 
     sp0 = 0;
-    sub_0803B2F8(&sp0, 0x02009FF0, 0x05000030);
+    CpuSet(&sp0, 0x02009FF0, 0x05000030);
 }

@@ -25,7 +25,7 @@ s32 sub_0800DBD0(u8 *arg0) {
     return 1;
 }
 
-void sub_0800DBAC(u8 *arg0) {
+void removeObject(u8 *arg0) {
     *(u8 *)(arg0 + 0x15C) |= 1;
     sub_08016A94(*(s32 *)(arg0 + 0x160), 1);
 }

@@ -17,7 +17,7 @@ typedef struct {
     u8 f5 : 1;
     u8 f6 : 2;
 } BfObj33b;
-void sub_08F92090(BfObj33b *o, s32 a) {
+void mpSetSpriteVFlip(BfObj33b *o, s32 a) {
     s32 v = (u8)a;
     sub_08F9639C(o, v);
     o->f5 = v;

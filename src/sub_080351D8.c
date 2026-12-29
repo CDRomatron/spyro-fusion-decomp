@@ -1,9 +1,9 @@
-void sub_0802FC68(void *);
+void drawLevelObject(void *);
 u32 sub_08000278(void *, s32);
 
 void sub_080351D8(u8 *arg0) {
     u8 *temp_r2;
-    sub_0802FC68(arg0);
+    drawLevelObject(arg0);
     temp_r2 = *(u8 **)(arg0 + 0x258);
     if (temp_r2[0x10] != 0) {
         u8 *temp_r1 = *(u8 **)temp_r2;

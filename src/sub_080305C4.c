@@ -6,17 +6,17 @@ typedef struct {
     u8 flag;
     s32 ptr;
 } Obj;
-void sub_0802B0DC(void *, s32, s32);
-void sub_0802B1B0(void *, s32);
+void playSpriteAnimation(void *, s32, s32);
+void setSpriteFrame(void *, s32);
 void sub_080305C4(Obj *o) {
     Anim *a;
     s32 cnt;
     a = o->anim;
     cnt = a->cnt;
     if (cnt >= (s32)(*(u8 *)((u8 *)a->tbl + 0x15)) - 1) {
-        sub_0802B0DC(a, o->ptr, 0);
+        playSpriteAnimation(a, o->ptr, 0);
         o->flag = 1;
     } else {
-        sub_0802B1B0(a, cnt + 1);
+        setSpriteFrame(a, cnt + 1);
     }
 }

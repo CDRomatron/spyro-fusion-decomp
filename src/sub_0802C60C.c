@@ -1,5 +1,5 @@
 extern u32 sub_08000278(void *, s32);
-extern void sub_0801D400(u8 *, s32, u8);
+extern void applyObjectStateById(u8 *, s32, u8);
 extern s32 sub_0802C3CC(void *);
 extern s32 sub_0802C3B4(void);
 typedef struct { u8 *ptr; } Obj;
@@ -10,7 +10,7 @@ static inline u32 Call(Obj *a) {
 void sub_0802C4B4(Obj *arg0) {
     if (((u8)sub_0802C3B4() != 0 && ((Call(arg0) >> 4) & 1) == 0)
         || ((u8)sub_0802C3CC(arg0) != 0 && ((Call(arg0) >> 5) & 1) == 0))
-        sub_0801D400(arg0, 1, 0);
+        applyObjectStateById(arg0, 1, 0);
 }
 
 typedef struct { s32 x, y; } Pair;
@@ -35,12 +35,12 @@ void sub_0802C5AC(u8 *o) {
     sub_0801C77C(o);
 }
 
-extern void sub_0802FC68(void);
+extern void drawLevelObject(void);
 typedef struct { u8 pad[0x18]; s16 delta; u16 pad2; s32 fn; } Vt60C;
 void sub_0802C60C(u8 *o) {
     u8 *p;
     Vt60C *vt;
-    sub_0802FC68();
+    drawLevelObject();
     p = *(u8 **)(o + 0x258);
     vt = (Vt60C *)(*(u8 **)p);
     sub_08000278(p + vt->delta, vt->fn);

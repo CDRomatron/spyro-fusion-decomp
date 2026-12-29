@@ -6,10 +6,10 @@ u32 sub_08F6CFF0(u32 *p) {
     return r;
 }
 
-void sub_08F6C4C8(void);
+void multibootResetLink(void);
 extern u8 D_03001604;
 void sub_08F6CDA4(void) {
-    sub_08F6C4C8();
+    multibootResetLink();
     D_03001604 = 1;
 }
 
@@ -17,6 +17,6 @@ s32 sub_08F6D96C(s32 x) {
     return x + 0x50;
 }
 
-s32 sub_08F6D970(s32 x) {
+s32 getBallFlags(s32 x) {
     return x + 0x60;
 }

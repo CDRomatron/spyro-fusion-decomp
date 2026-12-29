@@ -1,11 +1,11 @@
-void sub_08037FE0(void);
+void GaxIrqHandler(void);
 extern u8 D_02000EC8;
 void sub_08029D60(void) {
-    if (D_02000EC8 != 0) sub_08037FE0();
+    if (D_02000EC8 != 0) GaxIrqHandler();
 }
 
 void sub_08F8EEC0(void);
-void sub_08F98F24(void);
+void renderMpGaxAudioFrame(void);
 void sub_08F99464(void);
 void sub_08F95F28(u32 *o) {
     s32 v = 0;
@@ -13,7 +13,7 @@ void sub_08F95F28(u32 *o) {
     if (v != 0) {
         *o = 2;
         sub_08F8EEC0();
-        sub_08F98F24();
+        renderMpGaxAudioFrame();
         sub_08F99464();
     }
 }

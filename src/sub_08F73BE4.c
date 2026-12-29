@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08F76ED8();                             /* extern */
+M2C_UNK renderGaxAudioFrame();                             /* extern */
 M2C_UNK sub_08F772F4(s32, s32);                     /* extern */
 
 typedef struct {
@@ -96,6 +96,6 @@ void sub_08F73BE4(void *arg0) {
             }
             sub_08F772F4(-1, (((Rec_sub_08F73BE4_arg0 *) arg0)->m14));
         }
-        sub_08F76ED8();
+        renderGaxAudioFrame();
     }
 }

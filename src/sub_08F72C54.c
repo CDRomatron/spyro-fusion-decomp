@@ -1,7 +1,7 @@
-void sub_08F6C4C8(void);
+void multibootResetLink(void);
 extern u8 D_03001604;
 void sub_08F6CDA4(void) {
-    sub_08F6C4C8();
+    multibootResetLink();
     D_03001604 = 1;
 }
 
@@ -23,9 +23,9 @@ void sub_08F72C54(ObjC54 *o) {
 typedef struct { s32 x, y; } Pt;
 typedef struct { u8 pad[0xC]; s32 x; s32 y; } ObjC78;
 extern s32 D_0200E770[2];
-s32 sub_08F6D43C(s32, s32);
+s32 divideOv1(s32, s32);
 s32 sub_08F72C44();
-s32 sub_08F72C78(ObjC78 *a, Pt *b) {
+s32 isBallTouchingPaddle(ObjC78 *a, Pt *b) {
     s32 dx = b->x - a->x;
     s32 dx2 = dx * dx;
     s32 dy = b->y - a->y;
@@ -40,8 +40,8 @@ s32 sub_08F72C78(ObjC78 *a, Pt *b) {
         ry = t;
     }
     r = 0;
-    sum = sub_08F6D43C(dx2, rx);
-    sum += sub_08F6D43C(dy2, ry);
+    sum = divideOv1(dx2, rx);
+    sum += divideOv1(dy2, ry);
     if (sum <= 0x10000)
         r = 1;
     return r;

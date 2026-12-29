@@ -1,32 +1,32 @@
 typedef struct { u8 pad[0x1C0]; s32 h; } Inner;
 typedef struct { u8 pad[0x25C]; Inner *c; } Outer;
-void sub_0802B0DC(s32, s32, s32);
+void playSpriteAnimation(s32, s32, s32);
 void sub_0801D5B4(void *);
 extern u8 D_0829E5B0[];
 void sub_0801E1C0(Outer *o) {
-    if (o->c) sub_0802B0DC(o->c->h, (s32)&D_0829E5B0, 0);
+    if (o->c) playSpriteAnimation(o->c->h, (s32)&D_0829E5B0, 0);
     sub_0801D5B4(o);
 }
 
 void sub_0801D438(void *, s32);
-void *sub_0801D4DC(void *, s32);
+void *findObjectStateEntry(void *, s32);
 extern u8 D_080E8678[];
 void sub_0801D938(u8 *o) {
     s32 v;
     *(s32 *)(o + 0x1E4) = 8;
     sub_0801D438(o, 9);
-    v = *(s32 *)((u8 *)sub_0801D4DC(o, 9) + 0x24);
+    v = *(s32 *)((u8 *)findObjectStateEntry(o, 9) + 0x24);
     *(s32 *)(o + 0x254) = v;
     if (v == (s32)&D_080E8678) *(s32 *)(o + 0x254) = 0;
 }
 
-extern void sub_0801D400(u8 *, s32, u8);
+extern void applyObjectStateById(u8 *, s32, u8);
 void sub_0801D8F8(u8 *o) {
     s32 v;
-    sub_0801D400(o, 1, 0);
+    applyObjectStateById(o, 1, 0);
     *(s32 *)(o + 0x1E4) = 9;
     sub_0801D438(o, 0xA);
-    v = *(s32 *)((u8 *)sub_0801D4DC(o, 0xA) + 0x24);
+    v = *(s32 *)((u8 *)findObjectStateEntry(o, 0xA) + 0x24);
     *(s32 *)(o + 0x254) = v;
     if (v == (s32)&D_080E8678) *(s32 *)(o + 0x254) = 0;
 }

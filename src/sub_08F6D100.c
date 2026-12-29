@@ -1,4 +1,4 @@
-void sub_08F6BE5C(s32, void *);
+void multibootSetInterruptHandler(s32, void *);
 void D_02002305(void);
 
 void sub_08F6D100(void) {
@@ -18,7 +18,7 @@ void sub_08F6D100(void) {
     p[0x5] = 0;
     p[0x4] = 0;
     p[0xC] = 0;
-    sub_08F6BE5C(0, fp);
+    multibootSetInterruptHandler(0, fp);
     {
         u16 v = *(vu16 *)0x04000200;
         *(vu16 *)0x04000200 = v | 1;

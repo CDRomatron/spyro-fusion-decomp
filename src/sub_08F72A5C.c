@@ -18,7 +18,7 @@ typedef struct {
 } Obj;
 
 void sub_08F739E8(Obj *);
-void sub_08F72FB4(Obj *, Ret12 *);
+void updatePaddleMovement(Obj *, Ret12 *);
 void sub_08F72AD0(Obj *);
 void sub_08F72B10(Obj *);
 void sub_08F72B6C(Obj *);
@@ -44,7 +44,7 @@ void sub_08F72A5C(Obj *o) {
     if (o->f78) {
         sub_08F739E8(o);
     } else {
-        sub_08F72FB4(o, &r);
+        updatePaddleMovement(o, &r);
         sub_08F72AD0(o);
         sub_08F72B10(o);
         sub_08F72B6C(o);

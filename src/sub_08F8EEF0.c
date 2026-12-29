@@ -1,6 +1,6 @@
 /* identical to sub_08F6D0C4 (matched), with its names changed by decompdecomp */
 /* identical to sub_0803691C (matched), with its names changed by decompdecomp */
-void sub_08F8DC88(s32, s32);
+void setMpInterruptHandler(s32, s32);
 void sub_08F8EEF0(void) {
     u16 t;
     *(vu32 *)0x04000004 &= ~8;
@@ -8,5 +8,5 @@ void sub_08F8EEF0(void) {
     *(vu16 *)0x04000208 = 0;
     *(s16 *)0x04000200 &= -2;
     *(vu16 *)0x04000208 = t;
-    sub_08F8DC88(0, 0);
+    setMpInterruptHandler(0, 0);
 }

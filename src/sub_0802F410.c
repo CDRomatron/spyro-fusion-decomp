@@ -1,5 +1,5 @@
 typedef struct { s32 x, y; } Vec2;
-extern s32 sub_0800025C(s32, s32);
+extern s32 divide(s32, s32);
 
 static inline void SubX(Vec2 *v, s32 d) { v->x -= d; }
 
@@ -22,7 +22,7 @@ Vec2 sub_0802F410(void *self, Vec2 *pos, s32 *rect, s32 slope, s32 off) {
     }
     y = v.y >> 8;
     if ((y >= rect[1] && y <= rect[3]) || (y <= rect[1] && y >= rect[3])) {
-        SubX(&v, e.x - sub_0800025C((e.y - off) << 16, slope));
+        SubX(&v, e.x - divide((e.y - off) << 16, slope));
     }
     return v;
 }

@@ -7,10 +7,10 @@ typedef struct
 {
   u8 b;
 } __attribute__((packed)) Byte1;
-void *sub_08036DBC(s32);
+void *allocateObject(s32);
 u8 sub_080099B4(void *);
 void sub_08012028(s32, s32);
-void *sub_08021300(u8 *, u8 *, Vec2i, Byte1, Byte1, s32);
+void *initLevelObjectBase(u8 *, u8 *, Vec2i, Byte1, Byte1, s32);
 inline static Byte1 MakeOne(void)
 {
   Byte1 b;
@@ -54,11 +54,11 @@ void sub_08002E2C(u8 *o)
     p1 = 0;
     if (sub_080099B4(*((void **) (o + 0x1E8))) == 0)
     {
-      p0 = (s32) sub_08021300((u8 *) sub_08036DBC(0x1E4), (u8 *) 0x080DD26C, d[0], new_var, (Byte1){0}, 0);
+      p0 = (s32) initLevelObjectBase((u8 *) allocateObject(0x1E4), (u8 *) 0x080DD26C, d[0], new_var, (Byte1){0}, 0);
     }
     if (sub_080099B4(*((void **) (o + 0x1EC))) == 0)
     {
- do { p1 = (s32) sub_08021300((u8 *) sub_08036DBC(0x1E4), (u8 *) 0x080DD26C, d[1], (Byte1){0}, (Byte1){0}, 0); } while (0);
+ do { p1 = (s32) initLevelObjectBase((u8 *) allocateObject(0x1E4), (u8 *) 0x080DD26C, d[1], (Byte1){0}, (Byte1){0}, 0); } while (0);
     }
     if (p0 != 0)
     {

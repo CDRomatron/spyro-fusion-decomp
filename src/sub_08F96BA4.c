@@ -1,16 +1,16 @@
 /* identical to sub_0802D17C (matched), with its names changed by decompdecomp */
 typedef struct { s32 a, b; } Vec2i;
 typedef struct { s32 v[4]; } Vec4i;
-extern u8 D_02000F70[];
-void sub_0803BDF4(void *);
-void sub_080212D0(void *);
-void sub_080212B8(void *, void *);
-void sub_080212B0(void *, s32);
-void sub_08021298(void *, void *);
-void sub_08020F00(void *, void *);
+extern u8 gBaseObjectVtable[];
+void copyString(void *);
+void initTextWriter(void *);
+void setTextRect(void *, void *);
+void setTextFont(void *, s32);
+void setTextCursor(void *, void *);
+void drawWrappedText(void *, void *);
 
-void sub_0802D18C(u8 *o) {
-    sub_0803BDF4(o + 4);
+void setTextLabelText(u8 *o) {
+    copyString(o + 4);
 }
 
 void sub_08F96BA4(u8 *o, Vec2i *v) {
@@ -19,16 +19,16 @@ void sub_08F96BA4(u8 *o, Vec2i *v) {
 
 typedef struct { void *vt; u8 pad[0x24]; } Ctx;
 
-void sub_0802D1B0(u8 *o) {
+void drawTextLabel(u8 *o) {
     Ctx c;
     if (o[0x124] == 0) {
-        sub_080212D0(&c);
-        sub_080212B8(&c, o + 0x114);
-        sub_080212B0(&c, *(s32 *)(o + 0x10C));
-        sub_08021298(&c, o + 0x104);
-        sub_08020F00(&c, *(void **)(o + 0x110));
-        sub_08020F00(&c, o + 4);
-        c.vt = D_02000F70;
+        initTextWriter(&c);
+        setTextRect(&c, o + 0x114);
+        setTextFont(&c, *(s32 *)(o + 0x10C));
+        setTextCursor(&c, o + 0x104);
+        drawWrappedText(&c, *(void **)(o + 0x110));
+        drawWrappedText(&c, o + 4);
+        c.vt = gBaseObjectVtable;
     }
 }
 

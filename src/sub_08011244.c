@@ -24,7 +24,7 @@ s32 sub_08011214(u8 *p, s32 v)
 }
 
 typedef struct { s32 x, y; } Vec2i;
-void sub_080119D8(Vec2i *, s32, s32);
+void findNearestEntityInGroup(Vec2i *, s32, s32);
 static inline Vec2i ToTile(Vec2i *p)
 {
     Vec2i r;
@@ -35,5 +35,5 @@ static inline Vec2i ToTile(Vec2i *p)
 void sub_08011DF8(Vec2i *p, s32 a)
 {
     Vec2i v = ToTile(p);
-    sub_080119D8(&v, 0, a);
+    findNearestEntityInGroup(&v, 0, a);
 }

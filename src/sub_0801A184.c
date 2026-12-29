@@ -15,8 +15,8 @@ struct Loader2 {
     u8 pad2C[0xC];
     u8 unk38[1];
 };
-void sub_080368EC(void);
-void sub_0803B2F8(const void *, void *, u32);
+void waitForVBlank(void);
+void CpuSet(const void *, void *, u32);
 void sub_08000288(void);
 s32 sub_0801A1F8(struct Loader2 *);
 s32 sub_0801A1CC(struct Loader2 *);
@@ -24,7 +24,7 @@ void sub_08034044(void *);
 s32 sub_08034994(void *);
 extern void sub_0801A098(u8 *, u8);
 void sub_0801A194(struct Loader *);
-extern void sub_080346E4(u8 *, s32, s32, u8, u8);
+extern void setupJoyBusTransfer(u8 *, s32, s32, u8, u8);
 
 s32 sub_0801A184(struct Loader *l, s32 i)
 {
@@ -33,9 +33,9 @@ s32 sub_0801A184(struct Loader *l, s32 i)
 
 void sub_0801A194(struct Loader *l)
 {
-    sub_080368EC();
+    waitForVBlank();
     *(vu16 *)0x04000208 = 0;
-    sub_0803B2F8(l->src, (void *)0x02000000, ((l->size / 4) & 0x1FFFFF) | 0x04000000);
+    CpuSet(l->src, (void *)0x02000000, ((l->size / 4) & 0x1FFFFF) | 0x04000000);
     sub_08000288();
 }
 
@@ -62,6 +62,6 @@ void sub_0801A288(struct Loader2 *l)
 
 void sub_0801A2D4(struct Loader2 *l)
 {
-    sub_080346E4(l->unk38, l->unk4 + 0xC0, l->unk8 - 0xC0, 4, 1);
+    setupJoyBusTransfer(l->unk38, l->unk4 + 0xC0, l->unk8 - 0xC0, 4, 1);
     l->state = 3;
 }

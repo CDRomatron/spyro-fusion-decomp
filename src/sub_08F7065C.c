@@ -1,9 +1,9 @@
 typedef struct { s32 w0, w1, w2, w3, w4; } Glob;
 extern Glob D_03001D28;
 s32 sub_08F70148(void *);
-s32 sub_08F70164(void *, u32, s32);
-s32 sub_08F70478(void *, u32, s32, s32, s32 *, s32 *, s32);
-s32 sub_08F70294(void *, u32, s32, s32, s32 *, s32 *, s32);
+s32 drawSimpleSpriteFrame(void *, u32, s32);
+s32 drawDoubleAffineSpriteFrame(void *, u32, s32, s32, s32 *, s32 *, s32);
+s32 drawAffineSpriteFrame(void *, u32, s32, s32, s32 *, s32 *, s32);
 void sub_08F6D204(void *, s32, s32);
 
 void sub_08F7065C(u8 *arg0, u32 arg1, s32 *arg2, s32 *arg3, s32 arg4) {
@@ -18,11 +18,11 @@ void sub_08F7065C(u8 *arg0, u32 arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     v = sub_08F70148(arg0);
     x = *arg2;
     if (x == 0x100 && *arg3 == x && arg4 == 0) {
-        r = sub_08F70164(arg0, arg1, shift);
+        r = drawSimpleSpriteFrame(arg0, arg1, shift);
     } else if (x <= 0xFF || *arg3 <= 0xFF) {
-        r = sub_08F70478(arg0, arg1, shift, v, arg2, arg3, arg4);
+        r = drawDoubleAffineSpriteFrame(arg0, arg1, shift, v, arg2, arg3, arg4);
     } else {
-        r = sub_08F70294(arg0, arg1, shift, v, arg2, arg3, arg4);
+        r = drawAffineSpriteFrame(arg0, arg1, shift, v, arg2, arg3, arg4);
     }
     if (*(s32 *)(arg0 + 0x1C) == 1) r *= 2;
     cfg = &D_03001D28;

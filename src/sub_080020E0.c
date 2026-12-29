@@ -11,13 +11,13 @@ void sub_080020E0(void *o) {
     *((u8 *)o + 0xC) = (u8)r;
 }
 
-void sub_0802FB48(void);
+void updateLevelObject(void);
 typedef struct { u8 pad[0x15C]; u8 flags; } Obj;
 void sub_0800211C(Obj *o) {
     s32 m = 0x11;
     volatile u8 *p;
     u8 v;
-    sub_0802FB48();
+    updateLevelObject();
     p = &o->flags;
     v = *p;
     o->flags = -m & v;

@@ -20,7 +20,7 @@ typedef struct {
 extern u16 D_020090A4[];
 
 s32 sub_08034994(Obj *o);
-s32 sub_08034814(Obj *o);
+s32 processLinkTransferSendState(Obj *o);
 void sub_08034950(void);
 void sub_08034690(Obj *o);
 s32 sub_0803461C(Obj *o, u16 v);
@@ -62,7 +62,7 @@ again:
         }
     }
     if (o->f18 >= 0xE0) {
-        i = sub_08034814(o);
+        i = processLinkTransferSendState(o);
         if (i != 0) {
             return i;
         }

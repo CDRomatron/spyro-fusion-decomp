@@ -1,6 +1,6 @@
 extern s32 sub_0802B144(void *);
 extern void sub_0802FDA0(u8 *, s32, void *);
-extern void sub_0800DBAC(u8 *);
+extern void removeObject(u8 *);
 extern void *D_020070D4;
 
 struct A247 { u8 p[8]; void *p8; s32 c; };
@@ -60,5 +60,5 @@ void sub_080239AC(u8 *arg0) {
     s32 v2 = *(s32 *)(arg0 + 0x178);
     s32 s = (s32)r4[4] << 7;
     if (v1 > g->f8 || (v2 - s) > g->f4 || (v2 + s) < 0)
-        sub_0800DBAC(arg0);
+        removeObject(arg0);
 }

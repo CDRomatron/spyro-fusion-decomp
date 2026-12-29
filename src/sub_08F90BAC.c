@@ -4,7 +4,7 @@ typedef struct { s32 x, y; } V2;
 typedef struct { s32 f0; V2 pos; s32 pad0[46]; s32 c4; s32 pad1[2]; void *d0; V2 d; } O;
 typedef struct { s32 f0; V2 pos; s32 pad0[3]; s32 f18; } P;
 s32 sub_08F8DA58(void);
-s32 sub_08F9764C(void *);
+s32 mpGetString(void *);
 void sub_08F93920(void *);
 
 static inline V2 VSub(V2 a, V2 b) {
@@ -22,7 +22,7 @@ void sub_08F90BAC(O *o, P *p, s32 mode) {
     if (mode == 2) {
         if (o->c4 == sub_08F8DA58()) {
             S3 s = D_0200E94C;
-            s.c = sub_08F9764C((void *)0x0200E9E0);
+            s.c = mpGetString((void *)0x0200E9E0);
             sub_08F93920(&s);
         }
     }

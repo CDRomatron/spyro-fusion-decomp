@@ -10,8 +10,8 @@ extern void *D_02006FD8;
 extern s32 D_080D94A0;
 extern Copy3 D_080E8678;
 extern void *sub_08031A60(s32);
-extern void sub_080368CC(void *);
-extern void sub_08031C08(s32, void *);
+extern void addVBlankCallback(void *);
+extern void setInterruptHandler(s32, void *);
 extern void sub_08029D60(void);
 extern void sub_08029D54(void);
 
@@ -34,8 +34,8 @@ Obj *sub_080297AC(Obj *o) {
     o->x5B = 0;
     o->x5A = 0;
     o->x20 = 0;
-    sub_080368CC(sub_08029D60);
-    sub_08031C08(2, sub_08029D54);
+    addVBlankCallback(sub_08029D60);
+    setInterruptHandler(2, sub_08029D54);
     k = 0xD4;
     *(vu32 *)0x04000004 = (*(vu32 *)0x04000004 & 0xFFFF00FF) | (k << 6) | 0x20;
     ie = *(vu16 *)0x04000200;

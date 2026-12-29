@@ -1,4 +1,4 @@
-/* identical to sub_0802EEA8 (matched), with its names changed by decompdecomp */
+/* identical to setFirstFreeTile (matched), with its names changed by decompdecomp */
 typedef struct { u8 pad[8]; s32 a8; u8 pad2[4]; s32 a10; u8 pad3[0x604]; s32 a618; } O24;
 void sub_0802EF24(O24 *o) {
     o->a618 = 0;

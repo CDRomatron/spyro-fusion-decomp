@@ -17,7 +17,7 @@ void sub_0801BB38(u8 *p, s32 arg1) {
 
 extern u8 D_02003758[];
 extern s32 sub_08036DAC(s32);
-void *sub_0801B3BC(u8 *a, s32 n) {
+void *initObjectList(u8 *a, s32 n) {
     *(u32 *)a = (u32)D_02003758;
     *(s32 *)(a + 8) = n;
     *(s32 *)(a + 0xC) = 0;
@@ -38,9 +38,9 @@ void sub_0801B364(struct PtrList2 *a) {
     }
 }
 
-extern s32 sub_0800025C(s32, s32);
-void sub_0801B128(void *arg0, s32 arg1, s32 *arg2) {
-    s32 v = sub_0800025C(0xA8, *(s32 *)((u8 *)arg0 + 0x34));
+extern s32 divide(s32, s32);
+void getMysteryGameSlotPosition(void *arg0, s32 arg1, s32 *arg2) {
+    s32 v = divide(0xA8, *(s32 *)((u8 *)arg0 + 0x34));
     u32 t = v + 0x48;
     arg2[0] = (v * arg1 + ((s32)(t + (t >> 0x1F)) >> 1)) << 8;
     arg2[1] = 0x5E00;

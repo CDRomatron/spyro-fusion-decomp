@@ -4,7 +4,7 @@ extern void *sub_08036DAC(s32 size);
 extern void sub_08001F00(void *o);
 
 struct Holder { s32 pad; void *p; };
-void sub_08001F94(struct Holder *o, s32 flags)
+void destroyBitSet(struct Holder *o, s32 flags)
 {
     if (o->p)
         sub_08036DA4(o->p);
@@ -52,7 +52,7 @@ s32 sub_08001FD8(u8 *o, s32 n)
     return r6;
 }
 
-void sub_08001F4C(void *arg0, s32 arg1)
+void clearBit(void *arg0, s32 arg1)
 {
     s32 new_var3;
     int new_var;

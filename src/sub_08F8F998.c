@@ -1,17 +1,17 @@
 struct List998 { u8 pad[4]; void **items; u8 pad2[4]; s32 count; };
 struct Obj998 { u8 pad[0x34]; struct List998 a; u8 pad2[0x20]; struct List998 b; u8 pad3[0x90]; };
 extern u32 sub_08F903FC(u32);
-extern u32 sub_08F903AC(u32);
-extern u8 sub_08F9755C(void *, void *, s32);
+extern u32 mpGetObjectPlayerId(u32);
+extern u8 mpIsWithinDistance(void *, void *, s32);
 extern u32 sub_08F95DA0(void);
 extern void sub_08F95FFC(u32, u32, u32);
 extern void sub_08F90B80(u32);
 extern void sub_08F96D1C(u32, void *);
-extern u32 sub_08F954E8(u32, u32);
-extern void sub_08F954DC(u32, u32, u32);
+extern u32 mpGetPlayerScore(u32, u32);
+extern void mpSetPlayerScore(u32, u32, u32);
 
 static inline u8 Chk998(void *p, struct Obj998 *o, u32 h) {
-    return sub_08F9755C(p, (u8 *)o + (sub_08F903AC(h) * 8 + 0x100), 0x3200);
+    return mpIsWithinDistance(p, (u8 *)o + (mpGetObjectPlayerId(h) * 8 + 0x100), 0x3200);
 }
 
 void sub_08F8F998(struct Obj998 *o) {
@@ -40,9 +40,9 @@ void sub_08F8F998(struct Obj998 *o) {
                 if (j < (s32)b->count) goto loop2;
             }
             t = 0x03002158;
-            v1 = sub_08F903AC(h);
-            v2 = sub_08F903AC(h);
-            sub_08F954DC(t, v1, sub_08F954E8(t, v2) + 1);
+            v1 = mpGetObjectPlayerId(h);
+            v2 = mpGetObjectPlayerId(h);
+            mpSetPlayerScore(t, v1, mpGetPlayerScore(t, v2) + 1);
         }
         i++;
         if (i < a->count) goto loop;

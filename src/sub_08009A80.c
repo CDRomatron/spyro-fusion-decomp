@@ -1,5 +1,5 @@
-extern void sub_0802FC68(void *);
-extern u8 sub_0800DC50(void *);
+extern void drawLevelObject(void *);
+extern u8 handleDefaultMessage(void *);
 extern void memset(void *, s32, s32);
 extern void memcpy(void *, void *, s32);
 extern void sub_08036DA4(s32);
@@ -13,7 +13,7 @@ extern u8 D_08291D5C[];
 
 void sub_080099DC(u8 *arg0) {
     if (arg0[0x1DD] != 0) {
-        sub_0802FC68(arg0);
+        drawLevelObject(arg0);
     }
 }
 
@@ -21,7 +21,7 @@ u8 sub_080099C0(void *arg0, s32 *arg1) {
     if (arg1[1] == 0x27) {
         return 1;
     }
-    return sub_0800DC50(arg0);
+    return handleDefaultMessage(arg0);
 }
 
 struct Init9944 {

@@ -10,7 +10,7 @@ void sub_0803B37C(void) {
     }
 }
 
-void sub_0801B5F8(void *);
+void sendGameMessage(void *);
 s32 sub_08036540(void);
 void sub_080056E8(u8 *arg0) {
     s32 *p = (s32 *)(arg0 + 0x284);
@@ -18,9 +18,9 @@ void sub_080056E8(u8 *arg0) {
     *p = v;
     if (v == 0) {
         if ((sub_08036540() << 24) != 0)
-            sub_0801B5F8((void *)0x0805DD78);
+            sendGameMessage((void *)0x0805DD78);
         else
-            sub_0801B5F8((void *)0x0805DC1C);
+            sendGameMessage((void *)0x0805DC1C);
     }
 }
 

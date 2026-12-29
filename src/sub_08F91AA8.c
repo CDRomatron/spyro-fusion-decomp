@@ -40,7 +40,7 @@ typedef struct {
     s16 v38;
 } Obj162D8;
 
-Obj162D8 *sub_080162D8(Obj162D8 *o) {
+Obj162D8 *initSpriteAnimation(Obj162D8 *o) {
     sub_0802B1F0(o);
     o->p30 = D_02002C88;
     o->v34 = 0;

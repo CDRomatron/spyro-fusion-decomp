@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u16 sub_0803B0F4(u16, u16 *, u8);                /* extern */
+extern u16 writeEepromBlock(u16, u16 *, u8);                /* extern */
 
 u16 sub_0803B0E0(u16 arg0, M2C_UNK arg1) {
-    return sub_0803B0F4(arg0, arg1, 1);
+    return writeEepromBlock(arg0, arg1, 1);
 }

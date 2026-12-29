@@ -9,7 +9,7 @@ void sub_08000F90(void);
 u8 sub_0800A858(s32);
 void *sub_08019198(void *, s32);
 s32 sub_080299C4(void);
-s32 sub_08029C8C(void);
+s32 getSoundPlayer(void);
 s32 sub_08029C98(void);
 extern u8 D_02006D18[];
 
@@ -21,9 +21,9 @@ s32 sub_08018F98(void) {
 
     r5 = *(s32 *)0x080D94A0;
     if ((u8)sub_08029C98() != 0) {
-        sub_08029C8C();
+        getSoundPlayer();
         r5 = sub_080299C4();
-        sub_08029C8C();
+        getSoundPlayer();
         sub_08029BE0();
     }
     sub_08000B4C();
@@ -40,7 +40,7 @@ s32 sub_08018F98(void) {
     base = (s32)D_02006D18;
     r4 = sub_0800A858(base + 0xC);
     if ((u8)sub_08029C98() != 0) {
-        sub_08029904(sub_08029C8C(), r5);
+        sub_08029904(getSoundPlayer(), r5);
     }
     sub_08000B28();
     sub_08000CD4();

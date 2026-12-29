@@ -12,12 +12,12 @@ struct Heap319
 };
 extern u8 *D_030010BC;
 void *sub_08F6B314(s32 size);
-extern u8 D_03002368[];
+extern u8 gMpMatchState[];
 s32 sub_08F6EBC0(s32);
 s32 sub_08F6DF5C(void *arg0)
 {
   short new_var;
-  s32 v = sub_08F6EBC0((s32) D_03002368);
+  s32 v = sub_08F6EBC0((s32) gMpMatchState);
   new_var = 4;
   if (v > 9)
   {

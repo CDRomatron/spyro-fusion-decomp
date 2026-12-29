@@ -1,0 +1,6 @@
+# Your copy of the game, and what build.py makes or downloads
+baserom*
+*.gba
+/build/
+/tools/
+__pycache__/

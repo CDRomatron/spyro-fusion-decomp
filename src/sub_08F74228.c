@@ -2,7 +2,7 @@ void sub_08F78DB8(void);
 void sub_08F76140(void *);
 extern u8 D_03000EAC[];
 
-void *sub_08F74248(void *arg0, s32 arg1, void *arg2) {
+void *initMpSprite(void *arg0, s32 arg1, void *arg2) {
     s32 r0, r1;
     sub_08F78DB8();
     *(u32 *)arg0 = 0x03000EEC;

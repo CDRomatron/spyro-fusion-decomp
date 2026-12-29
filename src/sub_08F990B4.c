@@ -18,17 +18,17 @@ typedef struct {
     u8 pad18[0x70];
     u8 map[1];
 } Gax;
-extern Gax *D_03002EFC;
+extern Gax *gMpGaxState;
 
 u32 sub_08F990B4(u32 arg) {
     u32 best = 0;
     s32 min = 0x7FFFFFFF;
     if (arg <= 0xFF) {
         u32 i = 0;
-        u32 n = D_03002EFC->numVoices;
+        u32 n = gMpGaxState->numVoices;
         Voice *v;
         if (i < n) {
-            v = D_03002EFC->voices;
+            v = gMpGaxState->voices;
             do {
                 if (v->prio <= min) {
                     best = i;
@@ -38,15 +38,15 @@ u32 sub_08F990B4(u32 arg) {
                 i++;
             } while (i < n);
         }
-        D_03002EFC->voices[best].f4B = 8;
-        D_03002EFC->voices[best].f49 = 0;
-        D_03002EFC->voices[best].f4A = 0;
-        D_03002EFC->voices[best].f4C = arg;
-        D_03002EFC->voices[best].prio = 0;
-        D_03002EFC->voices[best].f48 = 0xFF;
-        D_03002EFC->map[best] = arg;
+        gMpGaxState->voices[best].f4B = 8;
+        gMpGaxState->voices[best].f49 = 0;
+        gMpGaxState->voices[best].f4A = 0;
+        gMpGaxState->voices[best].f4C = arg;
+        gMpGaxState->voices[best].prio = 0;
+        gMpGaxState->voices[best].f48 = 0xFF;
+        gMpGaxState->map[best] = arg;
     } else {
-        Gax *g = D_03002EFC;
+        Gax *g = gMpGaxState;
         if (g->hdr->flags & 0x40) {
             Ext *e = g->ext;
             e->a = arg - 0x100;

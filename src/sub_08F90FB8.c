@@ -1,9 +1,9 @@
 typedef struct { s32 x; s32 y; } V2;
 typedef struct { u8 pad[0xC]; V2 v; } Obj;
 u16 sub_08F8F254(s32);
-s32 sub_08F8F268(s32, u16);
+s32 mpDivide(s32, u16);
 static inline s32 Damp(s32 v) {
-    s32 t = sub_08F8F268(-v, 0x3C);
+    s32 t = mpDivide(-v, 0x3C);
     s32 r;
     if (v != 0) { r = t - 1; if (v < 0) r = t + 1; } else r = t;
     return r;
@@ -31,7 +31,7 @@ void sub_08F90FB8(Obj *o, u8 *keys) {
     len = x * x + y * y;
     if (len > 0x40000) {
         u16 s = sub_08F8F254(len);
-        k2 = (sub_08F8F268(0x10000, s) << 9) >> 8;
+        k2 = (mpDivide(0x10000, s) << 9) >> 8;
         o->v.x = (o->v.x * k2) >> 8;
         o->v.y = (k2 * o->v.y) >> 8;
     }

@@ -1,4 +1,4 @@
-extern s32 sub_0800025C(s32, s32);
+extern s32 divide(s32, s32);
 extern s32 sub_080366E8(s32, s32);
 
 s32 sub_0802F3D4(void **arg0, s32 *arg1) {
@@ -32,7 +32,7 @@ s32 sub_0802F570(s32 **arg0) {
     s32 dx = p[2] - p[0];
     if (dy == 0)
         return 0;
-    return sub_0800025C(dx << 8, dy);
+    return divide(dx << 8, dy);
 }
 
 s32 sub_0802F594(s32 **arg0) {
@@ -41,5 +41,5 @@ s32 sub_0802F594(s32 **arg0) {
     s32 dx = p[2] - p[0];
     if (dx == 0)
         return 0;
-    return sub_0800025C(dy << 8, dx);
+    return divide(dy << 8, dx);
 }

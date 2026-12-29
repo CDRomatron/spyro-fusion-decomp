@@ -1,6 +1,6 @@
 typedef struct SpyroArr { s32 unk0; void **unk4; s32 unk8; s32 unkC; } SpyroArr;
-void *sub_0800E40C(SpyroArr *arg0, s32 arg1);
-s32 sub_08011E44(u32 id);
+void *getObjectListItem(SpyroArr *arg0, s32 arg1);
+s32 getObjectsOfType(u32 id);
 
 static inline s32 GetId044A0(u8 *o) { return *(s32 *)(o + 0x1E0); }
 
@@ -17,7 +17,7 @@ next:
 test:
     if (i > 0xF)
         goto end;
-    p = sub_0800E40C((SpyroArr *)sub_08011E44(5), i);
+    p = getObjectListItem((SpyroArr *)getObjectsOfType(5), i);
     {
         s32 a = GetId044A0(p);
         if (a != GetId044A0(arg0))

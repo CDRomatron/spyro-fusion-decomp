@@ -11,7 +11,7 @@ void sub_08001CC0(u8 *arg0, s32 arg1, s32 arg2) {
     *q = arg2;
 }
 
-void sub_080181E0(s32 x);
+void sendLinkCommand(s32 x);
 
 void sub_08001D04(u8 *arg0) {
     s32 *o = (s32 *)arg0;
@@ -19,13 +19,13 @@ void sub_08001D04(u8 *arg0) {
     s32 x;
     s32 y;
 
-    sub_080181E0(d[0x16]);
+    sendLinkCommand(d[0x16]);
     x = (s16)(d[0x10] | (d[0x11] << 8));
     o[1] = x;
     y = (s16)(d[0x12] | (d[0x13] << 8));
     o[2] = y;
-    sub_080181E0(x & 0x1FFF);
-    sub_080181E0(o[2] & 0x1FFF);
+    sendLinkCommand(x & 0x1FFF);
+    sendLinkCommand(o[2] & 0x1FFF);
     o[3] = 0;
     o[7] = -1;
     o[4] = 0;

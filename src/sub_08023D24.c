@@ -59,23 +59,23 @@ typedef struct Obj {
     u8 b2E4;
 } Obj;
 
-void sub_0800032C(void *, void *);
+void setInterpPosition(void *, void *);
 void sub_08000344(void *, s32, s32, s32);
 void sub_08006EC4(s32, s32, s32);
 void sub_08006EDC(s32, s32, s32);
-u8 sub_08007348(s32, s32);
+u8 hasCard(s32, s32);
 u8 sub_0800D8EC(void *);
 u8 sub_0800D90C(void *);
 u8 sub_0800D92C(void *);
-u8 sub_0800D94C(void *);
-void sub_0800DBAC(void *);
+u8 isOnGround(void *);
+void removeObject(void *);
 void sub_0800DCFC(void *, s32);
 Obj *sub_08011DF8(void *, s32);
-s32 sub_08014BC0(void);
-s32 sub_08014E08(void);
-s32 sub_08014E0C(void);
-s32 sub_08014F20(void);
-void sub_0801B5F8(Msg *);
+s32 getCardCollection(void);
+s32 getCurrentLevelIndex(void);
+s32 getCurrentWorld(void);
+s32 getGameProgress(void);
+void sendGameMessage(Msg *);
 void sub_0801B634(void *);
 void sub_0801B668(void *);
 void sub_0801B6D8(void *, s32);
@@ -84,13 +84,13 @@ void sub_080239F4(void *, s32, s32);
 void sub_08024828(void *, s32);
 void sub_08024964(void *, s32);
 void sub_08024A38(void *, s32);
-void sub_08029B0C(s32, s32, s32);
-s32 sub_08029C8C(void);
-void sub_0802B00C(Anim *, s32);
-void sub_0802B0DC(Anim *, s32, s32);
-void sub_0802B1B0(Anim *, s32);
+void playSound(s32, s32, s32);
+s32 getSoundPlayer(void);
+void setSpriteAnimationMode(Anim *, s32);
+void playSpriteAnimation(Anim *, s32, s32);
+void setSpriteFrame(Anim *, s32);
 void sub_0802B1D4(Anim *, s32);
-s32 sub_08031578(s32);
+s32 getMessageById(s32);
 void sub_0803BC14(void *, void *, s32);
 void sub_0803BCFC(void *, s32, s32);
 
@@ -128,7 +128,7 @@ static inline void SendPair(Obj *o, s32 *a)
     m24.arg = o->f164;
     CopyMsg(&m0, s);
     CopyMsg(r, &m0);
-    sub_0801B5F8(r);
+    sendGameMessage(r);
 }
 
 static inline void SendFive(Obj *o)
@@ -139,11 +139,11 @@ static inline void SendFive(Obj *o)
     Msg *t;
     ClearMsg(s);
     ((s32 *)&m30)[1] = 5;
-    m30.arg = sub_08031578(o->f164);
+    m30.arg = getMessageById(o->f164);
     t = &m24;
     CopyMsg(t, s);
     CopyMsg(r, t);
-    sub_0801B5F8(r);
+    sendGameMessage(r);
 }
 
 #define OUT (*(s32 **)m->arg)
@@ -190,12 +190,12 @@ void sub_08023D24(Obj *o, Msg *m)
         break;
     case 0x15: {
         void *v = (void *)m->arg;
-        sub_0800032C(o->mover, v);
+        setInterpPosition(o->mover, v);
         break;
     }
     case 0x16: {
         void *v = (void *)m->arg;
-        sub_0800032C(&o->mover->c, v);
+        setInterpPosition(&o->mover->c, v);
         break;
     }
     case 0x26:
@@ -203,21 +203,21 @@ void sub_08023D24(Obj *o, Msg *m)
         break;
     case 0x27:
         if (o->f2B4)
-            sub_0802B0DC(o->anim, o->f2B4, 0);
+            playSpriteAnimation(o->anim, o->f2B4, 0);
         break;
     case 0x28:
         if (o->f2B8 && o->b10)
-            sub_08029B0C(sub_08029C8C(), o->f2B8, 0x100);
+            playSound(getSoundPlayer(), o->f2B8, 0x100);
         break;
     case 0x29:
         if (o->f2BC)
-            sub_0802B0DC(o->anim, o->f2BC, 0);
+            playSpriteAnimation(o->anim, o->f2BC, 0);
         break;
     case 0x35:
         sub_08024828(o, m->arg);
         break;
     case 0x2A:
-        sub_0800032C(o->mover, &o->v2C0);
+        setInterpPosition(o->mover, &o->v2C0);
         break;
     case 0x2B:
         sub_08000344(o->mover, o->v2C0.x, o->v2C0.y, -o->v2C0.z);
@@ -250,21 +250,21 @@ void sub_08023D24(Obj *o, Msg *m)
         break;
     case 5:
         if (m->arg == 0)
-            sub_0802B00C(o->anim, 0);
+            setSpriteAnimationMode(o->anim, 0);
         else
-            sub_0802B0DC(o->anim, m->arg, 0);
+            playSpriteAnimation(o->anim, m->arg, 0);
         break;
     case 6:
         if (m->arg == 0)
-            sub_0802B00C(o->anim, 1);
+            setSpriteAnimationMode(o->anim, 1);
         else
-            sub_0802B0DC(o->anim, m->arg, 1);
+            playSpriteAnimation(o->anim, m->arg, 1);
         break;
     case 7:
         if (m->arg == 0)
-            sub_0802B00C(o->anim, 2);
+            setSpriteAnimationMode(o->anim, 2);
         else
-            sub_0802B0DC(o->anim, m->arg, 2);
+            playSpriteAnimation(o->anim, m->arg, 2);
         break;
     case 0xA:
         o->f2AC = m->arg;
@@ -296,7 +296,7 @@ void sub_08023D24(Obj *o, Msg *m)
         o->d1 = m->arg != 0;
         break;
     case 0xC:
-        sub_0800DBAC(o);
+        removeObject(o);
         break;
     case 0xD: {
         Pair *p = (Pair *)m->arg;
@@ -387,10 +387,10 @@ void sub_08023D24(Obj *o, Msg *m)
                 sub_0801B6E8(o->child, m->arg);
             } else {
                 s32 stage = (*(Anim **)((s32)o + off))->stage;
-                sub_0802B0DC(*(Anim **)((s32)o + off), (s32)(*(Anim **)((s32)o + off))->data, 0);
-                sub_0802B1B0(*(Anim **)((s32)o + off), stage);
-                sub_0802B0DC(*(Anim **)((s32)o->child + off), (s32)(*(Anim **)((s32)o->child + off))->data, 0);
-                sub_0802B1B0(*(Anim **)((s32)o->child + off), stage);
+                playSpriteAnimation(*(Anim **)((s32)o + off), (s32)(*(Anim **)((s32)o + off))->data, 0);
+                setSpriteFrame(*(Anim **)((s32)o + off), stage);
+                playSpriteAnimation(*(Anim **)((s32)o->child + off), (s32)(*(Anim **)((s32)o->child + off))->data, 0);
+                setSpriteFrame(*(Anim **)((s32)o->child + off), stage);
             }
         }
         break;
@@ -437,7 +437,7 @@ void sub_08023D24(Obj *o, Msg *m)
         break;
     case 0x3F: {
         s32 *out = OUT;
-        *out = sub_0800D94C(o);
+        *out = isOnGround(o);
         break;
     }
     case 0x40: {
@@ -530,23 +530,23 @@ void sub_08023D24(Obj *o, Msg *m)
     }
     case 0x4E: {
         s32 v;
-        sub_08014F20();
-        v = sub_08014E08();
+        getGameProgress();
+        v = getCurrentLevelIndex();
         *OUT = v;
         break;
     }
     case 0x4F: {
         s32 v;
-        sub_08014F20();
-        v = sub_08014E0C();
+        getGameProgress();
+        v = getCurrentWorld();
         *OUT = v;
         break;
     }
     case 0x50: {
         s32 a = ((s32 *)m->arg)[1];
         s32 v;
-        sub_08014F20();
-        v = sub_08007348(sub_08014BC0(), a);
+        getGameProgress();
+        v = hasCard(getCardCollection(), a);
         *OUT = v;
         break;
     }

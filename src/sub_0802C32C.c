@@ -1,10 +1,10 @@
 typedef struct { u8 b; } __attribute__((packed)) Byte1;
 typedef struct { s32 x, y; } Vec2i;
-void *sub_08036DBC(s32 a);
-void *sub_08021300(void *a, void *d, Vec2i pos, Byte1 e, Byte1 f, void *g);
+void *allocateObject(s32 a);
+void *initLevelObjectBase(void *a, void *d, Vec2i pos, Byte1 e, Byte1 f, void *g);
 void sub_08012028(void *o, s32 v);
-s32 sub_08029C8C(void);
-void sub_08029B0C(s32 a, void *b, s32 c);
+s32 getSoundPlayer(void);
+void playSound(s32 a, void *b, s32 c);
 extern u8 D_080DD164[];
 extern u8 D_080E8900[];
 extern u8 D_080E890C[];
@@ -20,9 +20,9 @@ void sub_0802C32C(u8 *o) {
     pos.x += 0x1400;
     r = 0;
     z.b = r;
-    r = (s32)sub_08021300(sub_08036DBC(0x1E4), D_080DD164, pos, z, z, D_080E890C);
+    r = (s32)initLevelObjectBase(allocateObject(0x1E4), D_080DD164, pos, z, z, D_080E890C);
     if (r != 0) {
-        sub_08029B0C(sub_08029C8C(), D_080E8900, 0x100);
+        playSound(getSoundPlayer(), D_080E8900, 0x100);
         sub_08012028((void *)r, 2);
     }
     i = 0;

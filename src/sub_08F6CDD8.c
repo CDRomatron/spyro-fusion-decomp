@@ -33,7 +33,7 @@ void sub_08F6D2C0(O6C *o, s32 v) {
     sub_08F76158(&z, o->a14 + o->a8 * 4, ((o->aC - o->a8) & 0x1FFFFF) | 0x05000000);
 }
 
-extern s32 *D_03001608[4];
+extern s32 *gMultibootLinkReceiveQueues[4];
 extern void sub_08F6CD78(void);
 extern void sub_08F76150(void);
 extern void sub_08F76140(s32 *);
@@ -41,12 +41,12 @@ void sub_08F6CDD8(void) {
     s32 i;
     sub_08F6CD78();
     for (i = 0; i < 4; i++) {
-        s32 *p = D_03001608[i];
+        s32 *p = gMultibootLinkReceiveQueues[i];
         if (p != NULL) {
             if (*p != 0) sub_08F76150();
             sub_08F76140(p);
         }
-        D_03001608[i] = NULL;
+        gMultibootLinkReceiveQueues[i] = NULL;
     }
 }
 

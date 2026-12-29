@@ -28,7 +28,7 @@ s32 sub_08F6D840(s32 a) { return a + 0x34; }
 
 extern void D_08F973AC(s32);
 extern void sub_08F97294(void);
-void sub_08F8F57C(s32 unused, s32 h) {
+void mpLetterboxBackground(s32 unused, s32 h) {
     vu16 *p;
     u32 v;
     u16 a, b;
@@ -55,7 +55,7 @@ void sub_08F8F57C(s32 unused, s32 h) {
 
 struct S62C_Obj { u32 a, b, c, d; };
 extern void sub_08F9ADFC(void);
-struct S62C_Obj *sub_08F8F62C(struct S62C_Obj *o, s32 p1, s32 p2, s32 p3) {
+struct S62C_Obj *mpInitCamera(struct S62C_Obj *o, s32 p1, s32 p2, s32 p3) {
     sub_08F9ADFC();
     o->a = 0x030007DC;
     o->b = p1;

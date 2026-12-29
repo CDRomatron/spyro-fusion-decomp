@@ -1,7 +1,7 @@
 typedef struct { s32 x, y, w, h; } Rect;
 typedef struct { s32 x, y; } Vec2;
 
-void sub_080037A4(Rect *out, Rect *in) {
+void getRectCenter(Rect *out, Rect *in) {
     out->x = in->x + in->w / 2;
     out->y = in->y + in->h / 2;
 }

@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_08016A44(s32, s32);                     /* extern */
-s32 sub_08036DBC(s32);                              /* extern */
+s32 allocateObject(s32);                              /* extern */
 
 s32 sub_08016A54(s32 arg0) {
     s32 temp_r0;
 
-    temp_r0 = sub_08036DBC(0x80);
+    temp_r0 = allocateObject(0x80);
     sub_08016A44(arg0, temp_r0);
     return temp_r0;
 }

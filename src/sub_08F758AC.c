@@ -22,8 +22,8 @@ void sub_08020C18(u8 *o) {
 }
 
 extern void sub_0802B3F4(void *);
-extern void sub_0802FC68(void *);
-extern s32 sub_0801D3AC(void *);
+extern void drawLevelObject(void *);
+extern s32 getPlayerHealth(void *);
 void sub_08020BBC(u8 *o) {
     u8 *p;
     void **vt;
@@ -31,17 +31,17 @@ void sub_08020BBC(u8 *o) {
     p = *(u8 **)(o + 0x258);
     vt = *(void **)p;
     sub_08000278(p + *(s16 *)((u8 *)vt + 0x18), *(s32 *)((u8 *)vt + 0x1C));
-    if (sub_0801D3AC(o) > 1) {
+    if (getPlayerHealth(o) > 1) {
         p = *(u8 **)(o + 0x25C);
         vt = *(void **)p;
         sub_08000278(p + *(s16 *)((u8 *)vt + 0x18), *(s32 *)((u8 *)vt + 0x1C));
     }
-    sub_0802FC68(o);
+    drawLevelObject(o);
 }
 
-extern void sub_08029B0C(s32, s32, s32);
-extern u8 sub_0801D0CC(void *);
-extern s32 sub_08029C8C(void);
+extern void playSound(s32, s32, s32);
+extern u8 handlePlayerMessage(void *);
+extern s32 getSoundPlayer(void);
 extern u8 D_080E88AC[];
 u8 sub_08020B78(u8 *o, u8 *p) {
     u8 r = 0;
@@ -49,10 +49,10 @@ u8 sub_08020B78(u8 *o, u8 *p) {
         if (o[0x291] == 0) {
             o[0x291] = 1;
             r = 1;
-            sub_08029B0C(sub_08029C8C(), (s32)&D_080E88AC, 0x100);
+            playSound(getSoundPlayer(), (s32)&D_080E88AC, 0x100);
         }
     } else {
-        r = sub_0801D0CC(o);
+        r = handlePlayerMessage(o);
     }
     return r;
 }

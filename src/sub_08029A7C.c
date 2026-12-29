@@ -2,7 +2,7 @@ void sub_08038588(s32);
 void sub_08038B1C(s32);
 
 struct A29AAC { s32 kind; u8 pad[0xC]; s32 a10; s32 a14; };
-void sub_08029AAC(struct A29AAC *o, s32 v) {
+void setMusicVolume(struct A29AAC *o, s32 v) {
     s32 c;
     o->a14 = v;
     o->a10 = v;

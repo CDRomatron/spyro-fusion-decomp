@@ -5,12 +5,12 @@ void sub_0800C000(s32 *a, s32 b) {
 }
 
 void sub_0800BB88(u8 *o);
-void sub_0801B494(u8 *o);
+void updateChildObjects(u8 *o);
 void sub_0800BC48(u8 *o) {
     s32 t = *(s32 *)(o + 0x30);
     if (t > 0) *(s32 *)(o + 0x30) = t - 1;
     sub_0800BB88(o);
-    sub_0801B494(o);
+    updateChildObjects(o);
 }
 
 s32 sub_0800BC18(u8 *o) {

@@ -1,4 +1,4 @@
-/* identical to sub_08017C2C (matched), with its names changed by decompdecomp */
+/* identical to updateLink (matched), with its names changed by decompdecomp */
 struct Sub14 { u8 b[0x14]; };
 struct Chan { u16 *buf; s32 rd; s32 wr; s32 count; s32 cap; struct Sub14 sub; s16 unk28; u16 crc; s16 unk2C; u8 active; };
 struct List { s32 *data; s32 rd; s32 wr; s32 count; s32 cap; };

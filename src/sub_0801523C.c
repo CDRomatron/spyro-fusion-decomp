@@ -1,16 +1,16 @@
-void sub_0801B5D0(void);
+void initScreen(void);
 void sub_0801B668(void *);
-s32 sub_08036DBC(s32);
-s32 sub_080162D8(s32, s32);
-void *sub_0802B460(s32, s32, s32);
-s32 sub_0802D26C(s32, s32, s32, s32);
+s32 allocateObject(s32);
+s32 initSpriteAnimation(s32, s32);
+void *initSprite(s32, s32, s32);
+s32 initTextLabel(s32, s32, s32, s32);
 void sub_0802D198(s32, s32);
-s32 sub_08032E98(s32);
-void sub_0802B00C(s32, s32);
+s32 getLocalizedString(s32);
+void setSpriteAnimationMode(s32, s32);
 
 s32 sub_0801523C(u8 *arg0) {
     s32 t5;
-    sub_0801B5D0();
+    initScreen();
     *(s32 *)(arg0 + 0x00) = 0x02002C58;
     *(s32 *)(arg0 + 0x20) = 0;
     *(s32 *)(arg0 + 0x24) = 0;
@@ -33,13 +33,13 @@ s32 sub_0801523C(u8 *arg0) {
     *(s32 *)(arg0 + 0x74) = 0;
     *(s32 *)(arg0 + 0x78) = 0;
     sub_0801B668(arg0);
-    t5 = sub_08036DBC(0x28);
-    *(void **)(arg0 + 0x18) = sub_0802B460(t5, sub_080162D8(sub_08036DBC(0x3C), *(s32 *)0x0805DE24), 0x0805DDDC);
-    t5 = sub_08036DBC(0x28);
-    *(void **)(arg0 + 0x1C) = sub_0802B460(t5, sub_080162D8(sub_08036DBC(0x3C), *(s32 *)0x0805DE34), 0x0805DDE4);
-    t5 = sub_08036DBC(0x128);
-    *(s32 *)(arg0 + 0x28) = sub_0802D26C(t5, sub_08032E98(0x080D265C), 0x0805DDEC, 0x0200716C);
+    t5 = allocateObject(0x28);
+    *(void **)(arg0 + 0x18) = initSprite(t5, initSpriteAnimation(allocateObject(0x3C), *(s32 *)0x0805DE24), 0x0805DDDC);
+    t5 = allocateObject(0x28);
+    *(void **)(arg0 + 0x1C) = initSprite(t5, initSpriteAnimation(allocateObject(0x3C), *(s32 *)0x0805DE34), 0x0805DDE4);
+    t5 = allocateObject(0x128);
+    *(s32 *)(arg0 + 0x28) = initTextLabel(t5, getLocalizedString(0x080D265C), 0x0805DDEC, 0x0200716C);
     sub_0802D198(*(s32 *)(arg0 + 0x28), 0x0805DDC8);
-    sub_0802B00C(*(s32 *)(*(s32 *)(arg0 + 0x18) + 0x20), 2);
+    setSpriteAnimationMode(*(s32 *)(*(s32 *)(arg0 + 0x18) + 0x20), 2);
     return arg0;
 }

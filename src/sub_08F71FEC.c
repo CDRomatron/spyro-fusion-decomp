@@ -6,7 +6,7 @@ typedef struct { u8 pad[4]; List *list; s32 *remaining; u8 pad2[8]; s32 timer; }
 
 void sub_08F7151C(List *, s32);
 void sub_08F71DA0(Self *);
-s32 sub_08F74D00(Thing *);
+s32 mpGetObjectType(Thing *);
 
 void sub_08F71FEC(Self *self) {
     s32 *rem = self->remaining;
@@ -30,7 +30,7 @@ void sub_08F71FEC(Self *self) {
     if (i < self->list->count) {
         do {
             Thing *t = self->list->items[i];
-            s32 r = sub_08F74D00(t);
+            s32 r = mpGetObjectType(t);
             l = self->list;
             if (r == 4) {
                 sub_08F7151C(l, i);

@@ -14,8 +14,8 @@ extern Rect *D_02000EDC;
 extern Rect *D_02000ED8;
 extern u8 D_020063A0[];
 void sub_08036DB4(Rect *);
-void *sub_08036DBC(s32);
-void sub_0803530C(void *, s32, s32, s32, s32, s32, s32, s32);
+void *allocateObject(s32);
+void initLevelIconObject(void *, s32, s32, s32, s32, s32, s32, s32);
 
 struct Obj310A4 {
     void *vt;
@@ -31,7 +31,7 @@ struct Obj310A4 {
 
 struct Obj310A4 *sub_080310A4(struct Obj310A4 *o, s32 a, s32 b, s32 c, s32 e)
 {
-    sub_0803530C(o, a, b, c, 0x17, e, 0, -1);
+    initLevelIconObject(o, a, b, c, 0x17, e, 0, -1);
     o->vt = D_020063A0;
     o->f1A4 = 0x17;
     o->f1 = 0;
@@ -44,13 +44,13 @@ void sub_080310F8(void)
 {
     Rect *r;
 
-    r = sub_08036DBC(0x10);
+    r = allocateObject(0x10);
     r->x = 0;
     r->y = 0;
     r->w = 0xF000;
     r->h = 0xA000;
     D_02000EDC = r;
-    r = sub_08036DBC(0x10);
+    r = allocateObject(0x10);
     r->x = 0;
     r->y = 0;
     r->w = 0x2D000;

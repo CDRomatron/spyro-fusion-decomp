@@ -1,6 +1,6 @@
 extern u8 *D_02006FD0;
 extern s32 D_02006FD4;
-void sub_0802919C(void);
+void sortObjectEntriesByKey(void);
 void sub_08029300(void);
 struct S150 { u32 unk0; u32 unk4; u8 unk8; };
 void sub_08029150(void) {
@@ -28,6 +28,6 @@ void sub_08029150(void) {
     n++;
     if (n < *cnt) goto loop;
     end:
-    sub_0802919C();
+    sortObjectEntriesByKey();
     sub_08029300();
 }

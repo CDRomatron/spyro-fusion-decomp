@@ -1,5 +1,5 @@
 extern u32 D_02003550;
-void sub_08031650(s32);
+void disableBg(s32);
 void sub_08036DA4(void);
 void sub_08036DB4(void *);
 void sub_0800027C(void *, s32, s32);
@@ -11,7 +11,7 @@ void sub_08018E14(void *arg0, s32 arg1) {
     void *temp_r2_2;
 
     *(s32 *)((u8 *)arg0 + 0x68) = (s32)&D_02003550;
-    sub_08031650(*(s32 *)((u8 *)arg0 + 0x64));
+    disableBg(*(s32 *)((u8 *)arg0 + 0x64));
     temp_r2 = *(void **)((u8 *)arg0 + 0x30);
     if (temp_r2 != NULL) {
         temp_r1 = *(void **)((u8 *)temp_r2 + 0xC);

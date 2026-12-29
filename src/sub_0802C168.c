@@ -1,5 +1,5 @@
 typedef struct { s32 a, b, c, d; } Box;
-extern s32 sub_0800D624(void *o, Box b, s32 e);
+extern s32 checkRectCollisionLines(void *o, Box b, s32 e);
 extern void memcpy(void *dst, const void *src, u32 n);
 s32 sub_0802C168(u8 *o) {
     Box v[2];
@@ -16,5 +16,5 @@ s32 sub_0802C168(u8 *o) {
     v[0].b = y - 0x100;
     v[0].c = 0x100;
     memcpy(&v[1], &v[0], sizeof(Box));
-    return sub_0800D624(o, v[1], 5) ^ 1;
+    return checkRectCollisionLines(o, v[1], 5) ^ 1;
 }

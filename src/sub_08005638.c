@@ -1,6 +1,6 @@
 typedef struct { s16 off; s16 pad; s32 fn; } VEntry;
 u32 sub_08000278(u8 *a, s32 fn);
-u8 *sub_0801E6C8(u8 *);
+u8 *getPlayerControlState(u8 *);
 
 static inline u32 VCall(u8 *o, s32 off)
 {
@@ -28,7 +28,7 @@ void sub_08005638(u8 *o)
     t = VCall(o, 0xC8) >> 5;
     if ((t & (mask = 1)) || ((VCall(o, 0xC8) >> 4) & mask)) {
         VCall(o, 0x128);
-    } else if ((sub_0801E6C8(o)[8] >> 1) & mask) {
+    } else if ((getPlayerControlState(o)[8] >> 1) & mask) {
         VCall(o, 0x160);
     }
 }

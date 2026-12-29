@@ -18,12 +18,12 @@ M2C_UNK sub_0800BFC0(void *);                       /* extern */
 s32 sub_0800D8EC(void *);                           /* extern */
 s32 sub_0800D90C(void *);                           /* extern */
 extern u8 sub_0800D92C(u8 *);                           /* extern */
-s32 sub_0800D94C(void *);                           /* extern */
-M2C_UNK sub_0800DBAC(void *);                       /* extern */
+s32 isOnGround(void *);                           /* extern */
+M2C_UNK removeObject(void *);                       /* extern */
 
 void sub_0800BDA0(void *arg0) {
     if (*M2C_FIELD(arg0, u8 **, 0x1C0) != 0) {
-        sub_0800DBAC(arg0);
+        removeObject(arg0);
         return;
     }
     if (M2C_FIELD(arg0, u8 *, 0x1E4) == 0) {
@@ -39,7 +39,7 @@ void sub_0800BDA0(void *arg0) {
             sub_0800BF40(arg0);
             return;
         }
-        if ((M2C_FIELD(arg0, u8 *, 0x1E4) == 0) && (((sub_0800D94C(arg0) << 0x18) != 0) || ((sub_0800D92C(arg0) << 0x18) != 0))) {
+        if ((M2C_FIELD(arg0, u8 *, 0x1E4) == 0) && (((isOnGround(arg0) << 0x18) != 0) || ((sub_0800D92C(arg0) << 0x18) != 0))) {
             sub_0800BFC0(arg0);
         }
     }

@@ -1,6 +1,6 @@
 struct Font { s32 x0; u8 *widths; };
 struct TInfo { u8 pad[0x10]; s32 maxW; u8 pad2[4]; struct Font *font; };
-u8 sub_08020D34(void *, u8 **, struct TInfo *);
+u8 applyTextControlCode(void *, u8 **, struct TInfo *);
 
 s32 sub_0802121C(void *o, u8 *begin, u8 **out, struct TInfo *info)
 {
@@ -17,7 +17,7 @@ s32 sub_0802121C(void *o, u8 *begin, u8 **out, struct TInfo *info)
         } else if (c == '\n' || c == '\f') {
             break;
         }
-        if (!sub_08020D34(o, &p, info)) {
+        if (!applyTextControlCode(o, &p, info)) {
             s32 ch = *p;
             w += info->font->widths[ch];
             if (w >= info->maxW) {

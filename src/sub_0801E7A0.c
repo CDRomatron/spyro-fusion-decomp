@@ -28,10 +28,10 @@ s32 sub_0801E634(u8 *p) {
     return r;
 }
 
-extern s32 D_020071FC;
-s32 sub_0801E6D4(u8 *arg0) {
+extern s32 gFrameCounter;
+s32 isDamageCooldownActive(u8 *arg0) {
     s32 r = 0;
-    if (*(s32 *)(arg0 + 0x1DC) > D_020071FC) r = 1;
+    if (*(s32 *)(arg0 + 0x1DC) > gFrameCounter) r = 1;
     return r;
 }
 

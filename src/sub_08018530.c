@@ -17,7 +17,7 @@ void sub_08017B08(struct Sub14 *);
 void *sub_08036DAC(s32);
 void sub_08018508(struct Obj18508 *);
 
-u8 *sub_0801840C(s32 i) {
+u8 *getLinkPlayerInput(s32 i) {
     struct Ent6C18 *e = D_02006C18;
     e += i;
     return e->unk14;

@@ -1,4 +1,4 @@
-extern s32 sub_0800025C(s32, s32);
+extern s32 divide(s32, s32);
 u16 sub_08008EC0(u16 arg0)
 {
   s32 r = arg0 & 0x1F;
@@ -8,7 +8,7 @@ u16 sub_08008EC0(u16 arg0)
   s32 t;
   s32 t2;
   s32 rr;
-  v = sub_0800025C((r + g) + b, 3);
+  v = divide((r + g) + b, 3);
   r = v;
   t = v;
   if (v < 0) t = v + 7;

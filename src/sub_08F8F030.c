@@ -1,4 +1,4 @@
-/* identical to sub_0802EDB0 (matched), with its names changed by decompdecomp */
+/* identical to queueObjTileUpload (matched), with its names changed by decompdecomp */
 typedef struct {
     s32 a;
     s32 b;

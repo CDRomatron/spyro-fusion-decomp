@@ -6,6 +6,6 @@ void *sub_08F6EB40(EB *o, s32 i) {
         return D_03002400;
     return sub_08F6BDA4(i);
 }
-void sub_08F6EB38(EB *o, s32 v) { o->v5C = v; }
+void setMpMatchSelectedPlayer(EB *o, s32 v) { o->v5C = v; }
 s32 *sub_08F6EB34(EB *o) { return o->arr; }
 s32 sub_08F6EB28(EB *o, s32 i) { return o->arr[i]; }

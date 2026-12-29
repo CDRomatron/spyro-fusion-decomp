@@ -24,7 +24,7 @@ typedef struct {
 
 extern Vec2i D_0803CAF4;
 extern void sub_08019870(void);
-extern void sub_08008090(Obj *);
+extern void LayoutGridElements(Obj *);
 
 static inline void SetVis(Elem *e, u8 v) { e->vis = v; }
 static inline void SetPos(Node *n, Vec2i p) { n->pos = p; }
@@ -43,7 +43,7 @@ void sub_08007984(Obj *o) {
             e->fn(o->x3C + e->adj);
         }
     } else {
-        sub_08008090(o);
+        LayoutGridElements(o);
         SetVis(o->x64, v);
         SetVis(o->x68, v);
     }

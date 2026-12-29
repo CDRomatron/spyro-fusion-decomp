@@ -1,10 +1,10 @@
-void sub_08005C14(void *);
+void updateScriptSequence(void *);
 void sub_08005D40(void *);
-s32 sub_08029C8C(void);
-void sub_08029B0C(s32, void *, s32);
+s32 getSoundPlayer(void);
+void playSound(s32, void *, s32);
 extern u8 D_080E89A8[];
 struct S6C04 { u8 pad[0xC]; u8 flags; };
-extern struct S6C04 D_02006C04;
+extern struct S6C04 gInput;
 
 struct VEntry { s16 delta; s16 idx; void (*fn)(void *, s32); };
 struct VObj { struct VEntry *vt; };
@@ -21,13 +21,13 @@ struct Bmp {
 };
 
 void sub_0800B53C(u8 *arg0) {
-    sub_08005C14(arg0);
+    updateScriptSequence(arg0);
     switch (*(s32 *)(arg0 + 0x68)) {
     case 3:
     case 4:
         sub_08005D40(arg0);
-        if (D_02006C04.flags & 1) {
-            sub_08029B0C(sub_08029C8C(), D_080E89A8, 0x100);
+        if (gInput.flags & 1) {
+            playSound(getSoundPlayer(), D_080E89A8, 0x100);
         }
         break;
     }

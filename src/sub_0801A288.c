@@ -4,7 +4,7 @@ extern void sub_0801A098(u8 *, u8);
 void sub_0801A194(void *);
 s32 sub_0801A1CC(void *);
 s32 sub_0801A1F8(void *);
-void sub_080346E4(void *, s32, s32, s32, s32);
+void setupJoyBusTransfer(void *, s32, s32, s32, s32);
 void MultiBootInit(void *);
 void sub_08036DA4(void *);
 void sub_08036DB4(void *);

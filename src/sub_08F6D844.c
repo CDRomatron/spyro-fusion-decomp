@@ -15,7 +15,7 @@ u8 *sub_08F6D844(u8 *o, s32 i) {
     return o + (i * 8 + 0x14);
 }
 
-void sub_08F6D84C(s32 unused, s32 h) {
+void letterboxMpBackground(s32 unused, s32 h) {
     *(vu16 *)0x04000048 = 0x3030;
     *(vu16 *)0x0400004A = 0x3F3F;
     *(vu16 *)0x04000040 = 0xF0;

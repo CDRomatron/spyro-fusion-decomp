@@ -32,11 +32,11 @@ O54 *sub_0802EF54(O54 *o, s32 a1, s32 a2, s32 a3) {
 }
 
 typedef struct { s32 a0, a4, a8, aC, a10, a14; u8 pad[0x604]; s32 a618; } OEA8;
-void sub_0803B2F8(s32 *, s32, s32);
-void sub_0802EEA8(OEA8 *o, s32 a1) {
+void CpuSet(s32 *, s32, s32);
+void setFirstFreeTile(OEA8 *o, s32 a1) {
     s32 z = 0;
     o->a8 = (a1 + (1 << o->a4) - 1) >> o->a4;
     o->a618 = 0;
     o->a10 = o->a8;
-    sub_0803B2F8(&z, o->a14 + o->a8 * 4, ((o->aC - o->a8) & 0x1FFFFF) | 0x05000000);
+    CpuSet(&z, o->a14 + o->a8 * 4, ((o->aC - o->a8) & 0x1FFFFF) | 0x05000000);
 }

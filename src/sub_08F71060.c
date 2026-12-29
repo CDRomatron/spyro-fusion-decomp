@@ -26,7 +26,7 @@ void sub_08F70EF8(u8 *o, u8 *a) {
 }
 
 s32 sub_08F6D44A(s32, s32);
-void sub_08F70FD0(void *, s32);
+void selectMpMenuButton(void *, s32);
 s32 sub_08F7105C(void *);
 s32 sub_08F711FC(s32);
 void sub_08F70F50(void *o) {
@@ -42,7 +42,7 @@ test:
     i = sub_08F6D44A(i, p[3]);
     arr = (s32 *)((u8 *)p + 4);
     if ((sub_08F711FC(arr[i]) << 0x18) != 0) {
-        sub_08F70FD0(o, i);
+        selectMpMenuButton(o, i);
         return;
     }
     goto loop;
@@ -64,7 +64,7 @@ test:
     p = *(s32 **)((u8 *)o + 0x20);
     arr = (s32 *)((u8 *)p + 4);
     if ((sub_08F711FC(arr[i]) << 0x18) != 0) {
-        sub_08F70FD0(o, i);
+        selectMpMenuButton(o, i);
         return;
     }
     goto loop;

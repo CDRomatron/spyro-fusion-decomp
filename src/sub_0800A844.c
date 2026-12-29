@@ -30,7 +30,7 @@ s32 sub_0800A8D8(u8 *p) {
     return r == 0;
 }
 
-extern void sub_0803AF68(u32);
+extern void selectEepromSize(u32);
 
 void sub_0800A914(s32 arg0) {
     s32 t = arg0;
@@ -40,5 +40,5 @@ void sub_0800A914(s32 arg0) {
     *pd = arg0 >> 6;
     y = t;
     if (y < 0) y += 0x3FF;
-    sub_0803AF68((u32)(y << 6) >> 16);
+    selectEepromSize((u32)(y << 6) >> 16);
 }

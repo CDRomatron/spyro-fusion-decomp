@@ -20,7 +20,7 @@ typedef struct {
 } AnimState;
 typedef struct { u8 pad[0x14]; vu8 unk14; } Unk38C94b;
 typedef struct { u8 pad[4]; Unk38C94b *unk4; } Unk38C94a;
-extern Unk38C94a *D_0200AEBC;
+extern Unk38C94a *gGaxState;
 
 s32 sub_08038C94(AnimState *o, s32 t) {
     AnimDef *a;
@@ -48,7 +48,7 @@ s32 sub_08038C94(AnimState *o, s32 t) {
                 w &= v;
                 o->unk10 = hi | (w << 8);
             }
-            n = ((s8)D_0200AEBC->unk4->unk14) - 1;
+            n = ((s8)gGaxState->unk4->unk14) - 1;
             n += (u8)o->unk10;
             p = o->unk10;
             if (n < 0) n = 0;

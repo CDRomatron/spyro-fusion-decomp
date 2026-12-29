@@ -20,7 +20,7 @@ s32 sub_0802B144(struct Timer *t)
     return r;
 }
 
-void sub_0802B0DC(struct Timer *t, struct Anim *a, s32 mode)
+void playSpriteAnimation(struct Timer *t, struct Anim *a, s32 mode)
 {
     s32 now;
     if (a != 0)

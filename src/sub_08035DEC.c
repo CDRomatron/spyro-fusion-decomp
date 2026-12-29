@@ -1,6 +1,6 @@
 extern u8 D_0200A0DC;
-extern s32 D_0200A0E0, D_0200A0E4;
-extern u16 D_0200A100;
+extern s32 D_0200A0E0, gLinkLocalPlayerId;
+extern u16 gLinkSendValue;
 
 #define SIOCNT (*(vu16 *)0x04000128)
 
@@ -18,9 +18,9 @@ void sub_08035DEC(void)
 {
     u8 parent = ((SIOCNT >> 2) ^ 1) & 1;
     D_0200A0DC = parent;
-    D_0200A0E4 = GetId();
+    gLinkLocalPlayerId = GetId();
     D_0200A0E0 = 8;
-    D_0200A100 = 0xFFFF;
+    gLinkSendValue = 0xFFFF;
     if (D_0200A0DC) {
         *(vu32 *)0x0400010C = 0;
         *(vu32 *)0x0400010C = 0xC10000;

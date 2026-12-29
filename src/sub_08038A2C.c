@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0803B2F8(s32, s32, s32);                /* extern */
+M2C_UNK CpuSet(s32, s32, s32);                /* extern */
 
 s32 sub_08038A2C(s32 arg0, s32 arg1) {
     s32 var_r4;
@@ -30,9 +30,9 @@ s32 sub_08038A2C(s32 arg0, s32 arg1) {
     if (arg1 != 0) {
         if (arg0 == -1) {
             temp_r1 = *(s32 *)0x0200AEBC;
-            sub_0803B2F8(M2C_FIELD(temp_r1, s32 *, 0xC), arg1, ((M2C_FIELD(temp_r1, s32 *, 0x10) * 0x14) & 0x1FFFFF) | 0x04000000);
+            CpuSet(M2C_FIELD(temp_r1, s32 *, 0xC), arg1, ((M2C_FIELD(temp_r1, s32 *, 0x10) * 0x14) & 0x1FFFFF) | 0x04000000);
         } else {
-            sub_0803B2F8(M2C_FIELD(*(s32 *)0x0200AEBC, s32 *, 0xC) + (arg0 * 0x50), arg1, 0x04000014);
+            CpuSet(M2C_FIELD(*(s32 *)0x0200AEBC, s32 *, 0xC) + (arg0 * 0x50), arg1, 0x04000014);
         }
     }
     return var_r4;

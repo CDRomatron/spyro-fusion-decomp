@@ -1,4 +1,4 @@
-/* identical to sub_080212B0 (matched), with its names changed by decompdecomp */
+/* identical to setTextFont (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for agbcc -O2 -mthumb-interwork, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES

@@ -1,12 +1,12 @@
 void sub_0800C568(void *, s32);
-void *sub_08036DBC(s32);
-void *sub_080162D8(void *, void *);
-u8 *sub_0802B460(void *, void *, void *);
-extern void sub_0801B4B8(u8 *, s32, u8);
-s32 sub_08014F20(void);
-s32 sub_08014E00(s32);
-void sub_0800023C(s32, void *, s32);
-extern u8 D_082E63FC[];
+void *allocateObject(s32);
+void *initSpriteAnimation(void *, void *);
+u8 *initSprite(void *, void *, void *);
+extern void addScreenObject(u8 *, s32, u8);
+s32 getGameProgress(void);
+s32 getGemCount(s32);
+void intToString(s32, void *, s32);
+extern u8 gMysteryGameGemsAnimation[];
 extern u8 D_0805F0AC[];
 
 static inline void SetFlag(u8 *t, u8 v) { t[0x24] = v; }
@@ -22,12 +22,12 @@ u8 *sub_08028300(u8 *o, u8 *p) {
     *(s32 *)(o + 0x48) = 0;
     *(s32 *)(o + 0x4C) = 0;
     *(s32 *)(o + 0x50) = 0;
-    a = sub_08036DBC(0x28);
-    t = sub_0802B460(a, sub_080162D8(sub_08036DBC(0x3C), D_082E63FC), D_0805F0AC);
+    a = allocateObject(0x28);
+    t = initSprite(a, initSpriteAnimation(allocateObject(0x3C), gMysteryGameGemsAnimation), D_0805F0AC);
     *(u8 **)(o + 0x4C) = t;
     if (*(s32 *)(*(u8 **)(o + 0x44) + 4) == 0)
         SetFlag(t, 1);
-    sub_0801B4B8(o, *(u8 **)(o + 0x4C), 1);
-    sub_0800023C(sub_08014E00(sub_08014F20()), o + 0x39, 10);
+    addScreenObject(o, *(u8 **)(o + 0x4C), 1);
+    intToString(getGemCount(getGameProgress()), o + 0x39, 10);
     return o;
 }

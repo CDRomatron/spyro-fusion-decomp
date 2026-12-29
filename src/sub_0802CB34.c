@@ -2,11 +2,11 @@ typedef struct { u8 b; } __attribute__((packed)) Byte1;
 typedef struct { u8 b[1]; u8 t[0]; } __attribute__((packed)) Flex1;
 typedef struct { s32 x; s32 y; } Vec2i;
 extern u8 D_080DD1BC[], D_080E8930[], D_080E8924[];
-void *sub_08036DBC(s32);
-void *sub_08021300(void *, void *, Vec2i, Flex1, Flex1, void *);
+void *allocateObject(s32);
+void *initLevelObjectBase(void *, void *, Vec2i, Flex1, Flex1, void *);
 void sub_08012028(s32, s32);
-s32 sub_08029C8C(void);
-void sub_08029B0C(s32, void *, s32);
+s32 getSoundPlayer(void);
+void playSound(s32, void *, s32);
 static inline void AddX(Vec2i *p, s32 d) { p->x += d; }
 static inline void AddY(Vec2i *p, s32 d) { p->y += d; }
 
@@ -21,7 +21,7 @@ void sub_0802CB34(u8 *o) {
             AddX(&pos, 0x600);
     }
     AddY(&pos, -0xE00);
-    v = (s32)sub_08021300(sub_08036DBC(0x1E4), D_080DD1BC, pos, (Flex1){{0},{}}, (Flex1){{0},{}}, D_080E8930);
+    v = (s32)initLevelObjectBase(allocateObject(0x1E4), D_080DD1BC, pos, (Flex1){{0},{}}, (Flex1){{0},{}}, D_080E8930);
     if (v) sub_08012028(v, 2);
     for (i = 0; i <= 3; i++) {
         s32 off = i * 4;
@@ -32,5 +32,5 @@ void sub_0802CB34(u8 *o) {
             break;
         }
     }
-    sub_08029B0C(sub_08029C8C(), D_080E8924, 0x100);
+    playSound(getSoundPlayer(), D_080E8924, 0x100);
 }

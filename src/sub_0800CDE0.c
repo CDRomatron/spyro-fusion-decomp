@@ -1,5 +1,5 @@
 typedef struct { s32 v[4]; } Out4;
-s32 sub_0802F31C(s32, void *, void *, s32);
+s32 findCollisionLines(s32, void *, void *, s32);
 void sub_0800D104(void *, void *);
 void memset(void *, s32, s32);
 void memcpy(void *, void *, s32);
@@ -37,6 +37,6 @@ void sub_0800CDE0(u8 *o, s32 *src, s32 arg2)
     *(s32 *)((u8 *)&v + 8) = arg2;
     *(s32 *)((u8 *)&v + 12) = b;
     out = ToTiles2((s32 *)&v);
-    *(s32 *)(o + 0xA4) = sub_0802F31C(2, &out, o + 0x14, 0);
+    *(s32 *)(o + 0xA4) = findCollisionLines(2, &out, o + 0x14, 0);
     sub_0800D104(o, o + 0x14);
 }

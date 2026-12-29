@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 u16 sub_08F6C0D4(s32);                              /* extern */
-extern s32 sub_08F6DDAC(void *, s32);                  /* extern */
+extern s32 spawnMpObjectFromRectCorner(void *, s32);                  /* extern */
 s32 sub_08F6DF5C(void *);                           /* extern */
 
 void sub_08F6DD6C(void *arg0) {
@@ -32,7 +32,7 @@ void sub_08F6DD6C(void *arg0) {
             temp_r0_2 = M2C_FIELD(arg0, s32 *, 0x10) - 1;
             M2C_FIELD(arg0, s32 *, 0x10) = temp_r0_2;
             if (temp_r0_2 == 0) {
-                sub_08F6DDAC(arg0, sub_08F6C0D4(M2C_FIELD(arg0, s32 *, 0xC)));
+                spawnMpObjectFromRectCorner(arg0, sub_08F6C0D4(M2C_FIELD(arg0, s32 *, 0xC)));
                 M2C_FIELD(arg0, s32 *, 0x10) = 0x3C;
             }
         }

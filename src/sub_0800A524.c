@@ -1,6 +1,6 @@
 extern u32 D_02002348;
-extern void *sub_08031410(void);
-extern void sub_08031418(void);
+extern void *getBlendRegisters(void);
+extern void applyBlendRegisters(void);
 extern void sub_0802891C(void *, s32);
 
 struct A6A8 {
@@ -13,10 +13,10 @@ struct A6A8 {
 void sub_0800A6A8(struct A6A8 *o, s32 arg1) {
     s32 *p;
     o->p0 = &D_02002348;
-    p = sub_08031410();
+    p = getBlendRegisters();
     p[0] = o->a54;
     p[1] = o->a58;
-    sub_08031418();
+    applyBlendRegisters();
     sub_0802891C(o, arg1);
 }
 

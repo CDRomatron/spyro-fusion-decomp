@@ -49,7 +49,7 @@ struct LNode2 { struct VObj2 *obj; struct LNode2 *next; struct LNode2 *prev; };
 struct List2 { void *vt; struct LNode2 head; };
 void _call_via_r2_08F8F288(void *, s32, u32);
 typedef struct { s16 pad[4]; s16 off; s16 pad2; u32 fn; } Info2;
-void sub_08F93630(u8 *o, s32 v);
+void mpListRemoveSwap(u8 *o, s32 v);
 void sub_08F9368C(u8 *o) {
     while (*(s32 *)(o + 0xC) != 0) {
         void **p;
@@ -60,6 +60,6 @@ void sub_08F9368C(u8 *o) {
             vv = *(Info2 **)v;
             _call_via_r2_08F8F288((u8 *)v + vv->off, 3, vv->fn);
         }
-        sub_08F93630(o, 0);
+        mpListRemoveSwap(o, 0);
     }
 }

@@ -17,10 +17,10 @@ void sub_08F91AA8(u8 *o) {
     sub_08F93A28((void *)0x0300231C, v);
 }
 
-void sub_08F9AE60(void *, s32);
+void mpDestroySprite(void *, s32);
 void sub_08F98188(void *);
 void sub_08F9AF30(u8 *o, s32 flags) {
-    sub_08F9AE60(o + 0x1C, 2);
+    mpDestroySprite(o + 0x1C, 2);
     *(void **)o = (void *)0x0300074C;
     if (flags & 1)
         sub_08F98188(o);

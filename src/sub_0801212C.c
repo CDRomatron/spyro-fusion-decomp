@@ -1,8 +1,8 @@
 extern s32 sub_08000278(void *, s32);
 extern void sub_0800027C(void *, s32, s32);
-extern void sub_0800DBAC(void *);
+extern void removeObject(void *);
 extern void sub_0800DBEC(void *);
-extern void *sub_0800E40C(void *, s32);
+extern void *getObjectListItem(void *, s32);
 extern void sub_080122A0(void *, s32);
 extern void sub_0801B2A4(void *, s32);
 extern void sub_08029410(void *);
@@ -15,7 +15,7 @@ void sub_0801212C(u8 *arg0) {
     u8 *q;
     u8 *fl;
     for (i = 0; i < GetCount(arg0); i++) {
-        o = sub_0800E40C(*(void **)(arg0 + 4), i);
+        o = getObjectListItem(*(void **)(arg0 + 4), i);
         q = o;
         fl = o + 0x15C;
         if ((*fl << 31) != 0) {
@@ -32,7 +32,7 @@ void sub_0801212C(u8 *arg0) {
                 sub_08029410(q);
                 sub_0800DBEC(q);
                 if ((*fl << 25) < 0) {
-                    sub_0800DBAC(q);
+                    removeObject(q);
                 } else {
                     sub_080122A0(arg0, i);
                     i--;

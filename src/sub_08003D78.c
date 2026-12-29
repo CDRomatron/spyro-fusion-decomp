@@ -13,11 +13,11 @@ typedef struct Obj {
     Spr *x1EC;
     u8 x1F0;
 } Obj;
-extern Obj *sub_0800E40C(s32, s32);
-extern s32 sub_08011E44(s32);
-extern void sub_0802B1B0(void *, s32);
-extern void sub_0802B00C(void *, s32);
-extern void sub_0802B0DC(AnimHdr *, void *, s32);
+extern Obj *getObjectListItem(s32, s32);
+extern s32 getObjectsOfType(s32);
+extern void setSpriteFrame(void *, s32);
+extern void setSpriteAnimationMode(void *, s32);
+extern void playSpriteAnimation(AnimHdr *, void *, s32);
 extern u8 D_082BFA38[];
 
 static inline void Adjust(Vec2i *p) {
@@ -40,8 +40,8 @@ void sub_08003D78(Obj *o)
     pos = o->pos;
     Adjust(&pos);
     o->x1EC->pos = pos;
-    sub_0802B1B0(o->x1EC->x20, 0);
-    sub_0802B00C(o->x1EC->x20, 2);
+    setSpriteFrame(o->x1EC->x20, 0);
+    setSpriteAnimationMode(o->x1EC->x20, 2);
     o->x1F0 = 1;
     r = NULL;
     k = 0;
@@ -52,12 +52,12 @@ loop:
 test:
     if (k > 15)
         goto done;
-    r = sub_0800E40C(sub_08011E44(5), k);
+    r = getObjectListItem(getObjectsOfType(5), k);
     if (Id(r) != Id(o))
         goto loop;
 done:
     o->x1E8 = r;
-    sub_0802B0DC(Anim(r), D_082BFA38, 2);
+    playSpriteAnimation(Anim(r), D_082BFA38, 2);
     a = Anim(o->x1E8);
-    sub_0802B1B0(a, a->x8[0x15] - 1);
+    setSpriteFrame(a, a->x8[0x15] - 1);
 }

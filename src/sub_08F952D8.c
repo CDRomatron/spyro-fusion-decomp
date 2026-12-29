@@ -10,16 +10,16 @@ s32 sub_08F935FC(List *l, s32 v) {
     return ret;
 }
 
-extern u8 D_0300228C[];
+extern u8 gMpIwramLabelFont[];
 extern s32 sub_08F911AC(void *, u8 *);
 extern void sub_08F912AC(void *, u8 *, void *, s32);
 void sub_08F952D8(u8 *o) {
     u8 **p = (u8 **)(o + 0xF4);
     if (*p != 0) {
         s32 sp[2] = {0, 0};
-        u32 r = sub_08F911AC(D_0300228C, *p);
+        u32 r = sub_08F911AC(gMpIwramLabelFont, *p);
         sp[0] = 0x78 - (((s32)(r + (r >> 31))) >> 1);
         sp[1] = 0x35;
-        sub_08F912AC(D_0300228C, *(u8 **)(o + 0xF4), sp, 0);
+        sub_08F912AC(gMpIwramLabelFont, *(u8 **)(o + 0xF4), sp, 0);
     }
 }

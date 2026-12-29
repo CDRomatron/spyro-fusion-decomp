@@ -1,11 +1,11 @@
 /* identical to sub_08F74EA0 (matched), with its names changed by decompdecomp */
-s32 sub_08F8F268(s32, s32);
+s32 mpDivide(s32, s32);
 s32 sub_08F96ED8(s32 arg0) {
     s32 x, a, b;
     x = arg0 * 0x12;
-    a = sub_08F8F268(0x1C200, x);
-    b = sub_08F8F268(0x40000, a);
-    return sub_08F8F268((b + 0xA) * 0x78, 0x64);
+    a = mpDivide(0x1C200, x);
+    b = mpDivide(0x40000, a);
+    return mpDivide((b + 0xA) * 0x78, 0x64);
 }
 
 extern u8 D_03002510[];

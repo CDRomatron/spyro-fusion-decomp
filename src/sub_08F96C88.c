@@ -22,7 +22,7 @@ typedef struct {
 void sub_08F96C98(void *, s32, s32);
 extern u8 D_03000D7C[];
 
-Obj96 *sub_08F96BE0(Obj96 *o, s32 a1, s32 a2, s32 a3, s32 a4)
+Obj96 *mpInitBoundedObject(Obj96 *o, s32 a1, s32 a2, s32 a3, s32 a4)
 {
     sub_08F96C98(o, a1, a4);
     o->vt = D_03000D7C;

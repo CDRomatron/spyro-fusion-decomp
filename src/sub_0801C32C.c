@@ -1,8 +1,8 @@
 typedef struct { u8 b; } __attribute__((packed)) Byte1;
 typedef struct { s32 x; s32 y; } Vec2i;
 extern u8 D_080DD1E8[];
-void *sub_08036DBC(s32);
-void *sub_08021300(void *, void *, Vec2i, Byte1, Byte1, s32);
+void *allocateObject(s32);
+void *initLevelObjectBase(void *, void *, Vec2i, Byte1, Byte1, s32);
 void sub_08012028(s32, s32);
 static inline void AddY(Vec2i *p, s32 d) { p->y += d; }
 
@@ -11,7 +11,7 @@ void sub_0801C32C(u8 *o) {
     s32 v = 0;
     s32 i;
     AddY(&pos, -0xA00);
-    v = (s32)sub_08021300(sub_08036DBC(0x1E4), D_080DD1E8, pos, (Byte1){v}, (Byte1){v}, v);
+    v = (s32)initLevelObjectBase(allocateObject(0x1E4), D_080DD1E8, pos, (Byte1){v}, (Byte1){v}, v);
     if (v) sub_08012028(v, 2);
     for (i = 0; i <= 2; i++) {
         s32 off = i * 4;

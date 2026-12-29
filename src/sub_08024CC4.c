@@ -2,7 +2,7 @@ typedef struct { s32 x, y; } Vec2;
 typedef struct { u8 p[0x18]; s16 delta; s16 pad2; void (*fn)(void *, Vec2 *); } VT;
 typedef struct { u8 p[0x20]; Vec2 pos; u8 pad[0x40]; VT *vt; } PObj;
 typedef struct { u8 p[4]; u8 flag4; u8 p5[0xF]; Vec2 cur; Vec2 lim; Vec2 f24; PObj *f2C; PObj *f30; PObj *f34; PObj *f38; } AObj;
-void sub_08025164(AObj *);
+void updateCameraZoom(AObj *);
 
 #define CALLV(o, a) ((o)->vt->fn((u8 *)(o) + (o)->vt->delta, (a)))
 
@@ -28,7 +28,7 @@ void sub_08024CC4(AObj *o)
                 goto call;
             }
         call:
-            sub_08025164(o);
+            updateCameraZoom(o);
         }
     }
     CALLV(o->f2C, &o->f24);

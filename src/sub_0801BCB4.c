@@ -10,7 +10,7 @@ void sub_0801D9AC(u8 *o, s32 n);
 u32 sub_08000278(void *o, void *v);
 void sub_0800027C(void *p, s32 a, void *b);
 extern void sub_0801D3C8(u8 *, s32, u8);
-extern void sub_0801D400(u8 *, s32, u8);
+extern void applyObjectStateById(u8 *, s32, u8);
 void sub_0801BCB4(u8 *o)
 {
   u8 *e;
@@ -25,7 +25,7 @@ void sub_0801BCB4(u8 *o)
   e = *((u8 **) o);
   e += 0xC8;
   bit = (sub_08000278(o + (*((s16 *) e)), *((void **) (e + 4))) >> 5) & 1;
-  sub_0801D400(o, 2, bit);
+  applyObjectStateById(o, 2, bit);
   sub_0801D3C8(o, 2, 0);
   *((s32 *) (o + 0x1E4)) = 1;
 }

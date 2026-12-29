@@ -1,6 +1,6 @@
-s64 sub_0800025C(s32, s32);
-s32 sub_0800026A(s32 a, s32 b) {
-    return sub_0800025C(a, b) >> 32;
+s64 divide(s32, s32);
+s32 modulo(s32 a, s32 b) {
+    return divide(a, b) >> 32;
 }
 
 struct VEntry { s16 delta; s16 idx; void (*fn)(void *, s32); };

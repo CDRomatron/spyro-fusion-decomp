@@ -1,10 +1,10 @@
 void sub_08F8EEA0(void *);
-void sub_08F8DC88(s32, void *);
+void setMpInterruptHandler(s32, void *);
 extern u8 D_02009051[];
 extern u8 D_02009065[];
 void sub_08F95CE4(void) {
     sub_08F8EEA0(D_02009051);
-    sub_08F8DC88(2, D_02009065);
+    setMpInterruptHandler(2, D_02009065);
     *(vu32 *)0x04000004 = (*(vu32 *)0x04000004 & 0xFFFF00FF) | 0x3500 | 0x20;
     *(vu16 *)0x04000200 |= 4;
 }

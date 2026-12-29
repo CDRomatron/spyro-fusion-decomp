@@ -1,7 +1,7 @@
-void sub_08035C9C(void);
+void resetLink(void);
 extern u8 D_0200A0EC;
 void sub_08036578(void) {
-    sub_08035C9C();
+    resetLink();
     D_0200A0EC = 1;
 }
 
@@ -34,17 +34,17 @@ typedef struct {
     s32 count;
     s32 size;
 } RingBuf;
-extern RingBuf D_0200A0C8;
+extern RingBuf gLinkSendQueue;
 s32 sub_08035C4C(u16 arg) {
     s32 full;
     s32 ret = 0;
     *(vu16 *)0x04000208 = 0;
-    full = (D_0200A0C8.size == D_0200A0C8.count);
+    full = (gLinkSendQueue.size == gLinkSendQueue.count);
     if (full == 0) {
-        s32 head = D_0200A0C8.head;
-        D_0200A0C8.buf[head] = arg;
-        D_0200A0C8.head = (head + 1) & (D_0200A0C8.size - 1);
-        D_0200A0C8.count++;
+        s32 head = gLinkSendQueue.head;
+        gLinkSendQueue.buf[head] = arg;
+        gLinkSendQueue.head = (head + 1) & (gLinkSendQueue.size - 1);
+        gLinkSendQueue.count++;
         ret = 1;
     }
     *(vu16 *)0x04000208 = 1;

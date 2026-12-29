@@ -20,7 +20,7 @@ struct GaxState98D4 {
 };
 struct RateEntry98D4 { u16 rate; u16 x2; };
 
-extern struct GaxState98D4 *D_030031B4;
+extern struct GaxState98D4 *gGaxStateOv1;
 extern const char *D_02020540;
 extern struct RateEntry98D4 D_02020544[];
 extern struct GaxSong9868 D_02020578;
@@ -29,7 +29,7 @@ extern u8 D_0200D7EC[];
 extern u8 D_0200D800[];
 extern u8 D_0200D874[];
 extern u8 D_0200D92C[];
-s32 sub_08F6D43C(s32, s32) __attribute__((const));
+s32 divideOv1(s32, s32) __attribute__((const));
 void *sub_08F76188(void *, void *);
 void sub_08F76534(void *);
 void sub_08F7661C(void);
@@ -37,7 +37,7 @@ void sub_08F766D0(void);
 void sub_08F78350(u8 *);
 void sub_08F78774(void *, void *, u32);
 
-#define gGax D_030031B4
+#define gGax gGaxStateOv1
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
 static inline void GaxAlign(void)
@@ -176,7 +176,7 @@ s32 sub_08F76788(struct GaxParams98D4 *o)
     g = gGax;
     g->x24->rate = D_02020544[i].rate;
     m = g->x24;
-    m->len = sub_08F6D43C(m->rate * 1000, 0xE94F);
+    m->len = divideOv1(m->rate * 1000, 0xE94F);
     g->x3C = D_02020544[i].x2;
     if (g->x28 != NULL) {
         i = FindRate(o->rate2);
@@ -185,7 +185,7 @@ s32 sub_08F76788(struct GaxParams98D4 *o)
         g = gGax;
         g->x28->rate = D_02020544[i].rate;
         m = g->x28;
-        m->len = sub_08F6D43C(m->rate * 1000, 0xE94F);
+        m->len = divideOv1(m->rate * 1000, 0xE94F);
         g->x3E = D_02020544[i].x2;
     }
 

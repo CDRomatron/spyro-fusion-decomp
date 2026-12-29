@@ -1,4 +1,4 @@
-s32 sub_08000222(void);
+s32 getRandomNumber(void);
 void _call_via_r1(void *a, s32 fn);
 
 s32 sub_080044D8(u8 *arg0) {
@@ -34,7 +34,7 @@ s32 sub_080044D8(u8 *arg0) {
         _call_via_r1(arg0 + *(s16 *)p, *(s32 *)(p + 4));
     }
     do {
-        r2 = sub_08000222() % 8;
+        r2 = getRandomNumber() % 8;
     } while (*(u8 *)(arg0 + r2 + 0x1F9) != 0 && var_r5 == 0 && r2 != *(s32 *)(arg0 + 0x1DC));
     return r2;
 }

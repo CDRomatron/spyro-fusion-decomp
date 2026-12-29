@@ -4,7 +4,7 @@ extern s32 D_02009FE8;
 extern s32 D_02009FEC;
 void sub_08034C04(void);
 void sub_08034C88(void);
-void sub_080368EC(void);
+void waitForVBlank(void);
 void sub_08034B80(void);
 
 static inline s32 Busy(void) { return D_02009FE4 != D_02009FE8; }
@@ -18,7 +18,7 @@ void sub_08034D60(s32 a)
   {
     sub_08034C04();
     sub_08034C88();
-    sub_080368EC();
+    waitForVBlank();
     sub_08034B80();
   }
 }

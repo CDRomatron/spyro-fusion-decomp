@@ -7,11 +7,11 @@ void sub_080121D8(void);
 void sub_0801212C(s32);
 void sub_080122C0(void *);
 void sub_08036DB4(void *);
-s32 sub_08036DBC(s32);
-s32 sub_0800E418(s32, s32);
-s32 sub_0800E40C(s32);
+s32 allocateObject(s32);
+s32 createObjectList(s32, s32);
+s32 getObjectListItem(s32);
 void sub_0801B2A4(s32, s32);
-void sub_0801B2F4(s32, s32);
+void appendToObjectList(s32, s32);
 
 void sub_08012370(s32 a) {
     sub_080121D8();
@@ -39,13 +39,13 @@ Ctx1C *sub_0801241C(Ctx1C *o, s32 arg1) {
     o->vt = (Vt *)0x02002AF0;
     o->c = 0;
     o->d = 0xA;
-    o->a = sub_0800E418(sub_08036DBC(0x10), arg1);
-    o->b = sub_0800E418(sub_08036DBC(0x10), arg1);
+    o->a = createObjectList(allocateObject(0x10), arg1);
+    o->b = createObjectList(allocateObject(0x10), arg1);
     return o;
 }
 
 void sub_080122A0(void *arg0, s32 arg1) {
-    s32 r6 = sub_0800E40C(((s32 *)arg0)[1]);
+    s32 r6 = getObjectListItem(((s32 *)arg0)[1]);
     sub_0801B2A4(((s32 *)arg0)[1], arg1);
-    sub_0801B2F4(((s32 *)arg0)[2], r6);
+    appendToObjectList(((s32 *)arg0)[2], r6);
 }

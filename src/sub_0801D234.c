@@ -1,6 +1,6 @@
-extern void sub_080302B4(u8 *, s32 *, u8);
-extern void sub_0802B0DC(s32 a, s32 b, s32 c);
-extern u8 *sub_0801D4DC(u8 *o, s32 n);
+extern void setObjectInterpPos(u8 *, s32 *, u8);
+extern void playSpriteAnimation(s32 a, s32 b, s32 c);
+extern u8 *findObjectStateEntry(u8 *o, s32 n);
 void sub_0801D234(u8 *o)
 {
   u8 *p;
@@ -30,9 +30,9 @@ void sub_0801D234(u8 *o)
       limit = 0x3E7;
     }
 
-    sub_080302B4(o, p + 8, 0);
-    sub_0802B0DC(*pa, 0x082D1CDC, 0);
-    *pb = *((s32 *) (sub_0801D4DC(o, 0xA) + 0x24));
+    setObjectInterpPos(o, p + 8, 0);
+    playSpriteAnimation(*pa, 0x082D1CDC, 0);
+    *pb = *((s32 *) (findObjectStateEntry(o, 0xA) + 0x24));
     if ((*pb) == 0x080E8678)
     {
       *pb = 0;

@@ -1,5 +1,5 @@
-extern s32 sub_08029C8C(void);
-extern void sub_08029B0C(s32, void *, s32);
+extern s32 getSoundPlayer(void);
+extern void playSound(s32, void *, s32);
 extern u8 D_080E8A80[];
 
 typedef struct {
@@ -26,7 +26,7 @@ void sub_0802709C(Obj *o) {
         }
     }
     if (o->fl.f4 && o->fl.f8 && o->fl.timer == 0) {
-        sub_08029B0C(sub_08029C8C(), D_080E8A80, 0x100);
+        playSound(getSoundPlayer(), D_080E8A80, 0x100);
         o->fl.timer = 360;
     }
 }

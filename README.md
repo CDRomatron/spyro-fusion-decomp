@@ -12,8 +12,8 @@ judge accepted them as matches.
 - **Compiler:** agbcc
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 3778 matching function(s), 24 best attempt(s)
-- **Completion:** 3,778 / 3,779 functions (100.0%). 206 set aside, excluded from completion.
+- **Progress:** 3779 matching function(s), 23 best attempt(s)
+- **Completion:** 3,779 / 3,779 functions (100.0%). 206 set aside, excluded from completion.
 <!-- decompdecomp:progress:end -->
 
 ## What's in this folder
@@ -29,8 +29,23 @@ include/common.h      the shared header every function is compiled with (common_
 decompdecomp.json     the game's fingerprint (its SHA-1, never the game), the compiler and its flags, the
                       functions' layout and names, notes, instructions, which functions helpers take first, what agents
                       learned, who matched what
+build.py              rebuilds the .gba from all of this (see "Build the ROM")
 README.md             this file
 ```
+
+## Build the ROM
+
+`build.py` compiles the C here back into a `.gba` file and checks it byte for byte against your own copy of the game.
+It doesn't need decompdecomp. The compilers are Linux programs: on Windows, run it inside WSL.
+
+1. Install the Arm assembler and preprocessor: `sudo apt install gcc-arm-none-eabi` (Debian/Ubuntu).
+2. Put your own copy of the game in this folder as `baserom.gba` (SHA-1 `e76783d027fb1cd6426bfe3d482c595b585e32ae`). Git ignores it; never commit it.
+3. `python3 build.py --setup` downloads the compilers (agbcc and agbcp, checked by SHA-256) into `tools/`. Skip this if
+   decompdecomp is installed: its copies are found.
+4. `python3 build.py` writes `build/spyro-orange.gba` and says whether it is identical to the original.
+
+`--rom PATH` uses a copy kept elsewhere, `--only NAME...` checks single functions, and `--mod` accepts changed C (a
+function can't grow past its original size). Data, and the functions set aside as assembly, come from your copy.
 
 ## Continue on another computer
 

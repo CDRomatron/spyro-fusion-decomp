@@ -32,26 +32,26 @@ struct GridAC {
     u8 padF8[8];
     s32 rows, cols;
 };
-void *sub_080087AC(struct GridAC *g) {
+void *getHighlightedCard(struct GridAC *g) {
     if (g->mode) return g->list[g->idx];
     return g->cells[g->xE8 - g->xF0][g->xEC - g->xF4];
 }
 
-extern void sub_0801D400(u8 *, s32, u8);
+extern void applyObjectStateById(u8 *, s32, u8);
 extern void sub_0801D5B4(u8 *);
 void sub_08005B38(u8 *o) {
-    sub_0801D400(o, 1, 0);
+    applyObjectStateById(o, 1, 0);
     sub_0801D5B4(o);
 }
 
 extern s32 sub_08005A8C(u8 *);
-extern s32 sub_08029C8C(void);
-extern void sub_08029B0C(s32, u32, u32);
+extern s32 getSoundPlayer(void);
+extern void playSound(s32, u32, u32);
 extern void sub_080052E4(u8 *);
 extern void sub_0801D6C0(u8 *);
 void sub_08005B08(u8 *o) {
     if ((u8)sub_08005A8C(o) != 0) {
-        sub_08029B0C(sub_08029C8C(), 0x080E8870, 0x100);
+        playSound(getSoundPlayer(), 0x080E8870, 0x100);
         sub_080052E4(o);
         sub_0801D6C0(o);
     }

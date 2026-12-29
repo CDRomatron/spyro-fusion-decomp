@@ -5,8 +5,8 @@ struct List { s32 f0; u8 **data; s32 f8; s32 count; inline s32 size() { return c
 struct Obj { u8 pad[0x50]; s32 dir; u8 pad54[0xE8]; List *list; };
 
 Point *sub_08F72CD8(Point *out, Obj *o);
-Point *sub_08F74CDC(u8 *);
-s32 sub_08F74D00(u8 *);
+Point *getObjectPosition(u8 *);
+s32 mpGetObjectType(u8 *);
 
 Keys sub_08F6D4D8(Obj *o) {
     Keys k;
@@ -21,7 +21,7 @@ Keys sub_08F6D4D8(Obj *o) {
         List *l;
     loop:
         do {
-            s32 t = sub_08F74D00(o->list->at(i));
+            s32 t = mpGetObjectType(o->list->at(i));
             l = o->list;
             if (t == 2) {
                 found = l->at(i);
@@ -35,7 +35,7 @@ done:
     if (found) {
         Point pos;
         sub_08F72CD8(&pos, o);
-        Point q = *sub_08F74CDC(found);
+        Point q = *getObjectPosition(found);
         s32 d = 0;
         switch (o->dir) {
         case 0: d = q.x - pos.x; break;

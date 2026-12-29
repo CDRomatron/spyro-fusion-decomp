@@ -1,4 +1,4 @@
-u8 sub_0800D94C(void);
+u8 isOnGround(void);
 struct VEntry0
 {
   s16 delta;
@@ -16,11 +16,11 @@ void sub_0801FF78(void *arg0)
   struct VEntry0 *e;
   if (e)
   {
-    v = sub_0800D94C();
+    v = isOnGround();
   }
   else
   {
-    v = sub_0800D94C();
+    v = isOnGround();
   }
   if (v != 0)
   {

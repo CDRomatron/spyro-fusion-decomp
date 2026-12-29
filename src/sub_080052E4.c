@@ -35,8 +35,8 @@ typedef struct {
 
 extern u8 D_080DD10C[];
 extern u8 D_080DD138[];
-void *sub_08036DBC(s32 size);
-Child *sub_08021300(void *o, u8 *arg1, Vec2s pos, Byte1 a, Byte1 b, s32 c);
+void *allocateObject(s32 size);
+Child *initLevelObjectBase(void *o, u8 *arg1, Vec2s pos, Byte1 a, Byte1 b, s32 c);
 void sub_08012028(Child *a, s32 b);
 
 void sub_080052E4(Owner *o)
@@ -50,12 +50,12 @@ void sub_080052E4(Owner *o)
         Byte1 a = {0};
         Byte1 b = {0};
         p->y += 0x1900;
-        child = sub_08021300(sub_08036DBC(0x1E4), D_080DD138, pos, a, b, 0);
+        child = initLevelObjectBase(allocateObject(0x1E4), D_080DD138, pos, a, b, 0);
     } else {
         Byte1 a = {0};
         Byte1 b = {0};
         p->y -= 0x1400;
-        child = sub_08021300(sub_08036DBC(0x1E4), D_080DD10C, pos, a, b, 0);
+        child = initLevelObjectBase(allocateObject(0x1E4), D_080DD10C, pos, a, b, 0);
     }
     if (child != NULL) {
         SubObj *s = child->sub;

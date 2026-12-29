@@ -5,7 +5,7 @@ extern List D_02006FC0;
 extern Slot *D_02006FD0;
 extern s32 D_02006FD4;
 void sub_0801B250(List *, void *);
-void sub_0801B2F4(List *, void *);
+void appendToObjectList(List *, void *);
 
 static inline void VCall(u8 *o, void *arg)
 {
@@ -20,7 +20,7 @@ void sub_08029300(void)
     List *l;
     do { mode = D_02006FD4; } while (0);
     if (mode != 0) {
-        sub_0801B2F4(&D_02006FC0, D_02006FD0[0].obj);
+        appendToObjectList(&D_02006FC0, D_02006FD0[0].obj);
         for (i = 1; i < D_02006FD4; i++) {
             s32 base;
             s32 off;
@@ -52,7 +52,7 @@ void sub_08029300(void)
                         j++;
                     } while (j < m->count);
                 }
-                sub_0801B2F4(l, obj);
+                appendToObjectList(l, obj);
             } else {
                 sub_0801B250(&D_02006FC0, obj);
             }

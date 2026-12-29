@@ -1,7 +1,7 @@
-s64 sub_08F6D43C(s32, s32);
-s32 sub_08F6D44A(s32 a, s32 b) { return sub_08F6D43C(a, b) >> 32; }
+s64 divideOv1(s32, s32);
+s32 sub_08F6D44A(s32 a, s32 b) { return divideOv1(a, b) >> 32; }
 
-s32 sub_08F6D658(s32 a, s32 b) { return a + (b * 0x18 + 0x14); }
+s32 getMpSpriteDataPtr(s32 a, s32 b) { return a + (b * 0x18 + 0x14); }
 
 struct O798 { u8 pad0[4]; u8 pad1[0x10]; u8 pad2[0x20]; s32 a34, a38, cnt; };
 extern void sub_08F6C188(void *, s32 *);

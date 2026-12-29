@@ -12,7 +12,7 @@ extern void sub_08F8DFA8(void *);
 extern void sub_08F75374(s32);
 extern void sub_08F7525C(void);
 
-void sub_08F6D84C(s32 unused, s32 h) {
+void letterboxMpBackground(s32 unused, s32 h) {
     vu16 *p;
     u32 v;
     u16 a, b;

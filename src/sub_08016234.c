@@ -1,8 +1,8 @@
 void sub_0802B0D4(void *, s32);
 void sub_0802B0C8(void *, u8);
-void sub_0801B8D8(void *, s32);
+void getObjPaletteSlot(void *, s32);
 void sub_0802B1F0(void *);
-extern u8 D_020094B0[];
+extern u8 gObjPaletteCache[];
 extern u8 D_02002C88[];
 
 typedef struct {
@@ -39,7 +39,7 @@ typedef struct {
 void sub_080162BC(Obj162BC *o) {
     s32 v = o->v18;
     if (v == 0) v = o->sub->v;
-    sub_0801B8D8(D_020094B0, v);
+    getObjPaletteSlot(gObjPaletteCache, v);
 }
 
 typedef struct {
@@ -49,7 +49,7 @@ typedef struct {
     s16 v38;
 } Obj162D8;
 
-Obj162D8 *sub_080162D8(Obj162D8 *o) {
+Obj162D8 *initSpriteAnimation(Obj162D8 *o) {
     sub_0802B1F0(o);
     o->p30 = D_02002C88;
     o->v34 = 0;

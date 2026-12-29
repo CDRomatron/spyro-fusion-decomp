@@ -12,37 +12,37 @@ struct Menu {
     EntList *list; Ent *x54; Ent *x58; Ent *x5C; u8 pad60[8];
     u32 state; s32 x6C; s32 x70; s32 x74; s32 x78;
 };
-extern GInput D_02006C04;
-extern u8 D_0805DB50[];
+extern GInput gInput;
+extern u8 sMsgGameOver[];
 extern u8 D_080E8A38[];
 void sub_08000278(void *, void *);
-s32 sub_08000208(s32);
-s32 sub_0800025C(s32, s32) __attribute__((const));
+s32 sinFixed30(s32);
+s32 divide(s32, s32) __attribute__((const));
 void sub_0800C484(Menu *);
-void sub_08014DA4(s32, s32);
-s32 sub_08014E08(s32);
-s32 sub_08014F20(void);
+void setCurrentLevelIndex(s32, s32);
+s32 getCurrentLevelIndex(s32);
+s32 getGameProgress(void);
 void sub_0801B1F0(EntList *);
-void sub_0801B5F8(void *);
-void sub_08026C8C(Menu *, s32, Vec2 *);
+void sendGameMessage(void *);
+void getMysteryGameCoverPosition(Menu *, s32, Vec2 *);
 void sub_08026CB4(Menu *);
-void sub_08026D10(Menu *, s32);
-s32 sub_08029C8C(void);
-void sub_08029B0C(s32, void *, s32);
+void setSpinResultState(Menu *, s32);
+s32 getSoundPlayer(void);
+void playSound(s32, void *, s32);
 static inline Vec2 ToFx(Vec2 *p) { Vec2 r = {0, 0}; r.x = p->x << 8; r.y = p->y << 8; return r; }
 static inline Vec2 FromFx(Vec2 *p) { Vec2 r = {0, 0}; r.x = p->x >> 8; r.y = p->y >> 8; return r; }
 static inline void Vis(Ent *e, s32 v) { e->x24 = v; }
 #define SETPOS(e, v) { Vec2 v_ = FromFx(v); (e)->pos = v_; }
 struct ScaleU { s32 x, y; u8 b[0]; ScaleU() {} ScaleU &Set(s32 a) { s32 v = a; do {} while (0); x = v; y = v; return *this; } };
 #define SetV(d, X, Y) { ScaleU t_; const ScaleU &p_ = t_; t_.Set(X); *(ScaleU *)(d) = p_; }
-struct ScaleS { s32 x, y; u8 b[0]; ScaleS(s32 s) { x = s; y = sub_0800025C(0x10000, s); } };
+struct ScaleS { s32 x, y; u8 b[0]; ScaleS(s32 s) { x = s; y = divide(0x10000, s); } };
 static inline void SetSclS(SclPair *d, const ScaleS &v) { *(ScaleS *)d = v; }
 #define SetS(d, s) SetSclS(d, ScaleS(s))
-#define CONFIRM_CASE() { Keys k = D_02006C04.Get(); if (k.now.b & 9) { s32 a = sub_08014F20(); sub_08014DA4(a, sub_08014E08(sub_08014F20()) - 1); sub_0801B5F8(D_0805DB50); sub_08026D10(o, 8); } }
+#define CONFIRM_CASE() { Keys k = gInput.Get(); if (k.now.b & 9) { s32 a = getGameProgress(); setCurrentLevelIndex(a, getCurrentLevelIndex(getGameProgress()) - 1); sendGameMessage(sMsgGameOver); setSpinResultState(o, 8); } }
 
 void sub_08026260(Menu *o)
 {
-    Keys keys = D_02006C04.Get();
+    Keys keys = gInput.Get();
     EntList *l;
     s32 i, tmp;
 
@@ -80,9 +80,9 @@ void sub_08026260(Menu *o)
             Vec2 t;
             o->x58->x24 = 0;
             o->state = 3;
-            sub_08026C8C(o, o->x40, &t);
+            getMysteryGameCoverPosition(o, o->x40, &t);
             SETPOS(o->x54, &t);
-            sub_08026C8C(o, o->x44, &t);
+            getMysteryGameCoverPosition(o, o->x44, &t);
             SETPOS(o->x5C, &t);
         } else {
             sub_08026CB4(o);
@@ -94,7 +94,7 @@ void sub_08026260(Menu *o)
             o->x78++;
             sub_0801B1F0(o->list);
             o->state = 2;
-            sub_08029B0C(sub_08029C8C(), D_080E8A38, 0x100);
+            playSound(getSoundPlayer(), D_080E8A38, 0x100);
         }
         break;
     case 2: {
@@ -103,8 +103,8 @@ void sub_08026260(Menu *o)
         Vec2 a = ToFx(&ea->pos);
         Vec2 b = ToFx(&eb->pos);
         Vec2 ta, tb;
-        sub_08026C8C(o, o->x70, &ta);
-        sub_08026C8C(o, o->x74, &tb);
+        getMysteryGameCoverPosition(o, o->x70, &ta);
+        getMysteryGameCoverPosition(o, o->x74, &tb);
         if (a.x == ta.x && b.x == tb.x) {
             o->state = 1;
             SetV(&ea->sclA, 0x100, 0x100);
@@ -123,12 +123,12 @@ void sub_08026260(Menu *o)
             if (d < 0) d = tb.x - ta.x;
             da = a.x - ta.x;
             if (da < 0) da = ta.x - a.x;
-            ang = sub_08000208((sub_0800025C(da << 8, d) * 180) << 4) >> 30;
+            ang = sinFixed30((divide(da << 8, d) * 180) << 4) >> 30;
             a.y -= ang;
             b.y += ang;
             half = d / 2;
             s32 qt = 0x4000;
-            k = sub_0800025C(qt, half >> 8);
+            k = divide(qt, half >> 8);
             v = d - da;
             if (v < half) v = 0x10000 - k * (v >> 8);
             else v = ((v - half) >> 8) * k + 0xC000;
@@ -152,9 +152,9 @@ void sub_08026260(Menu *o)
         Ent *f = o->list->items[o->sel];
         Ent *e = f;
         if (ToFx(&f->pos).y <= 0x3200) {
-            if (o->sel == o->x40) sub_08026D10(o, 5);
-            else if (o->sel == o->x44) sub_08026D10(o, 6);
-            else sub_08026D10(o, 7);
+            if (o->sel == o->x40) setSpinResultState(o, 5);
+            else if (o->sel == o->x44) setSpinResultState(o, 6);
+            else setSpinResultState(o, 7);
         } else {
             Vec2 q = ToFx(&e->pos);
             q.y -= 0x80;
@@ -164,13 +164,13 @@ void sub_08026260(Menu *o)
         break;
     }
     case 3: {
-        u32 dir = D_02006C04.keys.now.w & 0xF0;
+        u32 dir = gInput.keys.now.w & 0xF0;
         Vec2 t;
-        sub_08026C8C(o, o->sel, &t);
+        getMysteryGameCoverPosition(o, o->sel, &t);
         t.x += 0x800;
         Vec2 c = ToFx(&o->x58->pos);
         if (c.x == t.x) {
-            Keys k = D_02006C04.Get();
+            Keys k = gInput.Get();
             if (k.now.b & 1) {
                 o->x54->x24 = 0;
                 o->x5C->x24 = 0;

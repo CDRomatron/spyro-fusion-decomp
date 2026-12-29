@@ -14,8 +14,8 @@ void sub_0800764C(u8 *o) {
 
 extern u8 D_082E1F60[];
 void sub_0800027C(void *, s32, s32);
-void *sub_080162D8(s32, s32);
-s32 sub_08036DBC(s32);
+void *initSpriteAnimation(s32, s32);
+s32 allocateObject(s32);
 void sub_08007674(u8 *o, u8 mode) {
     if (o[0x36] != mode) {
         void *p;
@@ -27,16 +27,16 @@ void sub_08007674(u8 *o, u8 mode) {
         }
         *(void **)(o + 0x2C) = 0;
         if (o[0x36] != 0)
-            *(void **)(o + 0x2C) = sub_080162D8(sub_08036DBC(0x3C), D_082E1F60);
+            *(void **)(o + 0x2C) = initSpriteAnimation(allocateObject(0x3C), D_082E1F60);
     }
 }
 
-void sub_08007540(void);
-void sub_08007608(void);
+void drawCardCellSprite(void);
+void drawCardPreviewSprite(void);
 void sub_080076DC(u8 *o) {
     switch (*(s32 *)(o + 0x30)) {
     case 0: break;
-    case 1: sub_08007540(); break;
-    case 2: sub_08007608(); break;
+    case 1: drawCardCellSprite(); break;
+    case 2: drawCardPreviewSprite(); break;
     }
 }

@@ -26,7 +26,7 @@ typedef struct Owner {
 } Owner;
 
 extern void sub_08F90428(void *, Item *);
-extern void sub_08F93630(List *, s32);
+extern void mpListRemoveSwap(List *, s32);
 extern void sub_08F9633C(void *, void *, s32);
 extern u8 *sub_08F96C88(Item *);
 extern void _call_via_r2_08F8F288(void);
@@ -46,7 +46,7 @@ void sub_08F94CF4(Owner *o) {
             Item *it = ListGet(&o->b, j);
             if (*sub_08F96C88(it) & 1) {
                 if (it->unk1C != 0) {
-                    sub_08F93630(&o->b, j);
+                    mpListRemoveSwap(&o->b, j);
                     j--;
                     if (it != NULL)
                         it->vt->dtor((u8 *)it + it->vt->delta, 3);

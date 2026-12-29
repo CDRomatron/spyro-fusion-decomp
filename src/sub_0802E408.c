@@ -1,6 +1,6 @@
 typedef struct { s32 a0, a4, a8, aC, a10, a14, a18, a1C; } O34;
 s32 sub_08036DAC(s32);
-O34 *sub_0802E434(O34 *o, s32 a1, s32 a2, s32 a3) {
+O34 *initTileset(O34 *o, s32 a1, s32 a2, s32 a3) {
     s32 t;
     o->a0 = a1;
     o->a4 = a2;
@@ -25,10 +25,10 @@ void sub_0802E408(O08 *o, s32 flags) {
 
 extern s32 D_020070B8;
 extern s8 D_020070BC;
-extern void *D_02000F70;
+extern void *gBaseObjectVtable;
 void sub_0802E4B8(void *o, s32 flags) {
     D_020070B8 = 0;
     D_020070BC = 0;
-    *(void **)o = &D_02000F70;
+    *(void **)o = &gBaseObjectVtable;
     if (flags & 1) sub_08036DB4(o);
 }

@@ -2,10 +2,10 @@
 #define U16AT(p, o) (*(u16 *)((u8 *)(p) + (o)))
 #define S32AT(p, o) (*(s32 *)((u8 *)(p) + (o)))
 
-extern void sub_08F77A9C(void *, void *, u8);
+extern void gaxReadPatternRowOv1(void *, void *, u8);
 void D_08F77CD4(void *a);
-void sub_08F77F04(void *a);
-u8 sub_08F78080(void *a, void *b, s32 c, s32 d);
+void gaxUpdateMpVoiceState(void *a);
+u8 gaxMixVoiceOv1(void *a, void *b, s32 c, s32 d);
 
 u8 sub_08F77A08(void *arg0, void *arg1)
 {
@@ -21,11 +21,11 @@ u8 sub_08F77A08(void *arg0, void *arg1)
             u32 t = old - 1;
             U16AT(arg0, 0x24) = t;
             if ((t << 16) == 0) {
-                sub_08F77A9C(arg0, arg1, 1);
+                gaxReadPatternRowOv1(arg0, arg1, 1);
             }
         }
         if (U16AT(arg1, 0x10) != 0 && U8AT(arg1, 0x15) != 0) {
-            sub_08F77A9C(arg0, arg1, 0);
+            gaxReadPatternRowOv1(arg0, arg1, 0);
         }
     }
     v = S32AT(arg0, 0x2C);
@@ -38,9 +38,9 @@ u8 sub_08F77A08(void *arg0, void *arg1)
     } else {
         U8AT(arg0, 0x15) = r1 - 1;
     }
-    sub_08F77F04(arg0);
+    gaxUpdateMpVoiceState(arg0);
     if (U8AT(arg0, 0) != 0) {
         return 0;
     }
-    return sub_08F78080(arg0, arg1, S32AT(arg1, 0), 0);
+    return gaxMixVoiceOv1(arg0, arg1, S32AT(arg1, 0), 0);
 }

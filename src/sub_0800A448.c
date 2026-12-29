@@ -16,9 +16,9 @@ void sub_08F942D8(u8 *o) {
     }
 }
 
-extern s32 D_02006988[];
+extern s32 gBlockBreakerBounds[];
 void sub_0800A448(void) {
-    s32 *p = D_02006988;
+    s32 *p = gBlockBreakerBounds;
     s32 v0, v1, v2, v3;
     v0 = 0;
     v1 = 0x80 << 4;
@@ -44,16 +44,16 @@ void sub_08009778(Obj *o, s32 a) {
     o->zero = 0;
 }
 
-extern s32 D_020071FC;
-void sub_08009568(void *);
-void sub_0802FB48(void *);
+extern s32 gFrameCounter;
+void stepObjectAnimCounter(void *);
+void updateLevelObject(void *);
 struct V1 { s16 delta; s16 idx; void (*fn)(void *); };
 void sub_08009744(void *o) {
-    if (!(D_020071FC & 1)) {
+    if (!(gFrameCounter & 1)) {
         struct V1 *v;
-        sub_08009568(o);
+        stepObjectAnimCounter(o);
         v = (struct V1 *)((u8 *)*(void **)o + 0xC8);
         v->fn((u8 *)o + v->delta);
     }
-    sub_0802FB48(o);
+    updateLevelObject(o);
 }

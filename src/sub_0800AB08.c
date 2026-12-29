@@ -1,4 +1,4 @@
-extern void sub_0800AB68(void *);
+extern void processMovieChunks(void *);
 
 void sub_0800AB08(u8 *arg0) {
     u8 *p;
@@ -14,12 +14,12 @@ void sub_0800AB08(u8 *arg0) {
     c = *cnt;
     if (c < lim) {
         *cnt = c + 1;
-        sub_0800AB68(arg0);
+        processMovieChunks(arg0);
         return;
     }
     if (c == lim) {
         *cnt = c + 1;
-        sub_0800AB68(arg0);
+        processMovieChunks(arg0);
         *(s32 *)(arg0 + 0x2B4) = *(s32 *)(arg0 + 0x2B4) + 1;
         return;
     }
@@ -28,5 +28,5 @@ void sub_0800AB08(u8 *arg0) {
     d = *(s16 *)(v + 0x28);
     ((void (*)(u8 *, s32))*(void **)(v + 0x2C))(p + d, *(s32 *)(arg0 + 4));
     *cnt = 2;
-    sub_0800AB68(arg0);
+    processMovieChunks(arg0);
 }

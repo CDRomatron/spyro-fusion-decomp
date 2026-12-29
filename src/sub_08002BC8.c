@@ -13,29 +13,29 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s32 sub_08014BE8(u8 *, s32, s32, u8);               /* extern */
-s32 sub_08014E0C();                                 /* extern */
-s32 sub_08014F20();                                 /* extern */
+s32 getCurrentWorld();                                 /* extern */
+s32 getGameProgress();                                 /* extern */
 
 u8 sub_08002BC8(void *arg0) {
     s32 temp_r4;
     s32 var_r5;
 
-    sub_08014F20();
-    temp_r4 = sub_08014E0C();
+    getGameProgress();
+    temp_r4 = getCurrentWorld();
     var_r5 = 1;
-    if (sub_08014BE8(sub_08014F20(), temp_r4, 7, 0) <= 1) {
+    if (sub_08014BE8(getGameProgress(), temp_r4, 7, 0) <= 1) {
         var_r5 = 0;
     }
-    if (sub_08014BE8(sub_08014F20(), temp_r4, 8, 0) <= 1) {
+    if (sub_08014BE8(getGameProgress(), temp_r4, 8, 0) <= 1) {
         var_r5 = 0;
     }
-    if (sub_08014BE8(sub_08014F20(), temp_r4, 9, 0) <= 1) {
+    if (sub_08014BE8(getGameProgress(), temp_r4, 9, 0) <= 1) {
         var_r5 = 0;
     }
-    if (sub_08014BE8(sub_08014F20(), temp_r4, 0xA, 0) <= 1) {
+    if (sub_08014BE8(getGameProgress(), temp_r4, 0xA, 0) <= 1) {
         var_r5 = 0;
     }
-    if (sub_08014BE8(sub_08014F20(), temp_r4, 0xB, 0) <= 1) {
+    if (sub_08014BE8(getGameProgress(), temp_r4, 0xB, 0) <= 1) {
         var_r5 = 0;
     }
     return var_r5;

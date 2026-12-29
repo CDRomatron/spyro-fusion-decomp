@@ -1,11 +1,11 @@
-extern s32 sub_08005EDC(s32, s32);
+extern s32 calcScriptFrameIndex(s32, s32);
 typedef struct { u8 pad[0x17C]; s32 y; u8 pad2[0x1DC-0x180]; s32 state; } Obj;
 void sub_080224C4(Obj *o) {
   s32 *py;
   if (o->state != 5) {
     py = &o->y;
     if ((*py >> 8) <= 0x4F) {
-      s32 d = sub_08005EDC(0x02006924, 0x1E);
+      s32 d = calcScriptFrameIndex(0x02006924, 0x1E);
       s32 temp = *py;
       s32 v = (d << 9) + temp;
       *py = v;

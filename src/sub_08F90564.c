@@ -17,14 +17,14 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_08F90BAC(void *, void *, s32);          /* extern */
-s32 sub_08F9755C(void *, void *, s32);              /* extern */
+s32 mpIsWithinDistance(void *, void *, s32);              /* extern */
 
 void sub_08F90564(void *arg0, void *arg1) {
     s32 temp_r0;
 
     temp_r0 = M2C_FIELD(arg0, s32 *, 0xDC) - 1;
     M2C_FIELD(arg0, s32 *, 0xDC) = temp_r0;
-    if ((temp_r0 <= 0) && (M2C_FIELD(arg0, s32 *, 0xD0) == 0) && (M2C_FIELD(arg1, s32 *, 0x18) == 0) && ((sub_08F9755C(arg0 + 4, arg1 + 4, 0xC00) << 0x18) != 0)) {
+    if ((temp_r0 <= 0) && (M2C_FIELD(arg0, s32 *, 0xD0) == 0) && (M2C_FIELD(arg1, s32 *, 0x18) == 0) && ((mpIsWithinDistance(arg0 + 4, arg1 + 4, 0xC00) << 0x18) != 0)) {
         sub_08F90BAC(arg0, arg1, 1);
     }
 }

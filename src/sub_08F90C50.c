@@ -10,10 +10,10 @@ typedef struct {
     s32 fE8;
 } Obj;
 
-extern u8 D_03002158[];
+extern u8 gMpSession[];
 extern Vec2 D_0200E6D8;
 
-u8 *sub_08F903B8(Obj *);
+u8 *mpPaddleGetTimers(Obj *);
 void sub_08F90B80(Obj *);
 s32 sub_08F9550C(void *);
 void sub_08F96D1C(void *, Vec2 *);
@@ -21,7 +21,7 @@ Vec2 sub_08F974B4(Vec2 *, s32);
 
 void sub_08F90C50(Obj *o, u8 *flags) {
     if (o->spr != 0) {
-        if (sub_08F9550C(D_03002158) != 5 && ((*flags & 2) || (*(s32 *)(sub_08F903B8(o) + 4) & 0x1FFFE))) {
+        if (sub_08F9550C(gMpSession) != 5 && ((*flags & 2) || (*(s32 *)(mpPaddleGetTimers(o) + 4) & 0x1FFFE))) {
             sub_08F90B80(o);
             o->timer = 0x1E;
         } else {

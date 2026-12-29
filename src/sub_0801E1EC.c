@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK sub_0801D5FC(void *);                       /* extern */
-M2C_UNK sub_0802B0DC(s32, s32, s32);                /* extern */
+M2C_UNK playSpriteAnimation(s32, s32, s32);                /* extern */
 
 void sub_0801E1EC(void *arg0) {
     void *temp_r0;
 
     temp_r0 = M2C_FIELD(arg0, void **, 0x25C);
     if (temp_r0 != NULL) {
-        sub_0802B0DC(M2C_FIELD(temp_r0, s32 *, 0x1C0), 0x0829E5E0, 0);
+        playSpriteAnimation(M2C_FIELD(temp_r0, s32 *, 0x1C0), 0x0829E5E0, 0);
     }
     sub_0801D5FC(arg0);
 }

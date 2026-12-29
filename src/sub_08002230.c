@@ -11,7 +11,7 @@ void sub_08001EA4(BitSet *b, u32 *src) {
 }
 
 extern void sub_08000278(void *, s32);
-extern void sub_0802FC68(void *);
+extern void drawLevelObject(void *);
 
 void sub_08002230(u8 *arg0) {
     u8 *t2;
@@ -21,7 +21,7 @@ void sub_08002230(u8 *arg0) {
         t1 = *(u8 **)t2;
         sub_08000278(t2 + *(s16 *)(t1 + 0x18), *(s32 *)(t1 + 0x1C));
     }
-    sub_0802FC68(arg0);
+    drawLevelObject(arg0);
 }
 
 extern void sub_08028E1C(void);

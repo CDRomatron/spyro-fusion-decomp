@@ -1,10 +1,10 @@
 extern void sub_0802B1D4(void *, s32);
-extern void sub_0802B0DC(void *, s32, s32);
+extern void playSpriteAnimation(void *, s32, s32);
 extern void sub_08000310(void *, s32);
 
 void sub_0802F8C4(u8 *o) {
     sub_0802B1D4(*(void **)(o + 0x1C0), *(s32 *)(o + 0x21C));
-    sub_0802B0DC(*(void **)(o + 0x1C0), *(s32 *)(o + 0x21C), 0);
+    playSpriteAnimation(*(void **)(o + 0x1C0), *(s32 *)(o + 0x21C), 0);
     *(s32 *)(o + 0x1E0) = 0;
 }
 

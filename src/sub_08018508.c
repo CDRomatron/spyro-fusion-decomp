@@ -18,7 +18,7 @@ void sub_08017B08(struct Sub14 *);
 void *sub_08036DAC(s32);
 void sub_080364B4(void);
 
-u8 *sub_0801840C(s32 i) {
+u8 *getLinkPlayerInput(s32 i) {
     return D_02006C18[i].unk14;
 }
 
@@ -44,4 +44,4 @@ struct Obj18508 *sub_08018530(struct Obj18508 *o) {
     return o;
 }
 
-void sub_08018294(void) { sub_080364B4(); }
+void getLocalPlayerId(void) { sub_080364B4(); }

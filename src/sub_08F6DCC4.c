@@ -1,5 +1,5 @@
 extern u32 D_0300068C[];
-void sub_08F740DC(void *, u32, s32);
+void playMpSpriteAnimation(void *, u32, s32);
 struct Spr {
     u8 pad[0x14];
     u8 sub[0x4C];
@@ -9,5 +9,5 @@ struct Spr {
 };
 void sub_08F6DCC4(struct Spr *o, s32 i) {
     o->pal = i;
-    sub_08F740DC(o->sub, D_0300068C[i], 0);
+    playMpSpriteAnimation(o->sub, D_0300068C[i], 0);
 }

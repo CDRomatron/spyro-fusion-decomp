@@ -26,6 +26,6 @@ void sub_08F9A39C(u8 *p) {
 void sub_08F99982(void) {
 }
 
-s32 sub_08F9764C(s32 **o) {
+s32 mpGetString(s32 **o) {
     return **o;
 }

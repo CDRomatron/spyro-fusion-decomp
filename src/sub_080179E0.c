@@ -1,15 +1,15 @@
-void sub_08005C14(void *);
+void updateScriptSequence(void *);
 void sub_08005D40(void *);
-s32 sub_08029C8C(void);
-void sub_08029B0C(s32, void *, s32);
+s32 getSoundPlayer(void);
+void playSound(s32, void *, s32);
 extern u8 D_080E899C[];
 struct S6C04 { u8 pad[0xC]; u8 flags; };
-extern struct S6C04 D_02006C04;
-s32 sub_08005F04(void *);
-s32 sub_0800026A(s32, s32);
+extern struct S6C04 gInput;
+s32 getScriptState(void *);
+s32 modulo(s32, s32);
 void sub_08017674(void *);
-void sub_0802FB48(void *);
-extern s32 D_020071FC;
+void updateLevelObject(void *);
+extern s32 gFrameCounter;
 extern s32 D_0805E0C4[];
 
 struct PtrList { s32 *items; s32 cap; s32 count; };
@@ -41,31 +41,31 @@ s32 sub_08017ACC(s32 *arg0, s32 result) {
 }
 
 void sub_08017550(u8 *arg0) {
-    sub_08005C14(arg0);
+    updateScriptSequence(arg0);
     switch (*(s32 *)(arg0 + 0x68)) {
     case 3:
     case 4:
         sub_08005D40(arg0);
-        if (D_02006C04.flags & 1) {
-            sub_08029B0C(sub_08029C8C(), D_080E899C, 0x100);
+        if (gInput.flags & 1) {
+            playSound(getSoundPlayer(), D_080E899C, 0x100);
         }
         break;
     }
 }
 
 void sub_080176E4(u8 *arg0) {
-    switch (sub_08005F04((void *)0x02006924)) {
+    switch (getScriptState((void *)0x02006924)) {
     case 1:
     case 3:
     case 4: {
-        s32 *g = &D_020071FC;
+        s32 *g = &gFrameCounter;
         s32 *tab = D_0805E0C4;
         s32 *t = &tab[*(s32 *)(arg0 + 0x1E4)];
-        if (sub_0800026A(*g, *t) == 0) {
+        if (modulo(*g, *t) == 0) {
             sub_08017674(arg0);
         }
         break;
     }
     }
-    sub_0802FB48(arg0);
+    updateLevelObject(arg0);
 }

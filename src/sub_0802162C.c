@@ -11,14 +11,14 @@ typedef struct View {
 
 extern u8 D_02004158[];
 
-void sub_080212B8(View *v, Rect *r)
+void setTextRect(View *v, Rect *r)
 {
     v->r = *r;
     v->pos.x = v->r.x;
     v->pos.y = v->r.y;
 }
 
-View *sub_080212D0(View *v)
+View *initTextWriter(View *v)
 {
     Rect r;
     s32 w, h;
@@ -30,7 +30,7 @@ View *sub_080212D0(View *v)
     r.y = 0;
     r.w = w;
     r.h = h;
-    sub_080212B8(v, &r);
+    setTextRect(v, &r);
     v->f24 = 0;
     return v;
 }

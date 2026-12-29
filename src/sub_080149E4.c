@@ -13,17 +13,17 @@ struct Grid {
     u8 pad1CC[0x1DE - 0x1CC];
     u8 flags[8];
 };
-s32 sub_08014898(struct Grid *, s32, s32);
+s32 getMainLevel(struct Grid *, s32, s32);
 
 void sub_080149E4(struct Grid *g, s32 a, s32 b)
 {
     s32 cur, n;
 
     if (g->unk28 == 0)
-        cur = g->cells[a][sub_08014898(g, a, b)];
+        cur = g->cells[a][getMainLevel(g, a, b)];
     else
         cur = g->unk1C8;
     n = cur + 1;
     if (n <= 4)
-        g->cells[a][sub_08014898(g, a, b)] = n;
+        g->cells[a][getMainLevel(g, a, b)] = n;
 }

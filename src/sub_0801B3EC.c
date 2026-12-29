@@ -38,7 +38,7 @@ void sub_0801B3EC(void) {
     D_02006F38 = 0;
 }
 
-void sub_0801B470(List *l) {
+void drawScreenObjects(List *l) {
     Node *p = l->head;
     if ((u8 *)p != (u8 *)l + 4) {
         do {

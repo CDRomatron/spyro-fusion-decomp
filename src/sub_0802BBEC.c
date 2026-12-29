@@ -3,8 +3,8 @@ struct VObj { struct VEntry *vt; };
 void sub_0802B9D0(void);
 void sub_0802CF30(s32);
 void sub_080304D0(void *, s32);
-void sub_0802FC68(void *);
-void sub_0801EB24(void *, void *);
+void drawLevelObject(void *);
+void handleLevelPlayerMessage(void *, void *);
 extern u8 D_02005158[];
 typedef struct { void *vt; u8 pad[0x270]; struct VObj *child; } O2BB50;
 
@@ -27,7 +27,7 @@ void sub_0802BB50(O2BB50 *arg0, s32 arg1) {
 void sub_0802BB20(O2BB50 *arg0) {
     struct VObj *o;
     struct VEntry *vt;
-    sub_0802FC68(arg0);
+    drawLevelObject(arg0);
     o = arg0->child;
     vt = o->vt;
     ((void (*)(void *))vt[3].fn)((u8 *)o + vt[3].delta);
@@ -37,5 +37,5 @@ typedef struct { u8 pad[0x3DC]; s32 cnt; } O2BBEC;
 void sub_0802BBEC(O2BBEC *o, s32 *ev) {
     if (ev[1] == 0xE)
         o->cnt++;
-    sub_0801EB24(o, ev);
+    handleLevelPlayerMessage(o, ev);
 }

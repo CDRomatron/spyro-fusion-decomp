@@ -9,7 +9,7 @@ typedef struct {
     s32 x28;
 } Gfx;
 void *sub_08036DAC(s32);
-void sub_0803B2F8(const void *, void *, u32);
+void CpuSet(const void *, void *, u32);
 extern void sub_0801A098(u8 *, u8);
 void sub_0801A194(Gfx *);
 void memcpy(void *, const void *, u32);
@@ -23,7 +23,7 @@ Gfx *sub_0801A33C(Gfx *g, void *src, s32 size, s32 c, Blk24 *info, Byte1 flag)
     memcpy(&g->info, info, 0x18);
     g->x28 = 0;
     g->buf = sub_08036DAC(g->size);
-    sub_0803B2F8(g->src, g->buf, ((g->size / 4) & 0x1FFFFF) | 0x04000000);
+    CpuSet(g->src, g->buf, ((g->size / 4) & 0x1FFFFF) | 0x04000000);
     sub_0801A098(g, 0);
     ((u8 *)g)[0x27] = f;
     if (f) {

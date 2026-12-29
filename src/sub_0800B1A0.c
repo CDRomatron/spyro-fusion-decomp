@@ -1,4 +1,4 @@
-s32 sub_0800AA00();
+s32 initMoviePlayback();
 s32 sub_0800AEFC();
 void sub_0800AF00();
 void sub_0800AF38();
@@ -10,7 +10,7 @@ void sub_0800B1A0(u8 *o, s32 *q) {
         switch (q[1]) {
         case 0:
             a2 = q[2];
-            sub_0800AA00(o + 0x18, a2, *(s32 *)(o + 8), *(s32 *)(o + 0xC) << 1);
+            initMoviePlayback(o + 0x18, a2, *(s32 *)(o + 8), *(s32 *)(o + 0xC) << 1);
             *(s32 *)(o + 0x10) = 1;
             *(s32 *)(o + 0x14) = 0;
             break;

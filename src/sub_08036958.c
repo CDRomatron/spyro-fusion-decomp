@@ -1,4 +1,4 @@
-void sub_08031C08(s32, void *);
+void setInterruptHandler(s32, void *);
 void sub_080369A4(void);
 
 void sub_08036958(void) {
@@ -18,7 +18,7 @@ void sub_08036958(void) {
     p[0x5] = 0;
     p[0x4] = 0;
     p[0xC] = 0;
-    sub_08031C08(0, fp);
+    setInterruptHandler(0, fp);
     {
         u16 v = *(vu16 *)0x04000200;
         *(vu16 *)0x04000200 = v | 1;

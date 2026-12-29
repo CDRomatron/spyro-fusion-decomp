@@ -1,8 +1,8 @@
 typedef struct { s32 a; s32 type; s32 val; } Msg;
-void sub_0800DC50(void *, Msg *);
+void handleDefaultMessage(void *, Msg *);
 void sub_08014DF4(s32, s32);
-s32 sub_08014F20(void);
-void sub_0801B5F8(Msg *);
+s32 getGameProgress(void);
+void sendGameMessage(Msg *);
 void memcpy(void *, const void *, s32);
 void memset(void *, s32, s32);
 
@@ -17,17 +17,17 @@ void sub_080355E8(struct S355E *o, Msg *m) {
     case 0x1B: {
         Msg a, b, c;
         if (o->f1DC == -1)
-            sub_08014DF4(sub_08014F20(), o->f1E0);
+            sub_08014DF4(getGameProgress(), o->f1E0);
         else
-            sub_08014DF4(sub_08014F20(), o->f1DC);
+            sub_08014DF4(getGameProgress(), o->f1DC);
         memset(&c, 0, sizeof(Msg));
         *(s32 *)((u8 *)&c + 4) = 0x24;
         *(s32 *)((u8 *)&c + 8) = o->f1E0;
         memcpy(&b, &c, sizeof(Msg));
         memcpy(&a, &b, sizeof(Msg));
-        sub_0801B5F8(&a);
+        sendGameMessage(&a);
         break;
     }
     }
-    sub_0800DC50(o, m);
+    handleDefaultMessage(o, m);
 }

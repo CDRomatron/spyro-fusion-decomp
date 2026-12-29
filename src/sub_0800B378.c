@@ -1,6 +1,6 @@
 
 typedef struct { s32 x, y; } Vec2;
-s32 sub_08031824(Vec2 *a, Vec2 *b, s32 r) {
+s32 isPointWithinRadius(Vec2 *a, Vec2 *b, s32 r) {
     s32 dx, dy, sx, sy, sum, sr;
     dx = b->x - a->x;
     dy = b->y - a->y;
@@ -22,9 +22,9 @@ void sub_0800B378(u8 *o, s32 flags) {
     if (flags & 1) sub_08036DB4(o);
 }
 
-void sub_0800AA00(u8 *, s32, s32, s32);
-void sub_0800B35C(u8 *o, s32 a) {
-    sub_0800AA00(o + 0x18, a, *(s32 *)(o + 8), *(s32 *)(o + 0xC) << 1);
+void initMoviePlayback(u8 *, s32, s32, s32);
+void playMovie(u8 *o, s32 a) {
+    initMoviePlayback(o + 0x18, a, *(s32 *)(o + 8), *(s32 *)(o + 0xC) << 1);
     *(s32 *)(o + 0x10) = 1;
     *(s32 *)(o + 0x14) = 0;
 }

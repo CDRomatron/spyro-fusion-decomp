@@ -15,7 +15,7 @@ extern s32 D_03002348[4];
 extern void sub_08F752F4(s32);
 extern void sub_08F7525C(void);
 
-void sub_08F6E9B0(struct Track *t, s32 a, s32 b) {
+void initMpMatchState(struct Track *t, s32 a, s32 b) {
     s32 i;
     t->unk50 = 0;
     t->unk54 = a;

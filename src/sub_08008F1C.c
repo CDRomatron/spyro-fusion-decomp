@@ -1,4 +1,4 @@
-extern s32 sub_0800025C(s32, s32);
+extern s32 divide(s32, s32);
 u16 sub_08008F1C(u16 arg0)
 {
   s32 r = arg0 & 0x1F;
@@ -10,7 +10,7 @@ u16 sub_08008F1C(u16 arg0)
   s32 var_r0_3;
   s32 var_r2;
   s32 temp_r2;
-  temp_r0_2 = sub_0800025C((r + g) + b, 3);
+  temp_r0_2 = divide((r + g) + b, 3);
   var_r0 = temp_r0_2 * 3;
   if (var_r0 < 0) var_r0 += 3;
   temp_r2 = var_r0 >> 2;

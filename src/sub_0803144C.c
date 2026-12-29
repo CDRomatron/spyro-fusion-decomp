@@ -1,6 +1,6 @@
-extern u8 D_02007100[];
-void sub_08031418(void);
-s32 sub_0800026A(s32, s32);
+extern u8 gBlendRegisters[];
+void applyBlendRegisters(void);
+s32 modulo(s32, s32);
 void sub_08018F98(void);
 s32 sub_08019224(void);
 void sub_08022BBC(s32, s32);
@@ -17,7 +17,7 @@ void sub_0803144C(void)
   sub_08019224();
   r5 = sub_08022BC0();
   ;
-  sub_08022BBC(sub_08019224(), sub_0800026A(r5 + 1, 0x18));
+  sub_08022BBC(sub_08019224(), modulo(r5 + 1, 0x18));
   sub_08018F98();
   sub_08031C4C();
   if ((r5 == 0x17) || ((0x300 & (~(*((u16 *) 0x04000130)))) == 0x300))

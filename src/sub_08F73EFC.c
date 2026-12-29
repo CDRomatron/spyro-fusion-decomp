@@ -22,7 +22,7 @@ typedef struct {
     void *vt;
 } ObjF2C;
 extern u8 D_03000EAC[];
-void sub_08F740DC(ObjF2C *o);
+void playMpSpriteAnimation(ObjF2C *o);
 ObjF2C *sub_08F73F2C(ObjF2C *o, s32 dummy) {
     u8 *p;
     o->vt = &D_03000EAC;
@@ -33,6 +33,6 @@ ObjF2C *sub_08F73F2C(ObjF2C *o, s32 dummy) {
     *p++ = dummy;
     *p = dummy;
     o->a18 = dummy;
-    sub_08F740DC(o);
+    playMpSpriteAnimation(o);
     return o;
 }

@@ -7,15 +7,15 @@ u32 sub_08036848(u32 *p) {
 }
 
 typedef struct { s32 a, b, c, d, e; } S;
-extern S D_0200A0C8;
+extern S gLinkSendQueue;
 void sub_08036DA4(void);
 void sub_080364A0(void) {
-    if (D_0200A0C8.a != 0) sub_08036DA4();
+    if (gLinkSendQueue.a != 0) sub_08036DA4();
 }
 
 s32 sub_08036DAC(s32);
 void sub_08036480(void) {
-    S *d = &D_0200A0C8;
+    S *d = &gLinkSendQueue;
     s32 one = 0x10;
     s32 zero = 0;
     d->b = zero;

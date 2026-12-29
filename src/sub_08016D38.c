@@ -1,9 +1,9 @@
-extern u8 D_02006924[];
+extern u8 gScriptController[];
 extern u8 D_0805E048[];
-s32 sub_08005F04(s32);
+s32 getScriptState(s32);
 void sub_08016C1C(void *, s32);
-void sub_0802FB48(void *);
-void sub_080302B4(void *, void *, s32);
+void updateLevelObject(void *);
+void setObjectInterpPos(void *, void *, s32);
 typedef struct 
 {
   s32 a;
@@ -18,10 +18,10 @@ typedef struct
 void sub_08016D7C(O16D7C *o);
 extern u8 D_082A1F20[];
 void sub_08016CCC(void);
-s32 sub_0800DC50(void);
-void sub_0802B1B0(void *, s32);
-void sub_0802B0DC(void *, s32, s32);
-void sub_0802B00C(void *, s32);
+s32 handleDefaultMessage(void);
+void setSpriteFrame(void *, s32);
+void playSpriteAnimation(void *, s32, s32);
+void setSpriteAnimationMode(void *, s32);
 typedef struct 
 {
   u8 pad[4];
@@ -34,17 +34,17 @@ typedef struct
 } O16D38;
 inline static void d1(void **p)
 {
-  sub_0802B1B0(*p, 0);
+  setSpriteFrame(*p, 0);
 }
 
 inline static void d2(void **p)
 {
-  sub_0802B0DC(*p, (s32) (&D_082A1F20), 0);
+  playSpriteAnimation(*p, (s32) (&D_082A1F20), 0);
 }
 
 inline static void d3(void **p)
 {
-  sub_0802B00C(*p, 0);
+  setSpriteAnimationMode(*p, 0);
 }
 
 u8 sub_08016D38(O16D38 *o, A16D38 *a)
@@ -61,12 +61,12 @@ u8 sub_08016D38(O16D38 *o, A16D38 *a)
   }
   if (a)
   {
-    r = (u8) sub_0800DC50();
+    r = (u8) handleDefaultMessage();
     goto end;
   }
   else
   {
-    r = (u8) sub_0800DC50();
+    r = (u8) handleDefaultMessage();
     goto end;
   }
   c26:

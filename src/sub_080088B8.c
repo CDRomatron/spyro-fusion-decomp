@@ -1,5 +1,5 @@
 extern s32 sub_0800027C(void *, s32, s32);
-extern s32 sub_08001F4C(void *, s32);
+extern s32 clearBit(void *, s32);
 extern s32 sub_08008874(u8 *);
 extern s32 sub_08019894(u8 *, s32);
 void sub_080088B8(u8 *o, s32 arg1)
@@ -13,25 +13,25 @@ void sub_080088B8(u8 *o, s32 arg1)
   do
   {
     a = i;
-    sub_08001F4C(*((void **) (o + 0x50)), a);
+    clearBit(*((void **) (o + 0x50)), a);
     a = i + 1;
-    sub_08001F4C(*((void **) (o + 0x50)), a);
+    clearBit(*((void **) (o + 0x50)), a);
     a = i + 2;
-    sub_08001F4C(*((void **) (o + 0x50)), a);
+    clearBit(*((void **) (o + 0x50)), a);
     a = i + 3;
-    sub_08001F4C(*((void **) (o + 0x50)), a);
+    clearBit(*((void **) (o + 0x50)), a);
     a = i + 4;
-    sub_08001F4C(*((void **) (o + 0x50)), a);
+    clearBit(*((void **) (o + 0x50)), a);
     a = i + 5;
-    sub_08001F4C(*((void **) (o + 0x50)), a);
+    clearBit(*((void **) (o + 0x50)), a);
     a = i + 6;
-    sub_08001F4C(*((void **) (o + 0x50)), a);
+    clearBit(*((void **) (o + 0x50)), a);
     a = i + 7;
-    sub_08001F4C(*((void **) (o + 0x50)), a);
+    clearBit(*((void **) (o + 0x50)), a);
     a = i + 8;
-    sub_08001F4C(*((void **) (o + 0x50)), a);
+    clearBit(*((void **) (o + 0x50)), a);
     a = i + 9;
-    sub_08001F4C(*((void **) (o + 0x50)), a);
+    clearBit(*((void **) (o + 0x50)), a);
     i = i + 0xA;
   }
   while (i <= 0xC7);

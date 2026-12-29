@@ -4,11 +4,11 @@ struct S1004 {
     s32 *arr;
     s32 count;
 };
-extern void sub_0800025C(s32, s32);
-extern s32 sub_08000208(void);
-extern s32 sub_08000204(s32, s32);
+extern void divide(s32, s32);
+extern s32 sinFixed30(void);
+extern s32 multiplyFixed30(s32, s32);
 extern s32 *sub_08036DAC(s32);
-extern void sub_080368CC(void *);
+extern void addVBlankCallback(void *);
 extern void sub_08000EC8(void);
 
 void *sub_08001004(struct S1004 *o, s32 a1, s32 a2, s32 a3)
@@ -28,11 +28,11 @@ void *sub_08001004(struct S1004 *o, s32 a1, s32 a2, s32 a3)
     i = 0;
     if (i < o->count) {
         do {
-            sub_0800025C(i << 12, o->count);
-            o->arr[i] = sub_08000204(a3, sub_08000208());
+            divide(i << 12, o->count);
+            o->arr[i] = multiplyFixed30(a3, sinFixed30());
             i++;
         } while (i < o->count);
     }
-    sub_080368CC(&sub_08000EC8);
+    addVBlankCallback(&sub_08000EC8);
     return o;
 }

@@ -2,7 +2,7 @@ struct VtEntry2 { s16 delta; s16 idx; void (*fn)(void *, s32); };
 struct VObj2 { struct VtEntry2 *vt; };
 struct PtrList2 { s32 f0; struct VObj2 **data; s32 cap; s32 count; };
 
-void sub_0801B2F4(struct PtrList2 *l, struct VObj2 *p) {
+void appendToObjectList(struct PtrList2 *l, struct VObj2 *p) {
     s32 n = l->count;
     if (n < l->cap) {
         l->data[n] = p;

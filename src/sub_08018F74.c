@@ -15,7 +15,7 @@ s32 sub_08018F74(void *arg0, s32 arg1, s32 arg2) {
     return b * a + c;
 }
 
-s32 sub_08031650(s32);
+s32 disableBg(s32);
 s32 sub_08036DA4(void);
 s32 sub_08036DB4(void *);
 s32 sub_0800027C(void *, s32, s32);
@@ -25,7 +25,7 @@ void sub_08018E14(void *arg0, s32 arg1) {
     void *inner;
 
     *(s32 *)((u8 *)arg0 + 0x68) = 0x02003550;
-    sub_08031650(*(s32 *)((u8 *)arg0 + 0x64));
+    disableBg(*(s32 *)((u8 *)arg0 + 0x64));
     p = *(void **)((u8 *)arg0 + 0x30);
     if (p != NULL) {
         inner = *(void **)((u8 *)p + 0xC);

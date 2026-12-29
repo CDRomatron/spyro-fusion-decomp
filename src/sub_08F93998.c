@@ -5,7 +5,7 @@ extern s32 D_030024A8;
 extern struct VObj *D_030024AC[];
 void *sub_08F717BC(void);
 void sub_08F7167C(void *, s32);
-extern void sub_08F71694(u8 *, s32, u8);
+extern void addMpScreenObject(u8 *, s32, u8);
 
 void sub_08F71774(void) {
     s32 i;
@@ -17,7 +17,7 @@ void sub_08F71774(void) {
 }
 
 void sub_08F717E8(s32 a) {
-    sub_08F71694(sub_08F717BC(), a, 0);
+    addMpScreenObject(sub_08F717BC(), a, 0);
 }
 
 void sub_08F717FC(s32 a) {

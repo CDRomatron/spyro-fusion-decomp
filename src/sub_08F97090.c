@@ -1,5 +1,5 @@
 /* identical to sub_08F75058 (matched), with its names changed by decompdecomp */
-void sub_08F8DC88(s32, s32);
+void setMpInterruptHandler(s32, s32);
 void sub_08F97090(void) {
     vu16 *ime = (vu16 *)0x04000208;
     u16 imeSave, ieSave;
@@ -15,7 +15,7 @@ void sub_08F97090(void) {
         *ie = ieSave & -m;
         *ime = imeSave;
     }
-    sub_08F8DC88(6, 0);
+    setMpInterruptHandler(6, 0);
     {
         vu16 *ie = (vu16 *)0x04000200;
         imeSave = *ime;
@@ -25,5 +25,5 @@ void sub_08F97090(void) {
         *ie = ieSave & -m;
         *ime = imeSave;
     }
-    sub_08F8DC88(7, 0);
+    setMpInterruptHandler(7, 0);
 }

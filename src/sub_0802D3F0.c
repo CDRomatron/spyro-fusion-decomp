@@ -2,10 +2,10 @@ typedef struct { s32 x, y; } Vec2i;
 typedef struct { s32 x, y, w, h; } Rect;
 extern u8 D_02005960[];
 extern u8 D_0805F214[];
-void sub_0802D18C(void *);
+void setTextLabelText(void *);
 void sub_0802B324(void *);
-void sub_080212B8(void *, void *);
-void *sub_08020E08(void *);
+void setTextRect(void *, void *);
+void *advanceTextLayoutToFit(void *);
 
 typedef struct {
     void *vt;
@@ -24,7 +24,7 @@ static inline void RectSet(Rect *r, s32 x, s32 y, s32 w, s32 h) {
     r->h = h;
 }
 
-Obj *sub_0802D26C(Obj *o, s32 unused, Vec2i *pos, s32 a) {
+Obj *initTextLabel(Obj *o, s32 unused, Vec2i *pos, s32 a) {
     s32 *p;
     o->vt = D_02005960;
     o->pos = *pos;
@@ -33,7 +33,7 @@ Obj *sub_0802D26C(Obj *o, s32 unused, Vec2i *pos, s32 a) {
     o->b = D_0805F214;
     RectSet(&o->rect, pos->x, pos->y, 240 - pos->x, 160 - pos->y);
     o->flag = 0;
-    sub_0802D18C(o);
+    setTextLabelText(o);
     return o;
 }
 
@@ -59,7 +59,7 @@ s32 sub_0802D410(Seq *s) {
 
 void sub_0802D424(Seq *s) {
     u8 *c = s->c;
-    sub_080212B8(c, s->pad0C);
+    setTextRect(c, s->pad0C);
     s->cur = s->next;
-    s->next = sub_08020E08(c);
+    s->next = advanceTextLayoutToFit(c);
 }

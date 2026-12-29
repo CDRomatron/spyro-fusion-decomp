@@ -1,6 +1,6 @@
 extern s32 sub_0802D69C(void);
 extern void sub_0802D6F8(void *);
-extern u8 D_02006C04[];
+extern u8 gInput[];
 void sub_0802D770(u8 *o);
 s32 sub_0802C2E8(u8 *o)
 {
@@ -25,8 +25,8 @@ s32 sub_0802C2E8(u8 *o)
   return r;
 }
 
-extern void sub_080181E0(s32);
-void sub_0802EC3C(u8 *o, s32 a);
-extern s32 sub_08001D88(s32);
-extern s32 sub_08018294(void);
+extern void sendLinkCommand(s32);
+void setTradeState(u8 *o, s32 a);
+extern s32 isBitSetEmpty(s32);
+extern s32 getLocalPlayerId(void);
 s32 sub_0802EC58(u8 *o);

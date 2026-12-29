@@ -1,8 +1,8 @@
-void sub_0802FB48(void);
-s32 sub_0802F9DC(void *a, s32 b, s32 c, u8 d, u8 e);
+void updateLevelObject(void);
+s32 initSpriteLevelObject(void *a, s32 b, s32 c, u8 d, u8 e);
 
 void sub_0800211C(void *o) {
-    sub_0802FB48();
+    updateLevelObject();
     *((u8 *)o + 0x15C) = -0x11 & *((u8 *)o + 0x15C);
 }
 
@@ -15,7 +15,7 @@ void sub_0800210C(s32 *dst, s32 a, s32 b) {
 
 void *sub_08002138(void *o, s32 a, s32 b, u8 c, u8 d) {
     u8 v;
-    sub_0802F9DC(o, a, b, c, d);
+    initSpriteLevelObject(o, a, b, c, d);
     *(s32 *)o = 0x020011A8;
     *(s32 *)((u8 *)o + 0x1A4) = 0x19;
     v = *((u8 *)o + 0x15C);

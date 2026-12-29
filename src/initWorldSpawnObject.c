@@ -1,0 +1,106 @@
+typedef s32 M2C_UNK;
+M2C_UNK initSpriteLevelObject(void *, s32, s32, s32);
+M2C_UNK allocateObject(s32);
+s32 getRandomNumber(void);
+s32 modulo(s32, s32);
+M2C_UNK sub_0800027C(void *, s32, s32);
+M2C_UNK sub_08004460(void *);
+M2C_UNK sub_0800DBA0(void *, s32);
+M2C_UNK sub_0800DCFC(void *, s32);
+s32 initSpriteAnimation(s32, s32);
+s32 sub_08019D04(void);
+M2C_UNK sub_0801B668(void *);
+s32 initSprite(s32, s32, void *);
+typedef struct 
+{
+  u8 pad0 : 1;
+  u8 f1 : 1;
+  u8 f2 : 1;
+  u8 pad : 5;
+} BitsB;
+/**
+ * Initializes a spawned world-map object with a random X position in the given range, sets up its
+ * animations and sprite, then registers it on screen.
+ */
+void *initWorldSpawnObject(void *obj, s32 minX, s32 maxX, u8 param)
+{
+  volatile s8 unusedByte;
+  volatile s32 posX;
+  volatile s32 posY;
+  s32 currentY;
+  s32 spriteAlloc;
+  s32 randomX;
+  s32 randomXFixed;
+  void *posField;
+  void *spriteData;
+  void *spriteData2;
+  int objectType;
+  void *spriteEntry;
+  void *spriteEntry2;
+  s32 animScript;
+  s32 positionData;
+  s32 flags;
+  s32 savedY;
+  animScript = 0x0829AB14;
+  positionData = 0x0803C94C;
+  unusedByte = 0;
+  initSpriteLevelObject(obj, animScript, positionData, 0);
+  *((s32 *) (((s8 *) obj) + 0)) = 0x02001628;
+  *((s32 *) (((s8 *) obj) + 0x1DC)) = -1;
+  *((s32 *) (((s8 *) obj) + 0x1E0)) = -1;
+  *((s32 *) (((s8 *) obj) + 0x1E4)) = -1;
+  *((s32 *) (((s8 *) obj) + 0x1E8)) = 0;
+  *((s32 *) (((s8 *) obj) + 0x1EC)) = 0;
+  *((s8 *) (((s8 *) obj) + 0x1F0)) = 0;
+  *((s32 *) (((s8 *) obj) + 0x204)) = 0;
+  *((s32 *) (((s8 *) obj) + 0x208)) = 0;
+  *((s32 *) (((s8 *) obj) + 0x20C)) = 0;
+  *((u8 *) (((s8 *) obj) + 0x210)) = param;
+  flags = *((u8 *)((s8 *)obj + 0x15C));
+  flags = (flags & ~0x20) | 0x20;
+  *((u8 *)((s8 *)obj + 0x15C)) = flags;
+  allocateObject(0x30);
+  sub_0800DBA0(obj, sub_08019D04());
+  ((BitsB *) (((u8 *) obj) + 0x15C))->f1 = 0;
+  ((BitsB *) (((u8 *) obj) + 0x15C))->f2 = 0;
+  sub_0800DCFC(obj, 0x3F);
+  randomX = minX + modulo(getRandomNumber(), maxX - minX);
+  posField = obj + 0x178;
+  currentY = *((s32 *) (((s8 *) posField) + 4));
+  posX = *((s32 *) (((s8 *) obj) + 0x178));
+  posY = currentY;
+  randomXFixed = randomX << 8;
+  posX = randomXFixed;
+  savedY = posY;
+  *((s32 *) (((s8 *) obj) + 0x178)) = randomXFixed;
+  *((s32 *) (((s8 *) obj) + 0x17C)) = savedY;
+  objectType = 0x2D;
+  *((s32 *) (((s8 *) obj) + 0x1A4)) = objectType;
+  spriteData = *((void **) (((s8 *) obj) + 0x1C0));
+  spriteEntry = *((void **) (((s8 *) spriteData) + 0x30));
+  sub_0800027C(spriteData + (*((s16 *) (((s8 *) spriteEntry) + 0x38))), 0, *((s32 *) (((s8 *) spriteEntry) + 0x3C)));
+  spriteData2 = *((void **) (((s8 *) obj) + 0x1C0));
+  spriteEntry2 = *((void **) (((s8 *) spriteData2) + 0x30));
+  sub_0800027C(spriteData2 + (*((s16 *) (((s8 *) spriteEntry2) + 0x20))), 1, *((s32 *) (((s8 *) spriteEntry2) + 0x24)));
+  spriteAlloc = allocateObject(0x28);
+  *((s32 *) (((s8 *) obj) + 0x1EC)) = initSprite(spriteAlloc, initSpriteAnimation(allocateObject(0x3C), 0x082BF858), posField);
+  *((s8 *) (((s8 *) obj) + 0x200)) = 0;
+  *((s8 *) (((s8 *) obj) + 0x1FF)) = 0;
+  *((s8 *) (((s8 *) obj) + 0x1FE)) = 0;
+  *((s8 *) (((s8 *) obj) + 0x1FD)) = 0;
+  *((s8 *) (((s8 *) obj) + 0x1FC)) = 0;
+  *((s8 *) (((s8 *) obj) + 0x1FB)) = 0;
+  *((s8 *) (((s8 *) obj) + 0x1FA)) = 0;
+  *((s8 *) (((s8 *) obj) + 0x1F9)) = 0;
+  *((s8 *) (((s8 *) obj) + 0x1F8)) = 0;
+  *((s8 *) (((s8 *) obj) + 0x1F7)) = 0;
+  *((s8 *) (((s8 *) obj) + 0x1F6)) = 0;
+  *((s8 *) (((s8 *) obj) + 0x1F5)) = 0;
+  *((s8 *) (((s8 *) obj) + 0x1F4)) = 0;
+  *((s8 *) (((s8 *) obj) - (-0x1F3))) = 0;
+  *((s8 *) (((s8 *) obj) + 0x1F2)) = 0;
+  *((s8 *) (((s8 *) obj) + 0x1F1)) = 0;
+  sub_08004460(obj);
+  sub_0801B668(obj);
+  return obj;
+}

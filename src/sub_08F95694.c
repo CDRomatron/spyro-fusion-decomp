@@ -4,11 +4,11 @@ void sub_08F95764(void) {
     sub_08F9AECC((void *)0x03002158, 2);
 }
 
-/* sub_08F956B8 */
+/* mpGetPlayerData */
 typedef struct { u8 pad[0x58]; s32 count; } EB;
 extern u8 D_03002220[];
 void *sub_08F8DBD0(s32);
-void *sub_08F956B8(EB *o, s32 i) {
+void *mpGetPlayerData(EB *o, s32 i) {
     void *r;
     if (i >= o->count)
         r = D_03002220;

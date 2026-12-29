@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08F91874(void *, void *);               /* extern */
+M2C_UNK mpDestroyScreen(void *, void *);               /* extern */
 M2C_UNK sub_08F93910(void *);                       /* extern */
 M2C_UNK sub_08F94194(s32, s32);                     /* extern */
 M2C_UNK sub_08F98188(void *);                       /* extern */
@@ -26,8 +26,8 @@ void sub_08F91468(void *arg0, s32 arg1) {
 
     M2C_FIELD(arg0, s32 *, 0) = 0x03000924;
     sub_08F93910(arg0);
-    sub_08F91874(arg0, arg0 + 8);
-    sub_08F91874(arg0, arg0 + 4);
+    mpDestroyScreen(arg0, arg0 + 8);
+    mpDestroyScreen(arg0, arg0 + 4);
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x14);
     if (temp_r0 != 0) {
         sub_08F94194(temp_r0, 3);

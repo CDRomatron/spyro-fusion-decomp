@@ -7,7 +7,7 @@ extern s32 D_03000EB8, D_03000EBC, D_03000EC0, D_03000EC4, D_03000EC8, D_03000EC
 extern struct List *D_03000ED0[];
 void sub_08F92674(struct Chan *);
 s32 sub_08F8EB0C(void);
-u16 sub_08F8F22E(void);
+u16 mpRand(void);
 void sub_08F8E2A4(u16);
 
 static inline void ListClear(struct List *l) { l->rd = 0; l->wr = 0; l->count = 0; }
@@ -51,6 +51,6 @@ void sub_08F8D314(s32 n)
     }
     v = 0;
     if (sub_08F8EB0C() == 0)
-        v = sub_08F8F22E();
+        v = mpRand();
     sub_08F8E2A4((v & 0x1FFF) | 0xA000);
 }

@@ -20,17 +20,17 @@ void sub_08F773EC(Init773EC *p) {
 extern u16 D_03002540;
 void sub_08F7525C(void) { *(u16 *)0x04000000 = D_03002540; }
 
-void sub_08F6BE5C(s32, s32);
+void multibootSetInterruptHandler(s32, s32);
 void sub_08F75058(void) {
     u16 t1, t2;
     t2 = *(u16 *)0x04000208;
     *(u16 *)0x04000208 = 0;
     *(u16 *)0x04000200 &= -0x41;
     *(u16 *)0x04000208 = t2;
-    sub_08F6BE5C(6, 0);
+    multibootSetInterruptHandler(6, 0);
     t1 = *(u16 *)0x04000208;
     *(u16 *)0x04000208 = 0;
     *(u16 *)0x04000200 &= -0x81;
     *(u16 *)0x04000208 = t1;
-    sub_08F6BE5C(7, 0);
+    multibootSetInterruptHandler(7, 0);
 }

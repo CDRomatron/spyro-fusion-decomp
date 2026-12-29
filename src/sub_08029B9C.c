@@ -1,10 +1,10 @@
-void sub_080368EC(void);
+void waitForVBlank(void);
 void sub_0803895C(void);
 void sub_08029B9C(u32 *o) {
     s32 v = 0;
     if (*o == 2) v = 1;
     if (v != 0) {
-        sub_080368EC();
+        waitForVBlank();
         sub_0803895C();
         *o = 1;
     }

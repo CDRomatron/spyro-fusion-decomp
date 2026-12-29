@@ -5,10 +5,10 @@ typedef struct { void *vt; u8 pad4[0x1D8]; s32 f1DC; void *f1E0; } Obj;
 extern u8 D_02003070[];
 extern u8 D_082630A0[];
 extern Vec2i D_0805E060;
-void *sub_0802F9DC(Obj *o, s32 a1, Vec2i *pos, u8 a3, Byte1 a4);
-void *sub_08036DBC(s32 size);
-void *sub_080162D8(void *o, void *data);
-void *sub_0802B460(void *o, void *a, Vec2i *b);
+void *initSpriteLevelObject(Obj *o, s32 a1, Vec2i *pos, u8 a3, Byte1 a4);
+void *allocateObject(s32 size);
+void *initSpriteAnimation(void *o, void *data);
+void *initSprite(void *o, void *a, Vec2i *b);
 
 Obj *sub_080172D4(Obj *o, s32 a1, Vec2i *pos, s8 a3, Byte1 a4)
 {
@@ -17,11 +17,11 @@ Obj *sub_080172D4(Obj *o, s32 a1, Vec2i *pos, s8 a3, Byte1 a4)
     void **p;
     void *spr;
 
-    sub_0802F9DC(o, a1, pos, b3, (Byte1){b4});
+    initSpriteLevelObject(o, a1, pos, b3, (Byte1){b4});
     o->vt = D_02003070;
     o->f1DC = 0;
     p = &o->f1E0;
-    spr = sub_08036DBC(0x28);
-    *p = sub_0802B460(spr, sub_080162D8(sub_08036DBC(0x3C), D_082630A0), &D_0805E060);
+    spr = allocateObject(0x28);
+    *p = initSprite(spr, initSpriteAnimation(allocateObject(0x3C), D_082630A0), &D_0805E060);
     return o;
 }

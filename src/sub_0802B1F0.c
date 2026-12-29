@@ -8,7 +8,7 @@ typedef struct {
     void *vt;
 } ObjB1F0;
 extern u8 D_020050B8[];
-void sub_0802B0DC(void *, s32);
+void playSpriteAnimation(void *, s32);
 ObjB1F0 *sub_0802B1F0(ObjB1F0 *o, s32 a) {
     o->vt = &D_020050B8;
     o->u1C = 0;
@@ -18,6 +18,6 @@ ObjB1F0 *sub_0802B1F0(ObjB1F0 *o, s32 a) {
     o->b29 = 0;
     o->f2C = 100;
     o->a18 = 0;
-    sub_0802B0DC(o, a);
+    playSpriteAnimation(o, a);
     return o;
 }

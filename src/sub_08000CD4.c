@@ -1,10 +1,10 @@
 
-extern void sub_080368CC(void *);
+extern void addVBlankCallback(void *);
 extern void sub_08000BE8(void);
 
 void sub_08000CD4(void) {
     if (*(s32 *)0x02000004 != 0) {
-        sub_080368CC((void *)sub_08000BE8);
+        addVBlankCallback((void *)sub_08000BE8);
     }
 }
 

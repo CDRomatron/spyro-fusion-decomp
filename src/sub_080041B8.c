@@ -1,8 +1,8 @@
 typedef struct { u8 b; } __attribute__((packed)) Byte1;
 typedef struct { s32 x, y; } Vec2s;
 extern u8 D_080DD138[];
-void *sub_08036DBC(s32);
-void *sub_08021300(u8 *, u8 *, Vec2s, Byte1, Byte1, s32);
+void *allocateObject(s32);
+void *initLevelObjectBase(u8 *, u8 *, Vec2s, Byte1, Byte1, s32);
 void sub_08012028(void *, s32);
 typedef struct { u8 pad[0x38]; s16 delta; s16 idx; void (*fn)(void *, s32); } VT41;
 void sub_080041B8(u8 *o) {
@@ -22,8 +22,8 @@ void sub_080041B8(u8 *o) {
     pp->y = a;
     v = 0;
     pp->y = *(volatile s32 *)&pp->y + 0x1E00;
-    alloc = sub_08036DBC(0x1E4);
-    v = (s32)sub_08021300(alloc, D_080DD138, pos, z, z, v);
+    alloc = allocateObject(0x1E4);
+    v = (s32)initLevelObjectBase(alloc, D_080DD138, pos, z, z, v);
     if (v != 0) {
         p = *(void **)((u8 *)v + 0x1C0);
         vt = *(VT41 **)((u8 *)p + 0x30);

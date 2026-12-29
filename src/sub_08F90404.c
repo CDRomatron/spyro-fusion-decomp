@@ -1,6 +1,6 @@
-u8 sub_08F9755C(void *, void *, s32);
+u8 mpIsWithinDistance(void *, void *, s32);
 void sub_08F90D30(void *, void *);
 void sub_08F90404(void *a, void *b) {
-    if (sub_08F9755C((u8 *)a + 4, (u8 *)b + 4, 0x1800))
+    if (mpIsWithinDistance((u8 *)a + 4, (u8 *)b + 4, 0x1800))
         sub_08F90D30(a, b);
 }

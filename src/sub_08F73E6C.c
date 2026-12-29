@@ -10,16 +10,16 @@ u32 sub_08F73994(u8 *o) {
     return r4;
 }
 
-void sub_08F740DC(void *, s32, s32);
+void playMpSpriteAnimation(void *, s32, s32);
 void sub_08F73958(u8 *o) {
     s32 r1, r5;
     u8 *p, *q;
     r1 = *(s32 *)(o + 0x138);
     r5 = *(s32 *)(o + 0x108);
     p = o + 0x14;
-    if (*(s32 *)(p + 8) != r1) sub_08F740DC(p, r1, 0);
+    if (*(s32 *)(p + 8) != r1) playMpSpriteAnimation(p, r1, 0);
     q = o + 0x84;
-    if (*(s32 *)(q + 8) != r5) sub_08F740DC(q, r5, 0);
+    if (*(s32 *)(q + 8) != r5) playMpSpriteAnimation(q, r5, 0);
 }
 
 void sub_08F772F4(s32);
@@ -33,7 +33,7 @@ void sub_08F73E6C(Obj29A *o, s32 v) {
     if (t[0]) sub_08F772F4(-1);
 }
 
-void sub_08F6BE5C(s32, s32);
+void multibootSetInterruptHandler(s32, s32);
 void sub_08F6D038(s32);
 static inline u16 AndU16(u16 v, s32 m) { return v & m; }
 void sub_08F73AC8(void) {
@@ -44,6 +44,6 @@ void sub_08F73AC8(void) {
     *(vu16 *)0x04000200 = AndU16(ie, -5);
     *(vu16 *)0x04000208 = old;
     *(vu32 *)0x04000004 &= -0x21;
-    sub_08F6BE5C(2, 0);
+    multibootSetInterruptHandler(2, 0);
     sub_08F6D038(0x02008C1D);
 }

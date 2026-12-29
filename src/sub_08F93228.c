@@ -27,7 +27,7 @@ void sub_08F93228(u8 *o, u8 *a)
 }
 
 s32 sub_08F6D44A(s32, s32);
-void sub_08F70FD0(void *, s32);
+void selectMpMenuButton(void *, s32);
 s32 sub_08F7105C(void *);
 s32 sub_08F711FC(s32);
 void sub_08F93280(void *o);

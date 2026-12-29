@@ -17,9 +17,9 @@ typedef struct
   s32 c;
 } Vec3;
 extern u32 D_02002AC0;
-void sub_0801B3BC(void *a, s32 n);
-void *sub_0800E418(void *a, s32 n);
-void sub_0803C250(void *, void *, s32, s32, s32);
+void initObjectList(void *a, s32 n);
+void *createObjectList(void *a, s32 n);
+void quicksortByKeyRange(void *, void *, s32, s32, s32);
 void sub_0803C3D8(void *, void *, s32);
 void sub_0800E3C4(SpyroArr *arg0)
 {
@@ -44,12 +44,12 @@ void sub_0800E3C4(SpyroArr *arg0)
         }
         while (n != 1);
       }
-      sub_0803C250(begin, end, 0, depth * 2, 0 & 0xFFFFu);
+      quicksortByKeyRange(begin, end, 0, depth * 2, 0 & 0xFFFFu);
       sub_0803C3D8(begin, end, 0);
     }
   }
 }
 
-void sub_0801B2F4(void *);
-void sub_0800E39C(SpyroArr *arg0, void *arg1);
+void appendToObjectList(void *);
+void appendActiveObjects(SpyroArr *arg0, void *arg1);
 void sub_0800E380(u8 *arg0, Vec3 *arg1);

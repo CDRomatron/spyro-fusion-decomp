@@ -2,10 +2,10 @@ typedef struct { u8 b; } __attribute__((packed)) Byte1;
 typedef struct { s32 x, y; } Vec2i;
 typedef struct { s16 off; s16 pad; void (*fn)(void *, s32); } VEntry;
 typedef struct { VEntry *vt; } Child;
-u8 *sub_08036DBC(s32 size);
+u8 *allocateObject(s32 size);
 void sub_08023CC4(Vec2i *dst, u8 *o);
 Child *sub_0801B700(u8 *mem, s32 id, Vec2i *pos, s32 a3, Byte1 a4);
-void sub_0800DBAC(Child *c);
+void removeObject(Child *c);
 void sub_08012028(Child *c, s32 state);
 
 #define CHILD (*(Child **)(o + 0x2D8))
@@ -20,7 +20,7 @@ void sub_080239F4(u8 *o, s32 id, s32 state)
 
     if (c == NULL) {
         if (id != 0) {
-            u8 *mem = sub_08036DBC(0x1DC);
+            u8 *mem = allocateObject(0x1DC);
             u8 *p;
             u8 a;
             Byte1 b;
@@ -35,11 +35,11 @@ void sub_080239F4(u8 *o, s32 id, s32 state)
         if (STATE == 13)
             c->vt[1].fn((u8 *)c + c->vt[1].off, 3);
         else
-            sub_0800DBAC(c);
+            removeObject(c);
         slot2 = &CHILD;
         *slot2 = NULL;
         if (id != 0) {
-            u8 *mem = sub_08036DBC(0x1DC);
+            u8 *mem = allocateObject(0x1DC);
             u8 *p;
             u8 a;
             Byte1 b;

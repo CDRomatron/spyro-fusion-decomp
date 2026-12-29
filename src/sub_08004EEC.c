@@ -2,7 +2,7 @@ s32 sub_08000278(u8 *, s32);
 void sub_08005938(u8 *);
 void sub_08005A50(u8 *);
 void sub_0801D97C(u8 *);
-u8 *sub_0801E6C8(u8 *);
+u8 *getPlayerControlState(u8 *);
 struct VtE { s16 delta; s16 idx; void (*fn)(void *, s32); };
 static inline void Call(u8 *o, s32 off) {
     struct VtE **vobj = *(struct VtE ***)(o + off);
@@ -19,7 +19,7 @@ void sub_08004EEC(u8 *o) {
     }
     if (*(u8 *)(o + 0x269) != 0) {
         Call(o, 0x264);
-        if ((*(u8 *)(sub_0801E6C8(o) + 8) >> 1) & 1) sub_08005938(o);
+        if ((*(u8 *)(getPlayerControlState(o) + 8) >> 1) & 1) sub_08005938(o);
     }
     sub_08005A50(o);
     sub_0801D97C(o);

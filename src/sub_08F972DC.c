@@ -1,4 +1,4 @@
-/* identical to sub_080316AC (matched), with its names changed by decompdecomp */
+/* identical to enableBg (matched), with its names changed by decompdecomp */
 struct Unk7108 {
     u8 b0_0:1;
     u8 b0_1:1;
@@ -19,7 +19,7 @@ struct Unk7108 {
 };
 extern struct Unk7108 D_03002288;
 
-void sub_08031650(s32 i)
+void disableBg(s32 i)
 {
     switch (i) {
     case 0:

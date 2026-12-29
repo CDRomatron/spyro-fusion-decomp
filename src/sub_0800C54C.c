@@ -13,8 +13,8 @@ void sub_0800C54C(void **p, s32 a) {
     sub_0801B590(p, a);
 }
 
-void sub_080368EC(void);
-void sub_0801B494(void *);
+void waitForVBlank(void);
+void updateChildObjects(void *);
 void sub_0800C484(u8 *o) {
     s32 c;
     s32 i;
@@ -26,7 +26,7 @@ void sub_0800C484(u8 *o) {
             i = 0;
             if (c < n) {
                 do {
-                    sub_080368EC();
+                    waitForVBlank();
                     i++;
                 } while (i < *(s32 *)(o + 0x24));
             }
@@ -41,18 +41,18 @@ void sub_0800C484(u8 *o) {
     } else {
         *(s32 *)(o + 0x2C) = c - 1;
     }
-    sub_0801B494(o);
+    updateChildObjects(o);
     *(s32 *)(o + 0x18) = *(s32 *)(o + 0x18) + 1;
     *(s32 *)0x020071FC += 1;
 }
 
 struct ObjC460 { u8 pad0[0x18]; s32 unk18; s32 unk1C; u8 pad20[4]; s32 unk24; s32 unk28; s32 unk2C; s32 unk30; };
-void sub_08036DBC(s32);
+void allocateObject(s32);
 s32 sub_0801523C(void);
-extern void sub_0801B4B8(u8 *, s32, u8);
-void sub_0800C460(struct ObjC460 *o, s32 n) {
+extern void addScreenObject(u8 *, s32, u8);
+void startTimedScreen(struct ObjC460 *o, s32 n) {
     o->unk1C = o->unk30 * n;
     o->unk18 = 0;
-    sub_08036DBC(0x7C);
-    sub_0801B4B8(o, sub_0801523C(), 1);
+    allocateObject(0x7C);
+    addScreenObject(o, sub_0801523C(), 1);
 }

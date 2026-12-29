@@ -8,9 +8,9 @@ void sub_08000248(void) {
     ((fn_t)0x03000A6C)();
 }
 
-s64 sub_08000254(s32, s32);
+s64 divideInIwram(s32, s32);
 s32 sub_08000260(s32 a, s32 b) {
-    return sub_08000254(a, b) >> 32;
+    return divideInIwram(a, b) >> 32;
 }
 
 struct Approach2 { s32 pad[3]; s32 val; s32 step; s32 target; };

@@ -10,9 +10,9 @@ typedef struct {
     V2 targetPos;
     s32 timer;
 } Obj744;
-V2 *sub_08F74CDC(void *p);
+V2 *getObjectPosition(void *p);
 V2 *sub_08F6D96C(void *p);
-u8 sub_08F749E4(Obj744 *o, void *p);
+u8 bounceObjectOffBoundary(Obj744 *o, void *p);
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
@@ -22,14 +22,14 @@ s32 sub_08F744DC(Obj744 *o, void *p)
     switch (o->dir) {
     case 0:
     case 2:
-        near = ABS(sub_08F74CDC(p)->x - o->x) <= 0x1000;
+        near = ABS(getObjectPosition(p)->x - o->x) <= 0x1000;
         break;
     case 1:
     case 3:
-        near = ABS(sub_08F74CDC(p)->y - o->y) <= 0x1000;
+        near = ABS(getObjectPosition(p)->y - o->y) <= 0x1000;
         break;
     }
-    if (near && sub_08F749E4(o, p)) {
+    if (near && bounceObjectOffBoundary(o, p)) {
         if (o->target == 0) {
             o->target = p;
             o->targetPos = *sub_08F6D96C(p);

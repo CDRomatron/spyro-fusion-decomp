@@ -1,6 +1,6 @@
 void sub_08002B34(void *);
 void sub_08035840(void *, s32);
-void sub_0802B0DC(s32, s32, s32);
+void playSpriteAnimation(s32, s32, s32);
 void sub_080094BC(void *, s32);
 s32 sub_080099A8(s32);
 void sub_08002D8C(void *, s32);
@@ -12,11 +12,11 @@ void sub_08002C40(s32 *o, s32 v) {
     sub_08035840(o, v);
 }
 
-void sub_080028E8(u8 *o, s32 v) {
+void startLevelGateLightBlink(u8 *o, s32 v) {
     *(s32 *)(o + 0x210) = 0xA;
     *(s32 *)(o + 0x214) = v - 7;
     if (*(u8 *)(o + 0x1EC) != 0) {
-        sub_0802B0DC(*(s32 *)(o + 0x1C0), 0x082E6684, 0);
+        playSpriteAnimation(*(s32 *)(o + 0x1C0), 0x082E6684, 0);
     }
 }
 

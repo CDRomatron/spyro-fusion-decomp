@@ -12,15 +12,15 @@ typedef struct {
     List92 l64;
 } Obj92;
 
-extern u8 D_03002158[];
+extern u8 gMpSession[];
 extern u8 D_02010AD0[];
-s32 sub_08F903AC(Item92 *);
-s32 sub_08F954E8(void *, s32);
-s32 sub_08F954C4(void *);
-void *sub_08F98180(s32);
+s32 mpGetObjectPlayerId(Item92 *);
+s32 mpGetPlayerScore(void *, s32);
+s32 mpGetLocalPlayerId(void *);
+void *mpAllocateObject(s32);
 void *sub_08F90F00(void *, s32, Vec92 *, void *, void *, void *);
-void sub_08F935E0(List92 *, void *);
-void sub_08F93630(List92 *, s32);
+void mpAppendToObjectList(List92 *, void *);
+void mpListRemoveSwap(List92 *, s32);
 void sub_08F8F658(void *, void *);
 void sub_08F8F288(void *, s32, void *);
 
@@ -31,17 +31,17 @@ void sub_08F9247C(Obj92 *o) {
     s32 i;
     for (i = 0; i < ListCount(&o->l34); i++) {
         Item92 *it = ListAt(&o->l34, i);
-        s32 id = sub_08F903AC(it);
-        if (sub_08F954E8(D_03002158, id) <= 0) {
-            void *mem = sub_08F98180(0x64);
-            void *n = sub_08F90F00(mem, sub_08F903AC(it), &it->pos, o->f1C, D_02010AD0, &o->l64);
-            sub_08F935E0(&o->l44, n);
-            sub_08F93630(&o->l34, i);
+        s32 id = mpGetObjectPlayerId(it);
+        if (mpGetPlayerScore(gMpSession, id) <= 0) {
+            void *mem = mpAllocateObject(0x64);
+            void *n = sub_08F90F00(mem, mpGetObjectPlayerId(it), &it->pos, o->f1C, D_02010AD0, &o->l64);
+            mpAppendToObjectList(&o->l44, n);
+            mpListRemoveSwap(&o->l34, i);
             i--;
             if (it != NULL) {
                 sub_08F8F288((u8 *)it + it->vt[1].delta, 3, it->vt[1].fn);
             }
-            if (id == sub_08F954C4(D_03002158)) {
+            if (id == mpGetLocalPlayerId(gMpSession)) {
                 sub_08F8F658(o->f30, n);
             }
         }

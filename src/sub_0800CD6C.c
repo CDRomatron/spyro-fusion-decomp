@@ -1,7 +1,7 @@
 typedef struct { s32 x, y, w, h; } Rect;
 void *memset(void *, s32, u32);
 void *memcpy(void *, const void *, u32);
-s32 sub_0802F31C(s32, Rect *, void *, s32);
+s32 findCollisionLines(s32, Rect *, void *, s32);
 void sub_0800D060(void *, void *);
 
 static inline void Helper(Rect *out, Rect *s)
@@ -29,6 +29,6 @@ void sub_0800CD6C(u8 *o, Rect *src, s32 w)
     pr = &r;
     Helper(pr, &v);
     out = Load(&r);
-    *(s32 *)(o + 0xA4) = sub_0802F31C(1, &out, o + 0x14, 0);
+    *(s32 *)(o + 0xA4) = findCollisionLines(1, &out, o + 0x14, 0);
     sub_0800D060(o, o + 0x14);
 }

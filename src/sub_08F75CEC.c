@@ -2,7 +2,7 @@ extern void *D_03000674[2];
 extern void *D_03000644;
 extern void *D_0300065C;
 extern void *D_03003110[4];
-extern void *D_03003120;
+extern void *gMpSpriteDataBase;
 void sub_08F76150(void *);
 
 void sub_08F75CEC(s32 n) {
@@ -23,6 +23,6 @@ loop:
         i++;
         if (i < n) goto loop;
     }
-    if (D_03003120) sub_08F76150(D_03003120);
-    D_03003120 = 0;
+    if (gMpSpriteDataBase) sub_08F76150(gMpSpriteDataBase);
+    gMpSpriteDataBase = 0;
 }

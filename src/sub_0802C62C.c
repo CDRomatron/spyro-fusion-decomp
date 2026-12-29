@@ -1,10 +1,10 @@
-extern s32 D_020071FC;
+extern s32 gFrameCounter;
 extern u8 D_080E8918[];
 void sub_0802C4B4(void);
 void sub_0802C280(void *);
 void sub_0801D97C(void *);
-s32 sub_08029C8C(void);
-void sub_08029B0C(s32, u8 *, s32);
+s32 getSoundPlayer(void);
+void playSound(s32, u8 *, s32);
 typedef struct 
 {
   s16 pad[8];
@@ -35,9 +35,9 @@ void sub_0802C62C(u8 *o)
     (*((VTbl **) m))->fn(m + (*((VTbl **) m))->adj);
   }
   sub_0801D97C(o);
-  if (!(D_020071FC & 7))
+  if (!(gFrameCounter & 7))
   {
-    sub_08029B0C(sub_08029C8C(), D_080E8918, 0x100);
+    playSound(getSoundPlayer(), D_080E8918, 0x100);
   }
 }
 

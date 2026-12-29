@@ -19,7 +19,7 @@ void sub_08F6E9E4(struct Track *t) {
     t->unk50++;
 }
 
-void sub_08F6E9B0(struct Track *t, s32 a, s32 b) {
+void initMpMatchState(struct Track *t, s32 a, s32 b) {
     s32 i;
     t->unk50 = 0;
     t->unk54 = a;

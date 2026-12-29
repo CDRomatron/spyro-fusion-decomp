@@ -42,7 +42,7 @@ void sub_08F75A04(void) {
     }
 }
 
-s32 sub_08F756C0(void) {
+s32 checkMpSoftResetRequest(void) {
     if (D_080000B2 == 0x96) {
         _call_via_r0_08F6D454((void *)0x08000000);
         return 1;

@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sub_0800E40C(s32, s32);                         /* extern */
+s32 getObjectListItem(s32, s32);                         /* extern */
 M2C_UNK sub_0801B2A4(s32, s32);                     /* extern */
-M2C_UNK sub_0801B2F4(s32, s32);                     /* extern */
+M2C_UNK appendToObjectList(s32, s32);                     /* extern */
 
 void sub_08012380(void *arg0) {
     s32 temp_r5;
 
-    temp_r5 = sub_0800E40C(M2C_FIELD(arg0, s32 *, 4), 0);
+    temp_r5 = getObjectListItem(M2C_FIELD(arg0, s32 *, 4), 0);
     sub_0801B2A4(M2C_FIELD(arg0, s32 *, 4), 0);
-    sub_0801B2F4(M2C_FIELD(arg0, s32 *, 4), temp_r5);
+    appendToObjectList(M2C_FIELD(arg0, s32 *, 4), temp_r5);
 }

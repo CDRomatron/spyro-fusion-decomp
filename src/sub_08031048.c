@@ -1,5 +1,5 @@
 u8 sub_0800DC88(void *, void *);
-void sub_0801B5F8(s32 *);
+void sendGameMessage(s32 *);
 void sub_0801FE98(void *, void *);
 struct Off310 { u8 pad[4]; u32 field; };
 
@@ -14,7 +14,7 @@ u8 sub_08031048(u8 *arg0, u8 *arg1) {
             args[1] = 2;
             off += 0x3C;
             args[2] = (s32)(arg0 + off);
-            sub_0801B5F8(args);
+            sendGameMessage(args);
         }
         r6 = sub_0800DC88(arg0, arg1);
         arg0[0x1F0] = 1;

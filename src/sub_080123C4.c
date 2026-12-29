@@ -26,11 +26,11 @@ void sub_080121D8(void);
 void sub_0801212C(s32);
 void sub_080122C0(void *);
 void sub_08036DB4(void *);
-s32 sub_08036DBC(s32);
-s32 sub_0800E418(s32, s32);
-s32 sub_0800E40C(s32);
+s32 allocateObject(s32);
+s32 createObjectList(s32, s32);
+s32 getObjectListItem(s32);
 void sub_0801B2A4(s32, s32);
-void sub_0801B2F4(s32, s32);
+void appendToObjectList(s32, s32);
 void sub_08012370(s32 a);
 void sub_080123C4(CtxC4 *o, s32 arg1)
 {

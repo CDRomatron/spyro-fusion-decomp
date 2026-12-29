@@ -6,10 +6,10 @@ extern Vec2 D_0200E4C8[];
 extern u8 D_0200E4E8[][2];
 extern u8 D_02010404[];
 extern u8 D_030015C4[];
-extern u8 D_03002368[];
+extern u8 gMpMatchState[];
 s32 sub_08F6EB24(u8 *);
-s32 sub_08F6EBD0(u8 *, s32);
-void *sub_08F7012C(Spr *, void *);
+s32 getPlayerLives(u8 *, s32);
+void *initMpSpriteAnimation(Spr *, void *);
 void sub_08F7065C(Spr *, Vec2 *, void *, void *, s32);
 void sub_08F73F98(Spr *, s32);
 void sub_08F78E54(Spr *, s32);
@@ -24,12 +24,12 @@ void sub_08F6EE90(void *arg0) {
     s32 i;
     u8 *q;
 
-    sub_08F7012C(&spr, D_02010404);
+    initMpSpriteAnimation(&spr, D_02010404);
     i = 0;
     goto cond;
 body:
     {
-        s32 t = sub_08F6EBD0(q, i);
+        s32 t = getPlayerLives(q, i);
         if (t != -1) {
             sub_08F73F98(&spr, ~t + spr.info->n);
             *(Vec2 *)&pos = *(Vec2 *)(i * 8 + (s32)D_0200E4C8);
@@ -47,7 +47,7 @@ body:
     }
     i++;
 cond:
-    q = D_03002368;
+    q = gMpMatchState;
     if (i < sub_08F6EB24(q))
         goto body;
     sub_08F78E54(&spr, 2);

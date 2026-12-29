@@ -13,7 +13,7 @@ typedef struct
 extern void *D_08F98180(s32);
 extern void D_08F95020(void *, void *);
 extern void *sub_08F96C98(void *, void *, s32);
-extern void sub_08F935E0(PtrList *, void *);
+extern void mpAppendToObjectList(PtrList *, void *);
 extern s32 D_030006A4[];
 void sub_08F950B0(u8 *arg0, s32 *arg1, s32 arg2)
 {
@@ -35,7 +35,7 @@ void sub_08F950B0(u8 *arg0, s32 *arg1, s32 arg2)
     D_08F95020(sp, arg0);
     n = sub_08F96C98(obj, sp, D_030006A4[arg2]);
     *((s32 *) (((u8 *) n) + 0x18)) = arg2;
-    sub_08F935E0((PtrList *) (arg0 + 0x74), n);
+    mpAppendToObjectList((PtrList *) (arg0 + 0x74), n);
     *arg1 = 0x708;
   }
 }

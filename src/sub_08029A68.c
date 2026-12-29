@@ -30,7 +30,7 @@ void sub_08029A68(Obj29A *o, s32 v) {
     o->b59 = 1;
 }
 
-void sub_08029AAC(Obj29A *o, s32 v) {
+void setMusicVolume(Obj29A *o, s32 v) {
     s32 c;
     o->a14 = v;
     o->a10 = v;

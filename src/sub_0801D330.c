@@ -1,7 +1,7 @@
 typedef struct { s32 x, y, z; } Vec3;
 struct Ent28 { s32 id; u8 pad[0x24]; };
 void sub_0800DB0C(s32 *, s32 *);
-s32 sub_0802F31C(s32, s32 *, void *, s32);
+s32 findCollisionLines(s32, s32 *, void *, s32);
 void sub_0800CFB4(void *, void *);
 
 void sub_0801D2B8(u8 *arg0, s32 *arg1) {
@@ -14,7 +14,7 @@ void sub_0801D2B8(u8 *arg0, s32 *arg1) {
     v[7] = d;
     sub_0800DB0C(v, &v[4]);
     p = arg0 + 0x14;
-    *(s32 *)(arg0 + 0xA4) = sub_0802F31C(5, v, p, 0);
+    *(s32 *)(arg0 + 0xA4) = findCollisionLines(5, v, p, 0);
     sub_0800CFB4(arg0, p);
 }
 
@@ -32,7 +32,7 @@ s32 sub_0801D4A0(u8 *arg0) {
     return n;
 }
 
-struct Ent28 *sub_0801D4DC(u8 *arg0, s32 id) {
+struct Ent28 *findObjectStateEntry(u8 *arg0, s32 id) {
     struct Ent28 *found = NULL;
     struct Ent28 *e;
     for (e = *(struct Ent28 **)(arg0 + 0x1F0); e->id != 999; e++) {

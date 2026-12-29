@@ -4,7 +4,7 @@ extern void sub_0801A098(u8 *, u8);
 void sub_0801A194(void *);
 s32 sub_0801A1CC(void *);
 s32 sub_0801A1F8(void *);
-extern void sub_080346E4(u8 *, s32, s32, u8, u8);
+extern void setupJoyBusTransfer(u8 *, s32, s32, u8, u8);
 void MultiBootInit(void *);
 void sub_08036DA4(void *);
 void sub_08036DB4(void *);
@@ -38,7 +38,7 @@ void sub_0801A2F8(Obj2F8 *p) {
 
 void sub_0801A2D4(u8 *o)
 {
-    sub_080346E4(o + 0x38, *(s32 *)(o + 4) + 0xC0, *(s32 *)(o + 8) - 0xC0, 4, 1);
+    setupJoyBusTransfer(o + 0x38, *(s32 *)(o + 4) + 0xC0, *(s32 *)(o + 8) - 0xC0, 4, 1);
     *(s32 *)(o + 0x28) = 3;
 }
 

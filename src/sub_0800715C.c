@@ -1,5 +1,5 @@
-void sub_08001F7C(void);
-void sub_08007348(void) { sub_08001F7C(); }
+void testBit(void);
+void hasCard(void) { testBit(); }
 
 s32 sub_08007350(void);
 s32 sub_08007418(void)
@@ -10,10 +10,10 @@ s32 sub_08007418(void)
     return r;
 }
 
-s32 sub_08001D88(void);
+s32 isBitSetEmpty(void);
 s32 sub_08007440(void)
 {
-    return sub_08001D88() ^ 1;
+    return isBitSetEmpty() ^ 1;
 }
 
 typedef struct { s32 x, y; } Vec2i;

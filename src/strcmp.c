@@ -28,8 +28,8 @@ loop_8:
     return var_r2 - var_r3;
 }
 
-void sub_0803BDF4(u32, u32);
-u32 sub_0803BD50(u32 arg0, u32 arg1) {
+void copyString(u32, u32);
+u32 stringAppend(u32 arg0, u32 arg1) {
     u32 var_r2, var_r6, temp_r4, temp_r1, temp_r1_2, var_r0;
     var_r2 = arg0;
     var_r6 = arg1;
@@ -44,7 +44,7 @@ u32 sub_0803BD50(u32 arg0, u32 arg1) {
         }
     }
     while (*(u8 *)var_r2 != 0) var_r2 += 1;
-    sub_0803BDF4(var_r2, var_r6);
+    copyString(var_r2, var_r6);
     return temp_r4;
 }
 

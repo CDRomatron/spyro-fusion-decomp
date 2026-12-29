@@ -33,13 +33,13 @@ void sub_08020CD8(u8 *o, s32 arg1)
 }
 
 extern void memset(void *, s32, s32);
-extern void sub_0800032C(s32, void *);
+extern void setInterpPosition(s32, void *);
 extern void sub_0801D8A4(void *);
 void sub_08020988(u8 *o);
 extern void sub_08000278(void *, s32);
-extern s32 sub_0801D3AC(void *);
-extern s32 D_020071FC;
+extern s32 getPlayerHealth(void *);
+extern s32 gFrameCounter;
 void sub_08020934(u8 *arg0);
-extern u8 *sub_0801E6C8(void *);
+extern u8 *getPlayerControlState(void *);
 extern void sub_08020824(void *);
 void sub_08020884(u8 *arg0);

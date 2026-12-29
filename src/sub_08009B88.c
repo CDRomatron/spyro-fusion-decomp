@@ -28,8 +28,8 @@ typedef struct {
 } Obj;
 
 extern void sub_08028944(Obj *);
-extern Cfg *sub_08031410(void);
-extern void sub_08031418(void);
+extern Cfg *getBlendRegisters(void);
+extern void applyBlendRegisters(void);
 extern u8 D_02002348[];
 
 s32 sub_08009B88(Obj *o, s32 arg1) {
@@ -43,12 +43,12 @@ s32 sub_08009B88(Obj *o, s32 arg1) {
     o->f6D = 0;
     o->f6E = 1;
     o->f70 = 0;
-    o->cfg = *sub_08031410();
-    sub_08031410()->f04 = 1;
-    sub_08031410()->f08 = 1;
-    sub_08031410()->f10 = 1;
-    sub_08031410()->c2 = 15;
-    sub_08031410()->c3 = 15;
-    sub_08031418();
+    o->cfg = *getBlendRegisters();
+    getBlendRegisters()->f04 = 1;
+    getBlendRegisters()->f08 = 1;
+    getBlendRegisters()->f10 = 1;
+    getBlendRegisters()->c2 = 15;
+    getBlendRegisters()->c3 = 15;
+    applyBlendRegisters();
     return o;
 }

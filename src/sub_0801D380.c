@@ -1,10 +1,10 @@
 typedef struct { s32 x, y, z; } Vec3i_D;
 typedef struct { s32 id; u8 pad[0x10]; u8 data[0x14]; } Entry28;
-u8 *sub_0801E6C8(void);
+u8 *getPlayerControlState(void);
 void sub_0803027C(void *, void *, u8);
 
-s32 sub_0801D3B8(void) {
-    return (sub_0801E6C8()[8] >> 1) & 1;
+s32 isPlayerPressingB(void) {
+    return (getPlayerControlState()[8] >> 1) & 1;
 }
 
 void sub_0801D3C8(u8 *o, s32 id, u8 a) {

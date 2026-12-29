@@ -18,10 +18,10 @@ typedef struct
 } ArgDC8;
 void sub_08034D60(s32);
 void sub_08034DB8(s32);
-void *sub_08036DBC(s32);
-s32 sub_08017A94(void *);
-void *sub_080192B8(void *, void *);
-s32 sub_08029C8C(void);
+void *allocateObject(s32);
+s32 updateInput(void *);
+void *initMenu(void *, void *);
+s32 getSoundPlayer(void);
 void sub_08029904(s32, s32);
 inline u8 *inline_fn(struct VObj *arg0, struct VEntry arg1)
 {
@@ -46,10 +46,10 @@ void sub_08013DC8(ArgDC8 *o)
     ((void (*)(void *, s32)) v[1].fn)(inline_fn(p, v[1]), 3);
     o->pC = NULL;
   }
-  sub_08017A94((void *) 0x02006C04);
-  o->p10 = sub_080192B8(sub_08036DBC(0x38), (void *) 0x080D8980);
+  updateInput((void *) 0x02006C04);
+  o->p10 = initMenu(allocateObject(0x38), (void *) 0x080D8980);
   o->f4 = 1;
-  sub_08029904(sub_08029C8C(), *((s32 *) 0x080D94A4));
+  sub_08029904(getSoundPlayer(), *((s32 *) 0x080D94A4));
   sub_08034DB8(8);
 }
 

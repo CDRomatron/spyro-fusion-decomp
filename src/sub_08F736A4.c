@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08F736C0(void *);                       /* extern */
-M2C_UNK sub_08F73850(void *);                       /* extern */
+M2C_UNK updateMpOptionSelection(void *);                       /* extern */
+M2C_UNK updateMpPlayerSlotAnimation(void *);                       /* extern */
 
 void sub_08F736A4(void *arg0, void *arg1) {
     s32 temp_r0;
@@ -26,6 +26,6 @@ void sub_08F736A4(void *arg0, void *arg1) {
     if (temp_r0 != 0) {
         M2C_FIELD(arg0, s32 *, 0x74) = (s32) (temp_r0 - 1);
     }
-    sub_08F736C0(arg0);
-    sub_08F73850(arg0);
+    updateMpOptionSelection(arg0);
+    updateMpPlayerSlotAnimation(arg0);
 }

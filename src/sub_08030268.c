@@ -1,6 +1,6 @@
 struct VObj2;
 struct PtrList2 { s32 f0; struct VObj2 **data; s32 cap; s32 count; };
-void sub_08F714CC(struct PtrList2 *l, struct VObj2 *p) {
+void appendToMpObjectList(struct PtrList2 *l, struct VObj2 *p) {
     s32 n = l->count;
     if (n < l->cap) {
         l->data[n] = p;

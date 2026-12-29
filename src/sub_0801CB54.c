@@ -22,12 +22,12 @@ typedef struct {
 
 extern Trip *sub_0801D318(void);
 extern void sub_0801D438(void *, s32);
-extern R *sub_0801D4DC(void *, s32);
+extern R *findObjectStateEntry(void *, s32);
 extern s32 sub_0801CED0(void *);
 extern void sub_08000314(s32, s32);
 extern void sub_08000310(s32, s32);
 extern void sub_0801D3C8(u8 *, s32, u8);
-extern s32 D_020071FC;
+extern s32 gFrameCounter;
 extern s32 D_080DA3F8, D_080DA3FC;
 
 void sub_0801CB54(S *o) {
@@ -39,7 +39,7 @@ void sub_0801CB54(S *o) {
     src = sub_0801D318();
     *(Trip *)((u8 *)o + 0x1A0) = *src;
     sub_0801D438(o, 1);
-    res = sub_0801D4DC(o, 1);
+    res = findObjectStateEntry(o, 1);
     p254 = &o->f254;
     t = res->f24;
     *p254 = t;
@@ -55,6 +55,6 @@ void sub_0801CB54(S *o) {
     }
     sub_08000310(*r4, 0);
     sub_0801D3C8(o, 1, 0);
-    o->f1EC = D_020071FC;
+    o->f1EC = gFrameCounter;
     o->f1E4 = 0;
 }

@@ -1,5 +1,5 @@
 extern s32 sub_08002D8C(void *, s32);
-extern s32 sub_08002F18(void *, s32);
+extern s32 SpawnLevelObjectVariant(void *, s32);
 extern s32 sub_080099B4(s32);
 void sub_08003124(u8 *o) {
     s32 v, k;
@@ -16,13 +16,13 @@ gt:
     if (v == (0xA8 << 2)) goto c2;
     goto end;
 c0:
-    sub_08002F18(o, 0);
+    SpawnLevelObjectVariant(o, 0);
     goto end;
 c1:
-    sub_08002F18(o, 1);
+    SpawnLevelObjectVariant(o, 1);
     goto end;
 c2:
-    sub_08002F18(o, 2);
+    SpawnLevelObjectVariant(o, 2);
 end:
     ;
 }

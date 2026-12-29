@@ -11,7 +11,7 @@ typedef struct { u8 pad[0x74]; s32 arr[1]; } Obj74;
 s32 sub_08F6EB70(Obj74 *o, s32 i) { return o->arr[i]; }
 
 s32 sub_08F6EB24(u8 *o);
-s32 sub_08F6EBD0(u8 *o, s32 i);
+s32 getPlayerLives(u8 *o, s32 i);
 s32 sub_08F6EB7C(u8 *arg0) {
     s32 var_r5;
     s32 var_r6;
@@ -21,7 +21,7 @@ s32 sub_08F6EB7C(u8 *arg0) {
     var_r5 = 0;
     goto check;
 body:
-    if ((sub_08F6EB70(arg0, var_r5) > 0) && (sub_08F6EBD0(arg0, var_r5) != 0)) {
+    if ((sub_08F6EB70(arg0, var_r5) > 0) && (getPlayerLives(arg0, var_r5) != 0)) {
         var_r6 += 1;
         var_r7 = var_r5;
     }

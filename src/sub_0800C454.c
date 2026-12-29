@@ -10,25 +10,25 @@ struct Obj {
     s32 unk2C;
     s32 unk30;
 };
-extern s32 D_020071FC;
+extern s32 gFrameCounter;
 extern void *D_0200699C[];
 void _08036DBC(s32);
 void _080368EC(void);
 s32 sub_0801523C(void);
-void sub_0801B4B8(struct Obj *, s32, s32);
-void sub_0801B494(struct Obj *);
+void addScreenObject(struct Obj *, s32, s32);
+void updateChildObjects(struct Obj *);
 
 u8 sub_0800C454(struct Obj *o, u8 i)
 {
     return o->unk4[i];
 }
 
-void sub_0800C460(struct Obj *o, s32 n)
+void startTimedScreen(struct Obj *o, s32 n)
 {
     o->unk1C = o->unk30 * n;
     o->unk18 = 0;
     _08036DBC(0x7C);
-    sub_0801B4B8(o, sub_0801523C(), 1);
+    addScreenObject(o, sub_0801523C(), 1);
 }
 
 void sub_0800C484(struct Obj *o)
@@ -48,12 +48,12 @@ void sub_0800C484(struct Obj *o)
     } else {
         o->unk2C--;
     }
-    sub_0801B494(o);
+    updateChildObjects(o);
     o->unk18++;
-    D_020071FC++;
+    gFrameCounter++;
 }
 
-void *sub_0800C3DC(u8 i)
+void *getFontByIndex(u8 i)
 {
     return D_0200699C[i];
 }

@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #endif
 
 s32 sub_08F9550C(s32);                              /* extern */
-M2C_UNK sub_08F9587C();                             /* extern */
+M2C_UNK mpDrawPlayerCorners();                             /* extern */
 M2C_UNK sub_08F95A78(s32);                          /* extern */
 M2C_UNK sub_08F95B7C(s32);                          /* extern */
 M2C_UNK sub_08F95C3C(s32);                          /* extern */
 
 void sub_08F95830(s32 arg0) {
-    sub_08F9587C();
+    mpDrawPlayerCorners();
     sub_08F95A78(arg0);
     if (sub_08F9550C(0x03002158) == 1) {
         sub_08F95B7C(arg0);

@@ -10,7 +10,7 @@ typedef struct
   s32 y;
 } Pair_;
 u8 sub_0800DC88(u8 *, u8 *);
-void sub_0801B5F8(Msg3 *);
+void sendGameMessage(Msg3 *);
 void sub_0801FE98(u8 *, u8 *);
 u8 sub_08002A30(u8 *o, u8 *other)
 {
@@ -28,7 +28,7 @@ u8 sub_08002A30(u8 *o, u8 *other)
       m.a = 2;
       m.b = 2;
       m.p = o - -0x1DC;
-      sub_0801B5F8(&m);
+      sendGameMessage(&m);
     }
     if (*flag)
     {

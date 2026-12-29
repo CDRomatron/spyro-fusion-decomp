@@ -1,10 +1,10 @@
 typedef struct { s32 a, b, c; } S3;
-void sub_0802FC68(void *);
+void drawLevelObject(void *);
 void sub_08000278(void *, s32);
 
 void sub_080099DC(u8 *arg0) {
     if (arg0[0x1DD] != 0) {
-        sub_0802FC68(arg0);
+        drawLevelObject(arg0);
     }
 }
 
@@ -16,7 +16,7 @@ void sub_080097F0(S3 *dst, u8 *arg1, s32 i) {
 void sub_0800980C(u8 *arg0) {
     s32 i;
     if (arg0[0x284] != 0) {
-        sub_0802FC68(arg0);
+        drawLevelObject(arg0);
     }
     for (i = 0; i < *(s32 *)(*(u8 **)(arg0 + 0x280) + 8); i++) {
         u8 *obj = *(u8 **)(arg0 + 0x1DC + i * 4);

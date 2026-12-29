@@ -1,20 +1,20 @@
-extern u8 D_02009644[];
+extern u8 gBgPaletteCache[];
 u8 *sub_0800AEF8(u8 *);
 u32 sub_0800AEF4(u8 *);
 u32 sub_0800AEF0(u8 *);
-void sub_0801B98C(u8 *, u8 *, s32, s32);
+void loadPaletteRangeToCache(u8 *, u8 *, s32, s32);
 typedef struct { u32 pad0; u8 *dst; u8 *src; s32 stride; u32 pad10[2]; u8 sub[1]; } Blit;
 
 #define STEP(a) dma[0] = (u32)src; dma[1] = (u32)dst; dma[2] = ctrl; dma[2]; src += a; dst += step;
 
 void sub_0800B23C(Blit *b) {
-    u8 *base = D_02009644;
+    u8 *base = gBgPaletteCache;
     u32 size, rows, r0;
     s32 stride, step, step2, rem;
     u8 *src, *dst;
     vu32 *dma;
     u32 ctrl;
-    sub_0801B98C(base, sub_0800AEF8(b->sub), 0, 0x10);
+    loadPaletteRangeToCache(base, sub_0800AEF8(b->sub), 0, 0x10);
     do { do { size = sub_0800AEF4(b->sub); } while (0); } while (0);
     do { do { r0 = sub_0800AEF0(b->sub); } while (0); } while (0);
     do { stride = b->stride; } while (0);

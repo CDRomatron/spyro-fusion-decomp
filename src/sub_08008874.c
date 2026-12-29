@@ -1,5 +1,5 @@
-void sub_0801B5F8(void *);
-void sub_0801B470(void *);
+void sendGameMessage(void *);
+void drawScreenObjects(void *);
 void sub_08019870(void *);
 u32 sub_08000278(void *, s32);
 void sub_0800027C(void *, s32, s32);
@@ -7,7 +7,7 @@ void sub_08036DA4(void);
 
 void sub_08008A28(void *arg0, u8 *arg1) {
     if (*arg1 & 0xB) {
-        sub_0801B5F8((void *)0x0805DB68);
+        sendGameMessage((void *)0x0805DB68);
     }
 }
 
@@ -19,13 +19,13 @@ void sub_08008A40(u8 *arg0) {
     sub_08000278(temp_r0 + *(s16 *)(*(u8 **)temp_r0 + 0x18), *(s32 *)(*(u8 **)temp_r0 + 0x1C));
     temp_r0 = *(u8 **)(arg0 + 0x40);
     sub_08000278(temp_r0 + *(s16 *)(*(u8 **)temp_r0 + 0x18), *(s32 *)(*(u8 **)temp_r0 + 0x1C));
-    sub_0801B470(arg0);
+    drawScreenObjects(arg0);
 }
 
 void sub_08008A7C(u8 *arg0) {
     u8 *temp_r0;
     if (*(s32 *)(arg0 + 0x44) <= 0) {
-        sub_0801B5F8((void *)0x0805DB68);
+        sendGameMessage((void *)0x0805DB68);
     }
     temp_r0 = *(u8 **)(arg0 + 0x38);
     sub_08000278(temp_r0 + *(s16 *)(*(u8 **)temp_r0 + 0x10), *(s32 *)(*(u8 **)temp_r0 + 0x14));

@@ -5,7 +5,7 @@ void sub_08F73F78(u8 *o, s32 a) {
     if (a > v) *(s32 *)(o + 0x10) = a + (p[0x14] + 1);
 }
 
-void sub_08F73F70(u8 *a, u8 *b) { *(s32 *)(a + 0x18) = *(s32 *)(b + 8); }
+void setMpSpriteDataPtr(u8 *a, u8 *b) { *(s32 *)(a + 0x18) = *(s32 *)(b + 8); }
 
 void sub_08F74130(u8 *a, s32 v) { *(s32 *)(a + 0x24) = v; }
 

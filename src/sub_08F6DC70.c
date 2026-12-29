@@ -31,5 +31,5 @@ void sub_08F6DC70(s32 o, s32 lim)
 }
 
 extern u32 D_0300068C[];
-void sub_08F740DC(void *, s32, s32);
+void playMpSpriteAnimation(void *, s32, s32);
 void sub_08F6DCC4(u8 *o, s32 i);

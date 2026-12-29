@@ -2,10 +2,10 @@ struct Q2 { u8 pad[0x15]; u8 x15; };
 struct Q1 { u8 pad[8]; struct Q2 *x8; };
 struct O175 { u8 pad0[0x1C0]; struct Q1 *x1C0; u8 pad1[0x18]; s32 x1DC; s32 x1E0; };
 struct M175 { s32 a; s32 cmd; };
-extern u8 D_02006924[];
-s32 sub_08005F08(void *, s32);
-u8 sub_0800DC50(struct O175 *);
-void sub_0802B1B0(struct Q1 *);
+extern u8 gScriptController[];
+s32 setScriptState(void *, s32);
+u8 handleDefaultMessage(struct O175 *);
+void setSpriteFrame(struct Q1 *);
 u8 sub_080175E0(struct O175 *o, struct M175 *m)
 {
   u8 r5;
@@ -27,7 +27,7 @@ u8 sub_080175E0(struct O175 *o, struct M175 *m)
     r5 = 1;
     break;
   default:
-    r5 = sub_0800DC50(o);
+    r5 = handleDefaultMessage(o);
     break;
   }
   if (o->x1DC <= 0)
@@ -39,8 +39,8 @@ u8 sub_080175E0(struct O175 *o, struct M175 *m)
   v = o->x1DC;
   lim = q->x15;
   if (v < lim)
-    sub_0802B1B0(p);
+    setSpriteFrame(p);
   else
-    sub_08005F08(D_02006924, 5);
+    setScriptState(gScriptController, 5);
   return r5;
 }

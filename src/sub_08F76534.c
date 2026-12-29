@@ -8,21 +8,21 @@ typedef struct G534 {
     u8 *ptr;
     s32 rem;
 } G534;
-extern G534 *D_030031B4;
-void sub_08F76438(void);
+extern G534 *gGaxStateOv1;
+void updateGaxMixModeOverlay1(void);
 
 static inline void *Alloc534(s32 size) {
     u8 *p;
-    G534 *g = D_030031B4;
+    G534 *g = gGaxStateOv1;
     if ((u32)g->ptr & 3) {
         u8 *a = (u8 *)(((u32)g->ptr + 4) & ~3);
         s32 d = a - g->ptr;
         g->ptr = a;
         g->rem -= d;
     }
-    D_030031B4->rem -= size;
-    p = D_030031B4->ptr;
-    D_030031B4->ptr += size;
+    gGaxStateOv1->rem -= size;
+    p = gGaxStateOv1->ptr;
+    gGaxStateOv1->ptr += size;
     return p;
 }
 
@@ -30,10 +30,10 @@ void sub_08F76534(u8 *arg0) {
     u8 n = arg0[0];
     s32 i;
 
-    D_030031B4->slots[D_030031B4->cur] = Alloc534(sizeof(S534));
-    D_030031B4->slots[D_030031B4->cur]->arr = Alloc534(n * sizeof(E534));
-    D_030031B4->slots[D_030031B4->cur]->src = arg0;
+    gGaxStateOv1->slots[gGaxStateOv1->cur] = Alloc534(sizeof(S534));
+    gGaxStateOv1->slots[gGaxStateOv1->cur]->arr = Alloc534(n * sizeof(E534));
+    gGaxStateOv1->slots[gGaxStateOv1->cur]->src = arg0;
     for (i = 0; i < n; i++)
-        D_030031B4->slots[D_030031B4->cur]->arr[i].idx = i;
-    sub_08F76438();
+        gGaxStateOv1->slots[gGaxStateOv1->cur]->arr[i].idx = i;
+    updateGaxMixModeOverlay1();
 }

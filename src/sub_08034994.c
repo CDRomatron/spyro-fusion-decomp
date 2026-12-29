@@ -6,7 +6,7 @@ void sub_08034A48(void) {
 
 extern u32 D_02000F0C;
 typedef struct { s32 x; u16 y; } Item34;
-void sub_08034AE4(s32 a, s32 b) {
+void addOamEntry(s32 a, s32 b) {
     u32 i = D_02000F0C;
     if (i <= 0x7F) {
         Item34 *p = &((Item34 *)D_020090B0)[i];

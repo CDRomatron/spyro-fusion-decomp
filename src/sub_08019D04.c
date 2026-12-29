@@ -1,12 +1,12 @@
 typedef struct { s32 a0, a4, a8, aC, a10, a14; u8 pad[0x600]; s32 a618; } O6C;
-void sub_0803B2F8(s32 *, s32, s32);
+void CpuSet(s32 *, s32, s32);
 void sub_0802EE6C(O6C *o, s32 v) {
     s32 z;
     o->aC = v >> o->a4;
     o->a618 = 0;
     o->a10 = o->a8;
     z = 0;
-    sub_0803B2F8(&z, o->a14 + o->a8 * 4, ((o->aC - o->a8) & 0x1FFFFF) | 0x05000000);
+    CpuSet(&z, o->a14 + o->a8 * 4, ((o->aC - o->a8) & 0x1FFFFF) | 0x05000000);
 }
 
 void sub_08019E10(void) {
@@ -22,10 +22,10 @@ void sub_08019E10(void) {
 }
 
 extern u8 D_0805E0F8[];
-void sub_0800032C(void *, void *);
+void setInterpPosition(void *, void *);
 s32 sub_08019D04(void *o) {
-    sub_0800032C(o, D_0805E0F8);
-    sub_0800032C((u8 *)o + 0x18, D_0805E0F8);
+    setInterpPosition(o, D_0805E0F8);
+    setInterpPosition((u8 *)o + 0x18, D_0805E0F8);
     return o;
 }
 

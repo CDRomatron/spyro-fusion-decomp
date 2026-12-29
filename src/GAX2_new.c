@@ -1,5 +1,5 @@
-extern void sub_080386CC(void *a, void *b);
-extern void sub_0803B2F4(void *src, void *dst, s32 mode);
+extern void gaxError(void *a, void *b);
+extern void CpuFastSet(void *src, void *dst, s32 mode);
 extern u8 D_08FB3CA0[];
 extern u8 D_08FB3CAC[];
 
@@ -28,7 +28,7 @@ void GAX2_new(struct Obj *p)
     u8 *d;
 
     if (p == NULL) {
-        sub_080386CC(D_08FB3CA0, D_08FB3CAC);
+        gaxError(D_08FB3CA0, D_08FB3CAC);
         return;
     }
     q = (u8 *)p;
@@ -46,7 +46,7 @@ void GAX2_new(struct Obj *p)
     if (m < 0) {
         m += 3;
     }
-    sub_0803B2F4(&sp0, q, (((u32)m << 9) >> 11) | 0x01000000);
+    CpuFastSet(&sp0, q, (((u32)m << 9) >> 11) | 0x01000000);
     d = q + n;
     rem = count - n;
     for (i = 0; i < rem; i++)

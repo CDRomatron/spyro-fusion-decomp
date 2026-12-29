@@ -1,6 +1,6 @@
 extern u32 D_02010AA0;
 extern void _call_via_r2_08F8F288(void *, s32, void *);
-void sub_08F93630(void *, s32);
+void mpListRemoveSwap(void *, s32);
 
 typedef struct { u32 f0; u8 **data; u32 f8; s32 count; } List;
 typedef struct { u8 pad[0x64]; List list; } Mgr;
@@ -18,7 +18,7 @@ loop:
         s32 low = *(u16 *)(obj + 0x18);
         if ((low > 0 && --low == 0) ||
             (*(u32 *)(obj + 0x24) == (u32)&D_02010AA0 && *(u8 *)(obj + 0x1C) != 0)) {
-            sub_08F93630(g, i);
+            mpListRemoveSwap(g, i);
             i--;
             if (obj != NULL) {
                 s32 *vt = *(s32 **)obj;

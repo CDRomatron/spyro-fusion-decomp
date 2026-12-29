@@ -1,6 +1,6 @@
-s32 sub_0801B8D8(s32, s32);
+s32 getObjPaletteSlot(s32, s32);
 void sub_0800C32C(u8 *o) {
-    s32 v = sub_0801B8D8(0x020094B0, *(s32*)(o+0x1C));
+    s32 v = getObjPaletteSlot(0x020094B0, *(s32*)(o+0x1C));
     u8 *p = o + 0x29;
     s32 shifted = v << 4;
     *p = (*p & 0xF) | shifted;

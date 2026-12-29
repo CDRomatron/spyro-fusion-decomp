@@ -13,11 +13,11 @@ void sub_08030544(u8 *arg0, s32 arg1) {
 }
 
 s32 sub_0800DC88(void *);
-void sub_0800DBAC(void *);
+void removeObject(void *);
 s32 sub_080309E4(u8 *arg0, u8 *arg1) {
     s32 r = 0;
     if (*(s32 *)(arg1 + 0x168) == 0 && (sub_0800DC88(arg0) << 0x18) != 0) {
-        sub_0800DBAC(arg0);
+        removeObject(arg0);
         r = 1;
     }
     return r;

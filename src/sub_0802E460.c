@@ -2,7 +2,7 @@ void sub_0802E460(void) { *(s32 *)0x020070C4 += 1; }
 
 typedef struct { s32 a0, a4, a8, aC, a10, a14, a18, a1C; } O34;
 s32 sub_08036DAC(s32);
-O34 *sub_0802E434(O34 *o, s32 a1, s32 a2, s32 a3) {
+O34 *initTileset(O34 *o, s32 a1, s32 a2, s32 a3) {
     s32 t;
     o->a0 = a1;
     o->a4 = a2;

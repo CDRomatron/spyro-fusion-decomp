@@ -1,5 +1,5 @@
 extern void sub_08029A7C(void *, s32);
-extern void sub_08036EB8(void *);
+extern void gaxCalcMemorySize(void *);
 extern void GAX2_new(void *);
 extern s32 sub_080375BC(void *);
 extern void sub_08038588(s32, s32);
@@ -56,7 +56,7 @@ void sub_08029904(Obj *o, s32 a) {
         o->f08 = 0;
         o->f72 = 0;
         o->f70 = 2;
-        sub_08036EB8(p);
+        gaxCalcMemorySize(p);
         if ((sub_080375BC(p) << 24) != 0) {
             o->f04 = a;
             sub_08029A7C(o, 0x100);

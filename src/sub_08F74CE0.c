@@ -20,14 +20,14 @@ void sub_08F74C90(struct C90 *o) {
 
 struct C50 { s32 a, b, c; u8 pad[0x11]; };
 extern void sub_08F78DB8(void);
-extern void sub_08F7012C(void *, s32);
+extern void initMpSpriteAnimation(void *, s32);
 extern void sub_08F70794(void *, s32);
 struct C50 *sub_08F74C50(struct C50 *o, s32 p1, s32 p2) {
     sub_08F78DB8();
     o->a = 0x03001084;
     o->b = p1;
     o->c = 0;
-    sub_08F7012C((u8 *)o + 0x14, p2);
+    initMpSpriteAnimation((u8 *)o + 0x14, p2);
     sub_08F70794((u8 *)o + 0x14, 2);
     return o;
 }

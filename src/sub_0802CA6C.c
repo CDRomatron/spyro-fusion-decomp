@@ -2,7 +2,7 @@ typedef struct { s32 a; s32 b; s32 c; } Vec3i;
 extern Vec3i D_0805F1DC;
 extern Vec3i D_0805F1E8;
 u32 sub_08000278();
-void sub_0800032C();
+void setInterpPosition();
 void memset(void *, s32, u32);
 void memcpy(void *, void *, u32);
 static inline u32 VCall(u8 *o){ u8 *e = *(u8**)o + 0xC8; return sub_08000278(o + *(s16*)e, *(s32*)(e+4)); }
@@ -16,12 +16,12 @@ void sub_0802CA6C(u8 *o)
     if (!TooLow(o) && ((VCall(o) >> 6) & 1))
     {
         v = D_0805F1DC;
-        sub_0800032C(*(s32 *)(o + 0x1BC) + 0x18, &v);
+        setInterpPosition(*(s32 *)(o + 0x1BC) + 0x18, &v);
     }
     else if (!TooHigh(o) && ((VCall(o) >> 7) & 1))
     {
         v = D_0805F1E8;
-        sub_0800032C(*(s32 *)(o + 0x1BC) + 0x18, &v);
+        setInterpPosition(*(s32 *)(o + 0x1BC) + 0x18, &v);
     }
     else
     {
@@ -34,6 +34,6 @@ void sub_0802CA6C(u8 *o)
         *((s32 *)&w + 1) = n;
         *((s32 *)&w + 2) = -n;
         memcpy(&v, &w, sizeof(w));
-        sub_0800032C(*(s32 *)(o + 0x1BC) + 0x18, &v);
+        setInterpPosition(*(s32 *)(o + 0x1BC) + 0x18, &v);
     }
 }

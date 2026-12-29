@@ -22,7 +22,7 @@ typedef struct {
     Child49B0 *child;
 } Obj49B0;
 
-extern u8 *sub_08004D9C(Obj49B0 *o, s32 a1, s32 a2, s32 a3, B1 a4, B1 a5);
+extern u8 *initCharacterEntity(Obj49B0 *o, s32 a1, s32 a2, s32 a3, B1 a4, B1 a5);
 
 Obj49B0 *sub_080049B0(Obj49B0 *o, s32 a1, s32 a2, s8 a3, B1 a4)
 {
@@ -30,7 +30,7 @@ Obj49B0 *sub_080049B0(Obj49B0 *o, s32 a1, s32 a2, s8 a3, B1 a4)
     Child49B0 *c;
     VTable49B0 *vt;
 
-    sub_08004D9C(o, a1, a2, 1, (B1){a3}, (B1){b4});
+    initCharacterEntity(o, a1, a2, 1, (B1){a3}, (B1){b4});
     o->vt = 0x02001868;
     c = o->child;
     vt = c->vt;

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0802B00C(s32, s32);                     /* extern */
+M2C_UNK setSpriteAnimationMode(s32, s32);                     /* extern */
 
 void sub_0800B774(void *arg0, s32 arg1) {
     u32 temp_r0;
@@ -24,15 +24,15 @@ void sub_0800B774(void *arg0, s32 arg1) {
     temp_r0 = arg1 - 1;
     switch (temp_r0) {
     case 3:
-        sub_0802B00C(M2C_FIELD(arg0, s32 *, 0x1C0), 0);
+        setSpriteAnimationMode(M2C_FIELD(arg0, s32 *, 0x1C0), 0);
         break;
     case 0:
     case 2:
     case 5:
-        sub_0802B00C(M2C_FIELD(arg0, s32 *, 0x1C0), 2);
+        setSpriteAnimationMode(M2C_FIELD(arg0, s32 *, 0x1C0), 2);
         break;
     case 4:
-        sub_0802B00C(M2C_FIELD(arg0, s32 *, 0x1C0), 2);
+        setSpriteAnimationMode(M2C_FIELD(arg0, s32 *, 0x1C0), 2);
         break;
     }
     M2C_FIELD(arg0, s32 *, 0x1DC) = arg1;

@@ -10,14 +10,14 @@ typedef s32 M2C_UNK;
 typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
-M2C_UNK sub_0801B5F8(s32);
+M2C_UNK sendGameMessage(s32);
 void sub_08015130(u8 *arg1)
 {
   u8 *new_var;
   if (0xB & (*new_var))
   {
     new_var = &(*arg1);
-    sub_0801B5F8(0x0805DB68);
+    sendGameMessage(0x0805DB68);
   }
 }
 

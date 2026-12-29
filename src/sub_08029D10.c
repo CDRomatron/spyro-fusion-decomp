@@ -2,13 +2,13 @@ extern u8 D_08029D61;
 extern u8 D_08029D55;
 extern vu32 D_04000004;
 extern vu16 D_04000200;
-void sub_08031C08(s32, void *);
-void sub_080368CC(s32);
+void setInterruptHandler(s32, void *);
+void addVBlankCallback(s32);
 void sub_08029D10(void) {
     s32 v;
     u16 t;
-    sub_080368CC((s32)&D_08029D61);
-    sub_08031C08(2, &D_08029D55);
+    addVBlankCallback((s32)&D_08029D61);
+    setInterruptHandler(2, &D_08029D55);
     v = D_04000004 & 0xFFFF00FF;
     v |= 0xD4 << 6;
     v |= 0x20;

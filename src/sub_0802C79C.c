@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0801B5F8(s32);                          /* extern */
+M2C_UNK sendGameMessage(s32);                          /* extern */
 M2C_UNK sub_0801FE98(s32, s32);                     /* extern */
 
 void sub_0802C79C(s32 arg0, s32 arg1) {
-    sub_0801B5F8(0x0805DDB0);
+    sendGameMessage(0x0805DDB0);
     sub_0801FE98(arg0, arg1);
 }

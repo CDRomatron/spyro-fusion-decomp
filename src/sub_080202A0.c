@@ -1,5 +1,5 @@
 typedef struct { s16 off; s16 pad; void (*fn)(); } MF;
-extern s32 sub_0801D3AC(u8 *);
+extern s32 getPlayerHealth(u8 *);
 extern void sub_0801D97C(u8 *);
 extern void sub_08020688(u8 *);
 extern void sub_08020C18(u8 *);
@@ -22,8 +22,8 @@ void sub_080202A0(u8 *o) {
     sub_0801D97C(o);
     sub_08020C18(o);
     pf = (u8 **)(o + 0x25C);
-    sub_0802A240(*pf, sub_0801D3AC(o));
-    if (sub_0801D3AC(o) > 1) {
+    sub_0802A240(*pf, getPlayerHealth(o));
+    if (getPlayerHealth(o) > 1) {
         u8 *g;
         u8 fl;
         fl = Anim(o)[0x28];

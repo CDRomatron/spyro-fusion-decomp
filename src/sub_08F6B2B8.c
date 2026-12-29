@@ -46,12 +46,12 @@ struct ODD30 *sub_08F6DD30(struct ODD30 *o, s32 a1, s32 a2, s32 a3, s32 a4, s32 
     o->p18 = a5;
     return o;
 }
-s32 sub_08F6DDAC(void);
+s32 spawnMpObjectFromRectCorner(void);
 u16 sub_08F6C0AC(s32, s32);
 void sub_08F6DCC4(s32, s32);
 struct ODeb0 { u8 pad[0xC]; s32 pC; };
 s32 sub_08F6DEB0(struct ODeb0 *o) {
-    s32 h = sub_08F6DDAC();
+    s32 h = spawnMpObjectFromRectCorner();
     u16 v = sub_08F6C0AC(o->pC, 2);
     sub_08F6DCC4(h, v + 1);
     return h;

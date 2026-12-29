@@ -1,4 +1,4 @@
-extern void sub_0800DBAC(void *);
+extern void removeObject(void *);
 struct G239 { u8 p[4]; s32 w; s32 h; };
 extern struct G239 *D_020070D4;
 typedef struct { u8 p[4]; u8 sw; u8 sh; } Box239;
@@ -16,5 +16,5 @@ void sub_080239AC(O239 *o) {
     }
     return;
 hit:
-    sub_0800DBAC(o);
+    removeObject(o);
 }

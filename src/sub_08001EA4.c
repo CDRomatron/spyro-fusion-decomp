@@ -46,13 +46,13 @@ void sub_08004180(u8 *o) {
     sub_08000278(r, a);
 }
 
-extern void sub_0801B5F8(s32);
-extern void sub_0800DBAC(void *);
+extern void sendGameMessage(s32);
+extern void removeObject(void *);
 extern u8 D_0803C954[];
 void sub_08004220(u8 *o) {
     u8 *p = *(u8 **)(o + 0x1C0);
     if (*p != 0 && ((*(u8 *)(o + 0x15C) << 31) == 0)) {
-        sub_0801B5F8((s32)D_0803C954);
-        sub_0800DBAC(o);
+        sendGameMessage((s32)D_0803C954);
+        removeObject(o);
     }
 }

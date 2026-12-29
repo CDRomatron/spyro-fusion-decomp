@@ -1,23 +1,23 @@
 typedef struct { u8 pad[4]; } A4;
 typedef struct { u8 pad[8]; u8 *p8; } A8;
 typedef struct { u8 pad[0x38]; s16 h38; s32 w3C; } Base;
-void sub_080192B8(void);
-s32 sub_08014F20(void);
+void initMenu(void);
+s32 getGameProgress(void);
 void sub_08014DF8(s32, s32);
-void sub_08014BC0(void);
+void getCardCollection(void);
 s32 sub_08007440(void);
-void *sub_08019804(void *);
+void *getMenuButtons(void *);
 void sub_0800027C(void *, s32, s32);
 
 void *sub_0802E58C(void *arg0) {
-    sub_080192B8();
+    initMenu();
     *(s32 *)arg0 = 0x02005D88;
     *(u8 *)((u8 *)arg0 + 0x38) = 0;
-    sub_08014DF8(sub_08014F20(), 0);
-    sub_08014F20();
-    sub_08014BC0();
+    sub_08014DF8(getGameProgress(), 0);
+    getGameProgress();
+    getCardCollection();
     if ((sub_08007440() << 24) == 0) {
-        A4 *a = sub_08019804(arg0);
+        A4 *a = getMenuButtons(arg0);
         A8 *b = *(A8 **)((u8 *)a + 4);
         u8 *p = b->p8;
         Base *base = *(Base **)p;
@@ -28,14 +28,14 @@ void *sub_0802E58C(void *arg0) {
 
 void sub_080070F0(void);
 void sub_08007130(s32);
-s32 sub_0800E40C(s32, s32);
-s32 sub_08011E44(s32);
+s32 getObjectListItem(s32, s32);
+s32 getObjectsOfType(s32);
 void sub_0801FA44(s32);
 void sub_080289B4(void);
 void sub_0802E5E0(void) {
     s32 t;
     sub_080289B4();
-    t = sub_0800E40C(sub_08011E44(0), 0);
+    t = getObjectListItem(getObjectsOfType(0), 0);
     sub_08007130(9);
     sub_0801FA44(t);
     sub_080070F0();

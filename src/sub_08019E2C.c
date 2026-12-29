@@ -9,13 +9,13 @@ typedef struct {
 } Obj19E2C;
 extern s32 D_02000E94[];
 extern s32 D_02000EA0[];
-extern u8 D_02006C04[];
+extern u8 gInput[];
 s32 sub_0801A184(s32, s32);
 s32 sub_0801A190(s32);
 void sub_0801A288(s32);
 void sub_0801A2D4(s32);
 void sub_08019870(void *);
-s32 sub_08032E98(s32);
+s32 getLocalizedString(s32);
 
 void sub_08019E2C(Obj19E2C *o)
 {
@@ -37,23 +37,23 @@ void sub_08019E2C(Obj19E2C *o)
                 s32 x;
                 if (i > 0) x = tab[sub_0801A184(o->h, i)];
                 else x = tab[2];
-                dst[0] = sub_08032E98(x);
+                dst[0] = getLocalizedString(x);
                 if (i + 1 > 0) x = tab[sub_0801A184(o->h, i + 1)];
                 else x = tab[2];
-                dst[1] = sub_08032E98(x);
+                dst[1] = getLocalizedString(x);
                 dst += 2;
                 i += 2;
             } while (i <= 3);
             {
                 s32 *t2 = D_02000EA0;
-                o->x58 = sub_08032E98(t2[sub_0801A190(o->h)]);
+                o->x58 = getLocalizedString(t2[sub_0801A190(o->h)]);
             }
         }
         if (sub_0801A190(o->h) > 2) {
             s32 *t2 = D_02000EA0;
-            o->x58 = sub_08032E98(t2[sub_0801A190(o->h)]);
+            o->x58 = getLocalizedString(t2[sub_0801A190(o->h)]);
         }
-        if (sub_0801A190(o->h) == 2 && o->count > 0x13 && (D_02006C04[0xC] & 1))
+        if (sub_0801A190(o->h) == 2 && o->count > 0x13 && (gInput[0xC] & 1))
             sub_0801A2D4(o->h);
     }
     sub_08019870(o);

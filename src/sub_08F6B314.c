@@ -28,10 +28,10 @@ s32 sub_08F6B314(s32 size) {
         return (u8 *)b + 0x10;
     }
 }
-extern u8 D_03002368[];
+extern u8 gMpMatchState[];
 s32 sub_08F6EBC0(s32);
 s32 sub_08F6DF5C(void) {
-    s32 v = sub_08F6EBC0((s32)D_03002368);
+    s32 v = sub_08F6EBC0((s32)gMpMatchState);
     if (v > 9) return 4;
     if (v > 4) return 3;
     if (v > 0) { return 2; }
@@ -55,7 +55,7 @@ void sub_08F715E4(void *, s32);
 void sub_08F6E198(s32 *arg0, s32 arg1) {
     void *p;
     *arg0 = (s32)D_0300089C;
-    sub_08F717FC((s32)D_03002368);
+    sub_08F717FC((s32)gMpMatchState);
     p = (u8 *)arg0 + 0x30;
     sub_08F71578(p);
     sub_08F74E7C();

@@ -17,7 +17,7 @@ void sub_0800031C(struct Interp *p, s32 y, s32 z)
     p->cur = p->next;
 }
 
-void sub_0800032C(struct Interp *p, struct Vec3 *v)
+void setInterpPosition(struct Interp *p, struct Vec3 *v)
 {
     p->next = *v;
     p->cur = p->next;

@@ -16,36 +16,36 @@ struct Menu {
     u8 pad0[0x34]; s32 sel; u8 pad38[4]; EntList *list; Ent *cursor; VBase *f44;
     u8 pad48[0x14]; s32 item[3]; s32 price[3]; char name[8]; u32 mode;
 };
-extern Input D_02006C04;
-extern char D_0805DB50[], D_080E8684[], D_080E8690[], D_080E8A50[];
-void *sub_08014F20(void);
-s32 sub_08014E00(void *);
-void sub_0800023C(s32, char *, s32);
+extern Input gInput;
+extern char sMsgGameOver[], gSoundMenuMove[], gSoundMenuConfirm[], sSfxSpinNoPrize[];
+void *getGameProgress(void);
+s32 getGemCount(void *);
+void intToString(s32, char *, s32);
 void sub_0800C484(Menu *);
-void sub_08006BBC(Menu *, s32, Vec *);
+void getCardShopSlotPosition(Menu *, s32, Vec *);
 void sub_08006C5C(Menu *, s32);
-void *sub_08014BC0(void *);
-void sub_08014DD0(void *, s32);
-void sub_08014DA4(void *, s32);
-s32 sub_08014E08(void *);
-u8 sub_08007348(void *, s32);
-void sub_08007324(void *, s32);
-void sub_0801B5F8(void *);
-void *sub_08029C8C(void);
-void sub_08029B0C(void *, void *, s32);
+void *getCardCollection(void *);
+void addGems(void *, s32);
+void setCurrentLevelIndex(void *, s32);
+s32 getCurrentLevelIndex(void *);
+u8 hasCard(void *, s32);
+void addCard(void *, s32);
+void sendGameMessage(void *);
+void *getSoundPlayer(void);
+void playSound(void *, void *, s32);
 
-#define Sfx(s) sub_08029B0C(sub_08029C8C(), s, 0x100)
+#define Sfx(s) playSound(getSoundPlayer(), s, 0x100)
 static inline void Leave()
 {
-    void *g = sub_08014F20();
-    sub_08014DA4(g, sub_08014E08(sub_08014F20()) - 1);
-    sub_0801B5F8(D_0805DB50);
+    void *g = getGameProgress();
+    setCurrentLevelIndex(g, getCurrentLevelIndex(getGameProgress()) - 1);
+    sendGameMessage(sMsgGameOver);
 }
 
 void sub_0800630C(Menu *o)
 {
-    sub_0800023C(sub_08014E00(sub_08014F20()), o->name, 10);
-    Keys keys = D_02006C04.keys();
+    intToString(getGemCount(getGameProgress()), o->name, 10);
+    Keys keys = gInput.keys();
     switch (o->mode) {
     case 0: {
         s32 y = o->list->items[0]->getPos().y;
@@ -70,27 +70,27 @@ void sub_0800630C(Menu *o)
         break;
     }
     case 1: {
-        Input *in = &D_02006C04;
+        Input *in = &gInput;
         u32 dir = *(u32 *)&in->k & 0xF0;
         Vec q;
-        sub_08006BBC(o, o->sel, &q);
+        getCardShopSlotPosition(o, o->sel, &q);
         q.x += 0x800;
         Vec cur = o->cursor->getPos();
         if (cur.x == q.x) {
             Keys k = in->keys();
             if (k.held.a) {
-                void *g = sub_08014F20();
-                if (sub_08014E00(g) >= o->price[o->sel]) {
-                    sub_08014DD0(g, -o->price[o->sel]);
-                    if (!sub_08007348(sub_08014BC0(g), o->item[o->sel])) {
-                        Sfx(D_080E8690);
-                        sub_08007324(sub_08014BC0(g), o->item[o->sel]);
+                void *g = getGameProgress();
+                if (getGemCount(g) >= o->price[o->sel]) {
+                    addGems(g, -o->price[o->sel]);
+                    if (!hasCard(getCardCollection(g), o->item[o->sel])) {
+                        Sfx(gSoundMenuConfirm);
+                        addCard(getCardCollection(g), o->item[o->sel]);
                         o->mode = 2;
                     }
                     if (o->price[o->sel] == 0)
-                        Sfx(D_080E8A50);
+                        Sfx(sSfxSpinNoPrize);
                 } else {
-                    Sfx(D_080E8A50);
+                    Sfx(sSfxSpinNoPrize);
                     o->mode = 3;
                 }
             } else if (k.held.b) {
@@ -100,13 +100,13 @@ void sub_0800630C(Menu *o)
                     if (--o->sel == -1)
                         o->sel = 0;
                     else
-                        Sfx(D_080E8684);
+                        Sfx(gSoundMenuMove);
                 }
                 if (dir == 0x90 || dir == 0x10 || dir == 0x50) {
                     if (++o->sel > 2)
                         o->sel = 2;
                     else
-                        Sfx(D_080E8684);
+                        Sfx(gSoundMenuMove);
                 }
             }
         } else {
@@ -125,7 +125,7 @@ void sub_0800630C(Menu *o)
         break;
     }
     case 2: {
-        Keys k = D_02006C04.keys();
+        Keys k = gInput.keys();
         if (k.pressed.a || k.pressed.start) {
             Leave();
             sub_08006C5C(o, 4);
@@ -133,7 +133,7 @@ void sub_0800630C(Menu *o)
         break;
     }
     case 3: {
-        Keys k = D_02006C04.keys();
+        Keys k = gInput.keys();
         if (k.pressed.a || k.pressed.start) {
             Leave();
             sub_08006C5C(o, 4);

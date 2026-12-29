@@ -1,11 +1,11 @@
 typedef struct List { s32 x; } List;
-extern s32 sub_08F954C8(List *);
-extern void *sub_08F954E8(List *, s32);
-extern void sub_08F954DC(List *, s32, void *);
-extern u16 sub_08F8DED8(void *, s32);
+extern s32 mpGetSessionPlayerCount(List *);
+extern void *mpGetPlayerScore(List *, s32);
+extern void mpSetPlayerScore(List *, s32, void *);
+extern u16 mpRandomBelow(void *, s32);
 
-extern List D_03002158;
-#define gList (&D_03002158)
+extern List gMpSession;
+#define gList (&gMpSession)
 
 typedef struct {
     u8 pad0[0x18];
@@ -21,29 +21,29 @@ void sub_08F95184(Shuffler *o) {
     s32 j;
 
     j = 0;
-    while (j < sub_08F954C8(gList)) {
-        tmp[j] = sub_08F954E8(gList, j);
+    while (j < mpGetSessionPlayerCount(gList)) {
+        tmp[j] = mpGetPlayerScore(gList, j);
         j++;
     }
-    if (sub_08F954C8(gList) == 2) {
+    if (mpGetSessionPlayerCount(gList) == 2) {
         void *s = tmp[0];
         tmp[0] = tmp[1];
         tmp[1] = s;
     } else {
-        a = sub_08F8DED8(o->rng, sub_08F954C8(gList));
-        b = sub_08F8DED8(o->rng, sub_08F954C8(gList));
+        a = mpRandomBelow(o->rng, mpGetSessionPlayerCount(gList));
+        b = mpRandomBelow(o->rng, mpGetSessionPlayerCount(gList));
         t = tmp[a];
         tmp[a] = tmp[b];
         tmp[b] = t;
-        a = sub_08F8DED8(o->rng, sub_08F954C8(gList));
-        b = sub_08F8DED8(o->rng, sub_08F954C8(gList));
+        a = mpRandomBelow(o->rng, mpGetSessionPlayerCount(gList));
+        b = mpRandomBelow(o->rng, mpGetSessionPlayerCount(gList));
         t = tmp[b];
         tmp[b] = tmp[a];
         tmp[a] = t;
     }
     i = 0;
-    while (i < sub_08F954C8(gList)) {
-        sub_08F954DC(gList, i, tmp[i]);
+    while (i < mpGetSessionPlayerCount(gList)) {
+        mpSetPlayerScore(gList, i, tmp[i]);
         i++;
     }
 }

@@ -10,7 +10,7 @@ typedef struct {
 extern u8 D_03000C1C[];
 void sub_08F9368C(M16 *);
 void sub_08F93910(Obj9498 *);
-void sub_08F9AE60(void *, s32);
+void mpDestroySprite(void *, s32);
 void sub_08F93560(M16 *, s32);
 void sub_08F936F8(Obj9498 *, s32);
 
@@ -29,8 +29,8 @@ void sub_08F94988(Obj9498 *o, s32 flags)
     e = &o->m74;
     sub_08F9368C(e);
     sub_08F93910(o);
-    sub_08F9AE60(o->mBC, 2);
-    sub_08F9AE60(o->m84, 2);
+    mpDestroySprite(o->mBC, 2);
+    mpDestroySprite(o->m84, 2);
     sub_08F93560(e, 2);
     sub_08F93560(d, 2);
     sub_08F93560(c, 2);

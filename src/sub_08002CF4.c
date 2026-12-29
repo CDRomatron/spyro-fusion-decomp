@@ -1,4 +1,4 @@
-u32 sub_08000222(void);
+u32 getRandomNumber(void);
 void sub_08000310(void *, s32);
 void sub_08002CF4(u8 *o)
 {
@@ -9,7 +9,7 @@ void sub_08002CF4(u8 *o)
   s32 spd;
   if ((*((s32 *) (o + 0x2A4))) == 0x12C)
   {
-    t = sub_08000222();
+    t = getRandomNumber();
     if ((((s32) t) % 2) == 2)
     {
       sub_08000310(*((void **) (o + 0x1BC)), 0x40);

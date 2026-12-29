@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0800025C(s32, s32);                     /* extern */
+M2C_UNK divide(s32, s32);                     /* extern */
 
 void sub_0800C538(void) {
     void *temp_r1;
 
     temp_r1 = *(void **)0x020069DC;
-    sub_0800025C(M2C_FIELD(temp_r1, s32 *, 0x18), M2C_FIELD(temp_r1, s32 *, 0x30));
+    divide(M2C_FIELD(temp_r1, s32 *, 0x18), M2C_FIELD(temp_r1, s32 *, 0x30));
 }

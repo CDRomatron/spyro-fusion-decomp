@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08031650(s32);                          /* extern */
+M2C_UNK disableBg(s32);                          /* extern */
 M2C_UNK sub_08036DB4(s32 *);                        /* extern */
 
 void sub_0802D0B0(s32 *arg0, s32 arg1) {
-    sub_08031650(*arg0);
+    disableBg(*arg0);
     if (1 & arg1) {
         sub_08036DB4(arg0);
     }

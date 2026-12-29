@@ -1,4 +1,4 @@
-extern void sub_08F6BE5C(s32, s32);
+extern void multibootSetInterruptHandler(s32, s32);
 
 void sub_08F6C32C(void) {
     u16 ime;
@@ -13,14 +13,14 @@ void sub_08F6C32C(void) {
     ie &= -0x41;
     *(vu16 *)0x04000200 = ie;
     *(vu16 *)0x04000208 = ime;
-    sub_08F6BE5C(6, 0);
+    multibootSetInterruptHandler(6, 0);
     ime = *(vu16 *)0x04000208;
     *(vu16 *)0x04000208 = zero;
     ie = *(vu16 *)0x04000200;
     ie &= -0x81;
     *(vu16 *)0x04000200 = ie;
     *(vu16 *)0x04000208 = ime;
-    sub_08F6BE5C(7, 0);
+    multibootSetInterruptHandler(7, 0);
     *(vu32 *)0x0400010C = zero;
     *(vu8 *)0x03001605 = 1;
 }

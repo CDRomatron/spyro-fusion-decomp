@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0801BC4C(s32);                          /* extern */
+M2C_UNK resetPaletteCache(s32);                          /* extern */
 M2C_UNK sub_08034C60();                             /* extern */
 M2C_UNK sub_08034FAC();                             /* extern */
 
 void sub_08034BD4(void) {
-    sub_0801BC4C(0x02009644);
-    sub_0801BC4C(0x020094B0);
+    resetPaletteCache(0x02009644);
+    resetPaletteCache(0x020094B0);
     sub_08034C60();
     sub_08034FAC();
 }

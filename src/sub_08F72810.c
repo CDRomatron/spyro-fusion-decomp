@@ -16,17 +16,17 @@ void sub_08F72810(u8 *o) {
     }
 }
 
-s32 sub_08029C8C(void);
-void sub_08029B0C(s32, void *, s32);
+s32 getSoundPlayer(void);
+void playSound(s32, void *, s32);
 void sub_08027BE4(s32);
 u8 sub_08027BD8(s32);
-void sub_0801B5F8(s32);
+void sendGameMessage(s32);
 extern u8 D_0805DC1C[];
 extern u8 D_080E88C4[];
-void sub_0800A4A0(u8 *o, s32 a) {
+void loseBlockBreaker(u8 *o, s32 a) {
     if (o[0x6C] == 0) {
         if (o[0x6D] == 0) {
-            sub_08029B0C(sub_08029C8C(), D_080E88C4, 0x100);
+            playSound(getSoundPlayer(), D_080E88C4, 0x100);
             sub_08027BE4(a);
             o[0x6C] = 1;
         }
@@ -34,19 +34,19 @@ void sub_0800A4A0(u8 *o, s32 a) {
     }
     return;
 check:
-    if (sub_08027BD8(a) != 0 && o[0x6D] == 0) sub_0801B5F8((s32)D_0805DC1C);
+    if (sub_08027BD8(a) != 0 && o[0x6D] == 0) sendGameMessage((s32)D_0805DC1C);
 }
 
 void sub_0801B5F8b(s32);
 void sub_08027C24(s32);
-void sub_0800A47C(u8 *o, s32 a) {
+void winBlockBreaker(u8 *o, s32 a) {
     if (o[0x6D] == 0) o[0x6D] = 1;
     sub_08027C24(a);
-    sub_0801B5F8(0x0805DC28);
+    sendGameMessage(0x0805DC28);
 }
 
 typedef struct { s32 a, b, c; } Triple;
-extern u8 D_02006C04[];
-void sub_0800A468(Triple *o) {
-    *(Triple *)o = *(Triple *)(D_02006C04 + 4);
+extern u8 gInput[];
+void getInputState(Triple *o) {
+    *(Triple *)o = *(Triple *)(gInput + 4);
 }

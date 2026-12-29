@@ -1,7 +1,7 @@
 extern void sub_0801B4DC(void *, s32);
-extern s32 sub_080192B8(s32, u32);
-extern void sub_0801B4B8(u8 *, s32, u8);
-extern s32 sub_08036DBC(s32);
+extern s32 initMenu(s32, u32);
+extern void addScreenObject(u8 *, s32, u8);
+extern s32 allocateObject(s32);
 extern u8 D_080D84BC[];
 
 void sub_0802EB5C(u8 *o) {
@@ -10,6 +10,6 @@ void sub_0802EB5C(u8 *o) {
         sub_0801B4DC(o, v);
         *(s32 *)(o + 0x30) = 0;
     }
-    *(s32 *)(o + 0x30) = sub_080192B8(sub_08036DBC(0x38), (u32)&D_080D84BC);
-    sub_0801B4B8(o, *(s32 *)(o + 0x30), 1);
+    *(s32 *)(o + 0x30) = initMenu(allocateObject(0x38), (u32)&D_080D84BC);
+    addScreenObject(o, *(s32 *)(o + 0x30), 1);
 }

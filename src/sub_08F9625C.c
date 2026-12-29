@@ -41,7 +41,7 @@ void sub_08F9269C(struct Obj18508 *o) {
     o->unk2E = 1;
 }
 
-void sub_08F95660(u8 *o, s32 *pos, s32 *r) {
+void mpSetSessionView(u8 *o, s32 *pos, s32 *r) {
     s32 *d = (s32 *)(o + 0xAC);
     s32 a, b, c, e;
     d[0] = pos[0] - 0x78;

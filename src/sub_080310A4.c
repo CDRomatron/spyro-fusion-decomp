@@ -1,6 +1,6 @@
 typedef struct { s32 x, y; } Rect;
 extern u8 D_020063A0[];
-void sub_0803530C(void *, s32, s32, s32, s32, s32, s32, s32);
+void initLevelIconObject(void *, s32, s32, s32, s32, s32, s32, s32);
 
 struct Obj310A4 {
     void *vt;
@@ -16,7 +16,7 @@ struct Obj310A4 {
 
 void *sub_080310A4(struct Obj310A4 *o, s32 a, s32 b, s32 c, s32 e)
 {
-    sub_0803530C(o, a, b, c, 0x17, e, 0, -1);
+    initLevelIconObject(o, a, b, c, 0x17, e, 0, -1);
     o->vt = D_020063A0;
     o->f1A4 = 0x17;
     o->f1 = 0;

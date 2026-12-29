@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #endif
 
 u8 sub_08F8EB98();                                  /* extern */
-s32 sub_08F8EBE4();                                 /* extern */
+s32 mpGetPlayerCount();                                 /* extern */
 M2C_UNK sub_08F93164(void *);                       /* extern */
 
 void sub_08F919F0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x48) = (s32) (M2C_FIELD(arg0, s32 *, 0x48) + 1);
     sub_08F93164(arg0);
     M2C_FIELD(arg0, s32 *, 0x40) = (s32) sub_08F8EB98();
-    M2C_FIELD(arg0, s32 *, 0x44) = sub_08F8EBE4();
+    M2C_FIELD(arg0, s32 *, 0x44) = mpGetPlayerCount();
 }

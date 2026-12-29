@@ -1,17 +1,17 @@
 struct D12 { s32 a, b, c; };
-s32 sub_08014F20(void);
+s32 getGameProgress(void);
 void sub_08014DF4(s32, s32);
-void sub_0801B5F8(void *);
-void sub_0800DC50(u8 *, u8 *);
+void sendGameMessage(void *);
+void handleDefaultMessage(u8 *, u8 *);
 void sub_08031010(u8 *arg0, u8 *arg1) {
     struct D12 tmp;
     if (*(s32 *)(arg1 + 4) == 0x17) {
-        s32 v = sub_08014F20();
+        s32 v = getGameProgress();
         sub_08014DF4(v, 1);
         tmp = *(struct D12 *)0x0805F354;
-        sub_0801B5F8(&tmp);
+        sendGameMessage(&tmp);
     }
-    sub_0800DC50(arg0, arg1);
+    handleDefaultMessage(arg0, arg1);
 }
 
 void sub_0802AF90(u8 *);
@@ -20,7 +20,7 @@ void sub_08030F80(u8 *a) { sub_0802AF90(a + 0x1EC); }
 struct L { s32 a, b; };
 struct C { s32 x, y; };
 s32 sub_08001CE0(s32);
-void sub_08016154(u8 *, void *, s32, s32, s32);
+void drawSpriteAnimation(u8 *, void *, s32, s32, s32);
 void sub_080318C0(void *, struct L *, s32);
 void sub_08030F20(u8 *arg0) {
     struct L l = {0, 0};
@@ -32,5 +32,5 @@ void sub_08030F20(u8 *arg0) {
     v = sub_08001CE0(0x02006890);
     pc = &spC;
     sub_080318C0(pc, &l, v);
-    sub_08016154(arg0 + 0x1EC, &spC, 0x02006F7C, 0x02006F7C, *(s32 *)(arg0 + 0x1E0));
+    drawSpriteAnimation(arg0 + 0x1EC, &spC, 0x02006F7C, 0x02006F7C, *(s32 *)(arg0 + 0x1E0));
 }

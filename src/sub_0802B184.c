@@ -15,7 +15,7 @@ struct TimerB
   u8 pad2[0x18];
   s32 f2C;
 };
-extern s64 sub_0800025C(s32, s32);
+extern s64 divide(s32, s32);
 extern s32 sub_0802B0A0(struct TimerB *);
 void sub_0802B120(struct TimerB *t, struct AnimB *a);
 void sub_0802B184(struct TimerB *t)

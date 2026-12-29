@@ -7,8 +7,8 @@ typedef struct
   s32 x;
   s32 y;
 } Vec2i;
-extern void *sub_08036DBC(s32);
-extern void *sub_08021300(void *, void *, s32, s32, Byte1, Byte1, s32);
+extern void *allocateObject(s32);
+extern void *initLevelObjectBase(void *, void *, s32, s32, Byte1, Byte1, s32);
 extern void sub_08012028(void *, s32);
 void sub_08020734(u8 *o)
 {
@@ -20,7 +20,7 @@ void sub_08020734(u8 *o)
   pos.y = (*((u8 *) (o + 0x290))) ? (pos.y + 0x1400) : (pos.y - 0x1400);
   new_var = &pos.x;
   r = 0;
-  r = (s32) sub_08021300(sub_08036DBC(0x1E4), (void *) 0x080DD190, *new_var, pos.y, (Byte1){r}, (Byte1){r}, r);
+  r = (s32) initLevelObjectBase(allocateObject(0x1E4), (void *) 0x080DD190, *new_var, pos.y, (Byte1){r}, (Byte1){r}, r);
   if (r != 0)
   {
     sub_08012028((void *) r, 2);

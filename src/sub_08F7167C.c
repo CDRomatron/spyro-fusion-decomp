@@ -6,8 +6,8 @@ void sub_08F7167C(void *o, s32 arg1) {
     if (r != 0) sub_08F71640(o, r);
 }
 
-/* sub_08027C34 */
-void sub_08027C34(u8 *dst, u8 *src) {
+/* getBlockBreakerPlayerPosition */
+void getBlockBreakerPlayerPosition(u8 *dst, u8 *src) {
     s32 *p = (s32 *)(src + 0x1E4);
     *(s32 *)dst = p[0];
     *(s32 *)(dst + 4) = p[1];

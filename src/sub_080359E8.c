@@ -20,9 +20,9 @@ typedef struct {
     s32 w18;
 } Src;
 extern u8 D_020066E0[];
-extern void *sub_080237AC(Obj *, void *, s32, Src *);
+extern void *initStandardLevelObjectEx(Obj *, void *, s32, Src *);
 Obj *sub_080359E8(Obj *o, void *a1, s32 a2, Src *s) {
-    sub_080237AC(o, a1, a2, s);
+    initStandardLevelObjectEx(o, a1, a2, s);
     o->p0 = D_020066E0;
     o->f2E8 = 5;
     o->f2EC = s->w18;

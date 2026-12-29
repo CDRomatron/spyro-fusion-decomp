@@ -1,7 +1,7 @@
 typedef struct { s32 a; s32 b; s32 c; } Vec3i;
 extern Vec3i D_0803C934;
 extern void sub_08000310(void *, s32);
-extern void sub_0800032C(void *, Vec3i *);
+extern void setInterpPosition(void *, Vec3i *);
 
 struct VEnt1 { s16 adj; s16 pad; void (*fn)(void *); };
 struct VEnt2 { s16 adj; s16 pad; void (*fn)(void *, s32); };
@@ -38,7 +38,7 @@ void sub_08003C54(u8 *o, s32 arg1)
     }
     t = D_0803C934;
     v = (u8 **)(o + 0x1BC);
-    sub_0800032C(*v, &t);
+    setInterpPosition(*v, &t);
     if (*(*e + 0x28) != 0)
         sub_08000310(*v, -*(s32 *)(*v + 0x14));
 }

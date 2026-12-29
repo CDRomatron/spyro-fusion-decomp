@@ -13,15 +13,15 @@ typedef struct {
 extern u8 D_02005158[];
 extern u8 D_082861D4[];
 void sub_0802CF40(void *, s32, s32, s32, Byte1, Byte1, s32);
-void *sub_08036DBC(s32);
-void *sub_0802F9DC(void *, void *, Vec2i *, u8, Byte1);
+void *allocateObject(s32);
+void *initSpriteLevelObject(void *, void *, Vec2i *, u8, Byte1);
 static inline void CreateChild(void *volatile *slot, O2BB84 *o) {
-    void *p = sub_08036DBC(0x1DC);
+    void *p = allocateObject(0x1DC);
     Vec2i *pos = &o->pos;
     Sub1C0 *q = o->f1C0;
     u8 a = q->f28;
     u8 b = q->f29;
-    *slot = sub_0802F9DC(p, D_082861D4, pos, a, (Byte1){b});
+    *slot = initSpriteLevelObject(p, D_082861D4, pos, a, (Byte1){b});
 }
 void *sub_0802BB84(O2BB84 *o, s32 a1, s32 a2, s32 a3, Byte1 a4, Byte1 a5, s32 a6) {
     u8 b4 = a4.b;

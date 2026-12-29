@@ -18,7 +18,7 @@ typedef struct Col {
 
 extern void memset(void *, s32, s32);
 extern void memcpy(void *, void *, s32);
-extern u8 sub_0802EF90(Rect *, Thing *);
+extern u8 lineIntersectsRect(Rect *, Thing *);
 extern void *sub_0802F4C8(void *, Rect **, void *, u8);
 extern u8 sub_0800D96C(Col *, Ent *, Vec *);
 extern u8 sub_0800D9D4(Col *, Ent *, Vec *);
@@ -84,7 +84,7 @@ void sub_0800D1AC(Col *o)
         for (i = 0; i < o->count; i++) {
             Ent *e = &o->ents[i];
             th = e->obj;
-            if (th->type == 5 && sub_0802EF90(&tile, th)) {
+            if (th->type == 5 && lineIntersectsRect(&tile, th)) {
                 Vec v = o->pos;
                 Vec *pv = &v;
                 Vec out;
@@ -114,7 +114,7 @@ void sub_0800D1AC(Col *o)
         for (i = 0; i < o->count; i++) {
             Ent *e = &o->ents[i];
             th = e->obj;
-            if (th->type == 3 && sub_0802EF90(&tile, th)) {
+            if (th->type == 3 && lineIntersectsRect(&tile, th)) {
                 Vec v = o->pos;
                 Vec *pv = &v;
                 Vec out;
@@ -145,7 +145,7 @@ void sub_0800D1AC(Col *o)
         for (i = 0; i < o->count; i++) {
             Ent *e = &o->ents[i];
             th = e->obj;
-            if (th->type == 1 && sub_0802EF90(&tile, th)) {
+            if (th->type == 1 && lineIntersectsRect(&tile, th)) {
                 Vec v = o->pos;
                 Vec *pv = &v;
                 Vec out;
@@ -168,7 +168,7 @@ void sub_0800D1AC(Col *o)
         for (i = 0; i < o->count; i++) {
             Ent *e = &o->ents[i];
             th = e->obj;
-            if (th->type == 2 && sub_0802EF90(&tile, th)) {
+            if (th->type == 2 && lineIntersectsRect(&tile, th)) {
                 Vec v = o->pos;
                 Vec *pv = &v;
                 Vec out;

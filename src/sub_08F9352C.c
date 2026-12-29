@@ -2,7 +2,7 @@
 void sub_08F747B8(u8 *, void *);
 void sub_08F74C50(void *, s32, void *);
 extern u8 D_03002574[];
-extern u8 D_03002544[];
+extern u8 gMpLabelFont[];
 extern u8 D_02010B14[];
 extern u8 D_03000C54[];
 
@@ -27,7 +27,7 @@ void sub_08F71188(u8 *o, u8 on) {
         sub_08F747B8(o, D_03002574);
         *(s32 *)(o + 0x130) = 0;
     } else {
-        sub_08F747B8(o, D_03002544);
+        sub_08F747B8(o, gMpLabelFont);
     }
 }
 

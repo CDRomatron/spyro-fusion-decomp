@@ -1,14 +1,14 @@
-extern u8 D_030015F4;
+extern u8 gMultibootLinkIsParent;
 extern volatile s32 D_030015F8;
-extern volatile s32 D_030016C8;
-void sub_08F6C968(void);
+extern volatile s32 gMultibootLinkTransferCount;
+void processMultibootLinkQueues(void);
 
 #define SIOCNT_REG (*(u16 *)0x04000128)
 #define TIMER3_REG (*(volatile u32 *)0x0400010C)
 
 void sub_08F6CB04(void)
 {
-    u8 mode = D_030015F4;
+    u8 mode = gMultibootLinkIsParent;
 
     if (mode != 0) {
         if (D_030015F8 > 0) {
@@ -22,15 +22,15 @@ void sub_08F6CB04(void)
                 TIMER3_REG = 0xC1FC01;
             }
         } else {
-            sub_08F6C968();
-            D_030016C8 = 0;
+            processMultibootLinkQueues();
+            gMultibootLinkTransferCount = 0;
             D_030015F8 = 8;
             TIMER3_REG = 0;
             TIMER3_REG = 0xC1FD9A;
         }
     } else {
-        sub_08F6C968();
-        D_030016C8 = mode;
+        processMultibootLinkQueues();
+        gMultibootLinkTransferCount = mode;
         TIMER3_REG = mode;
     }
 }

@@ -13,17 +13,17 @@ typedef struct {
     s32 x1C8;
 } Obj;
 
-extern s32 sub_08014898(void *, s32, s32);
+extern s32 getMainLevel(void *, s32, s32);
 extern void sub_08014B20(Obj *, s32);
 extern void sub_08014B58(Obj *);
 
 void sub_0801441C(Obj *o) {
-    s32 n = sub_08014898(D_02006A00, o->x14, o->x18);
+    s32 n = getMainLevel(D_02006A00, o->x14, o->x18);
     s32 t;
     s32 a, b;
     s32 r = o->x14;
     if (o->x28 == 0)
-        t = o->x34[r][sub_08014898(o, r, n)];
+        t = o->x34[r][getMainLevel(o, r, n)];
     else
         t = o->x1C8;
     t--;

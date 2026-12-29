@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0802B1B0(void *);                       /* extern */
+M2C_UNK setSpriteFrame(void *);                       /* extern */
 
 void sub_0801B6E8(void *arg0, s32 arg1) {
     void *temp_r2;
 
     temp_r2 = M2C_FIELD(arg0, void **, 0x1C0);
     if (M2C_FIELD(temp_r2, s32 *, 0xC) != arg1) {
-        sub_0802B1B0(temp_r2);
+        setSpriteFrame(temp_r2);
     }
 }

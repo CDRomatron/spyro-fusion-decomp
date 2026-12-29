@@ -2,13 +2,13 @@ typedef struct { s32 v[4]; } Vec4i;
 extern u8 D_02005990[];
 extern u8 D_08262E00[];
 extern u8 D_0805F21C[];
-extern u8 D_0200716C[];
-void sub_080212D0(void *);
-void sub_080212B8(void *, void *);
-void sub_080212B0(void *, s32);
-s32 sub_08036DBC(s32);
-s32 sub_080162D8(s32, s32);
-void sub_0802B460(void *, s32, s32);
+extern u8 gButtonPromptFont[];
+void initTextWriter(void *);
+void setTextRect(void *, void *);
+void setTextFont(void *, s32);
+s32 allocateObject(s32);
+s32 initSpriteAnimation(s32, s32);
+void initSprite(void *, s32, s32);
 void sub_0801B668(void *);
 
 void *sub_0802D4AC(u8 *o, Vec4i *p) {
@@ -16,11 +16,11 @@ void *sub_0802D4AC(u8 *o, Vec4i *p) {
     *(s32 *)(o + 4) = 0;
     *(s32 *)(o + 8) = 0;
     *(Vec4i *)(o + 0xC) = *p;
-    sub_080212D0(o + 0x1C);
+    initTextWriter(o + 0x1C);
     *(u8 *)(o + 0x44) = 0;
-    sub_0802B460(o + 0x48, sub_080162D8(sub_08036DBC(0x3C), (s32)D_08262E00), (s32)D_0805F21C);
-    sub_080212B8(o + 0x1C, o + 0xC);
-    sub_080212B0(o + 0x1C, (s32)D_0200716C);
+    initSprite(o + 0x48, initSpriteAnimation(allocateObject(0x3C), (s32)D_08262E00), (s32)D_0805F21C);
+    setTextRect(o + 0x1C, o + 0xC);
+    setTextFont(o + 0x1C, (s32)gButtonPromptFont);
     sub_0801B668(o);
     return o;
 }

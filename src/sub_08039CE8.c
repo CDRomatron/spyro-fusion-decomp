@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_08038834(void *, s32);                  /* extern */
-M2C_UNK sub_0803B2F8(M2C_UNK *, void *, s32);       /* extern */
+M2C_UNK CpuSet(M2C_UNK *, void *, s32);       /* extern */
 extern M2C_UNK sub_08039D7C;
 extern M2C_UNK sub_08039DC4;
 extern M2C_UNK sub_08039F10;
@@ -26,9 +26,9 @@ void sub_08039CE8(void *arg0) {
     if (arg0 != NULL) {
         sub_08038834(arg0, 0x268);
         M2C_FIELD(arg0, s16 *, 0x252) = 0x28;
-        sub_0803B2F8(&sub_08039DC4, arg0 + 0x530, 0x04000055);
-        sub_0803B2F8(&sub_08039F10, arg0 + 0x684, 0x0400002D);
-        sub_0803B2F8(&sub_08039D7C, arg0 + 0x738, 0x04000014);
+        CpuSet(&sub_08039DC4, arg0 + 0x530, 0x04000055);
+        CpuSet(&sub_08039F10, arg0 + 0x684, 0x0400002D);
+        CpuSet(&sub_08039D7C, arg0 + 0x738, 0x04000014);
         M2C_FIELD(arg0, M2C_UNK **, 0x788) = (void *) (arg0 + 0x531);
         M2C_FIELD(arg0, M2C_UNK **, 0x78C) = (void *) (arg0 + 0x685);
         M2C_FIELD(arg0, M2C_UNK **, 0x790) = (void *) (arg0 + 0x739);

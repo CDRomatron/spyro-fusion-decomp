@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_080368CC(M2C_UNK *);                    /* extern */
+M2C_UNK addVBlankCallback(M2C_UNK *);                    /* extern */
 extern M2C_UNK sub_08000EC8;
 
 void sub_08000F74(void) {
     if (*(s32 *)0x0200688C != 0) {
-        sub_080368CC(&sub_08000EC8);
+        addVBlankCallback(&sub_08000EC8);
     }
 }

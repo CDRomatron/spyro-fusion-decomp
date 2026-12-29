@@ -1,5 +1,5 @@
 /* identical to sub_08016A00 (matched), with its names changed by decompdecomp */
-u8 sub_0800DC50(void *);
+u8 handleDefaultMessage(void *);
 void sub_0802F8C4(void *);
 
 u8 sub_0802F998(void *arg0, void *arg1) {
@@ -16,5 +16,5 @@ u8 sub_0802F998(void *arg0, void *arg1) {
         }
         return 1;
     }
-    return sub_0800DC50(arg0);
+    return handleDefaultMessage(arg0);
 }

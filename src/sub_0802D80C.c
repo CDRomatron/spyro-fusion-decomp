@@ -1,5 +1,5 @@
 void sub_08005DD0(void);
-void sub_0800032C(void *, void *);
+void setInterpPosition(void *, void *);
 typedef struct { u8 pad[0x44]; u8 m44[0x1C]; u8 *m60; u8 pad64[0xC]; s32 m70; s32 m74; } Obj;
 
 void sub_0802D80C(Obj *o, s32 msg) {
@@ -12,7 +12,7 @@ void sub_0802D80C(Obj *o, s32 msg) {
         o->m60 = (u8 *)0x0805F224;
         break;
     case 4:
-        sub_0800032C(o->m44, o->m60 + o->m74 * 16);
+        setInterpPosition(o->m44, o->m60 + o->m74 * 16);
         break;
     case 5:
     case 6:

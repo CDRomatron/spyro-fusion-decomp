@@ -1,9 +1,9 @@
-extern u8 D_020000C8[];
+extern u8 gMpBootParams[];
 void _call_via_r2_08F6D45C(s32, s32, void *);
 void sub_08F75678(void)
 {
   u32 *io = (u32 *) 0x06000000;
-  u8 *p = D_020000C8;
+  u8 *p = gMpBootParams;
   u32 a;
   int new_var;
   u32 b;

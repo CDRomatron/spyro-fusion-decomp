@@ -1,11 +1,11 @@
-extern void sub_08036890(void *);
-extern void sub_080368EC(void);
+extern void removeVBlankCallback(void *);
+extern void waitForVBlank(void);
 extern void sub_08000BE8(void);
 
 void sub_08000CF0(void) {
     if (*(s32 *)0x02000004 != 0) {
-        sub_08036890((void *)sub_08000BE8);
-        sub_080368EC();
+        removeVBlankCallback((void *)sub_08000BE8);
+        waitForVBlank();
     }
 }
 

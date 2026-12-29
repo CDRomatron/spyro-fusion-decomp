@@ -1,11 +1,11 @@
 typedef struct { s16 delta; s16 idx; void *fn; } VEntry;
 typedef struct { s32 a, b, c; } Tri;
 
-void sub_0801D59C(void);
-void sub_0801FD74(void) { sub_0801D59C(); }
+void callCharacterMethod148(void);
+void sub_0801FD74(void) { callCharacterMethod148(); }
 
 u8 sub_0801CF3C(void *);
-s32 sub_0801D3AC(void *);
+s32 getPlayerHealth(void *);
 void sub_0801D5B4(void *);
 void memset(void *, s32, s32);
 void memcpy(void *, void *, s32);
@@ -16,7 +16,7 @@ void sub_0801FD7C(u8 *o)
     VEntry *e;
     if (sub_0801CF3C(o)) {
         memset(&buf[1], 0, sizeof(Tri));
-        buf[1].a = sub_0801D3AC(o);
+        buf[1].a = getPlayerHealth(o);
         buf[1].b = 1;
         memcpy(&buf[0], &buf[1], sizeof(Tri));
         e = *(VEntry **)o;

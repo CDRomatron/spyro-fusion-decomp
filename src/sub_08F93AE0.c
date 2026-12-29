@@ -18,7 +18,7 @@ s32 sub_080207A8(u8 *o) {
     return r;
 }
 
-extern void sub_0801B5F8(s32);
+extern void sendGameMessage(s32);
 extern s32 *D_020070D4;
 extern u8 D_0805DC1C[];
 void sub_080206F0(u8 *o) {
@@ -31,5 +31,5 @@ void sub_080206F0(u8 *o) {
     d = *(u8 *)(q + 5) << 7;
     hi = (u32)(v + d) >> 31;
     if (v - d > lim) r = 1;
-    if (hi || r) sub_0801B5F8((s32)&D_0805DC1C);
+    if (hi || r) sendGameMessage((s32)&D_0805DC1C);
 }

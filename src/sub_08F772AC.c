@@ -21,14 +21,14 @@ void sub_08F74380(struct Obj380 *o) {
 
 typedef struct { u8 pad[0x40]; s32 v; u8 pad2[0xC]; } Ent50;
 typedef struct { u8 pad[0xC]; Ent50 *ents; u32 count; u8 pad2[0x74]; u8 flags[1]; } Mgr;
-extern Mgr *D_030031B4;
+extern Mgr *gGaxStateOv1;
 u8 sub_08F772AC(s32 i) {
     Mgr *m;
-    if (i < 0 || (m = D_030031B4, (u32)i >= m->count))
+    if (i < 0 || (m = gGaxStateOv1, (u32)i >= m->count))
         return 0;
     if (m->ents[i].v == (s32)0x80000000)
         m->flags[i] = 0;
-    return D_030031B4->flags[i];
+    return gGaxStateOv1->flags[i];
 }
 
 s32 sub_08F78BDC(u32 arg0, u32 arg1, u32 arg2)

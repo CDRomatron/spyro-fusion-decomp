@@ -8,13 +8,13 @@ struct Obj17A5C *sub_08017A5C(struct Obj17A5C *o, s32 n) {
     return o;
 }
 
-extern s32 D_02006C04[5];
+extern s32 gInput[5];
 void sub_08017A78(void) {
-    D_02006C04[4] = 0x020033D8;
-    D_02006C04[0] = 0xF;
-    D_02006C04[1] = 0;
-    D_02006C04[2] = 0;
-    D_02006C04[3] = 0;
+    gInput[4] = 0x020033D8;
+    gInput[0] = 0xF;
+    gInput[1] = 0;
+    gInput[2] = 0;
+    gInput[3] = 0;
 }
 
 struct Holder17A3C { void *p; };
@@ -28,7 +28,7 @@ void sub_08017A3C(struct Holder17A3C *o, s32 flags) {
 }
 
 s32 sub_08000278(void *, s32);
-s32 sub_08017A94(void *arg0) {
+s32 updateInput(void *arg0) {
     s32 result, old, x, ret, mask;
     void *vt = *(void **)((u8 *)arg0 + 0x10);
     result = sub_08000278((u8 *)arg0 + *(s16 *)((u8 *)vt + 8), *(s32 *)((u8 *)vt + 0xC));

@@ -4,7 +4,7 @@ extern s32 D_0805F068[];
 s32 sub_08001CE0(u32);
 void sub_08016298(u8 *, s32);
 void sub_08016274(u8 *, s32);
-void sub_0802B0DC(u8 *, s32, s32);
+void playSpriteAnimation(u8 *, s32, s32);
 void sub_08026F20(u8 *o)
 {
     s32 i;
@@ -23,6 +23,6 @@ void sub_08026F20(u8 *o)
         if (i < 6)
             ((s32 *)(o + 0x2F4))[i] = D_0805F068[i];
     }
-    sub_0802B0DC(o + 0x258, D_0805F044[0], 0);
-    sub_0802B0DC(o + 0x1EC, D_0805F068[0], 0);
+    playSpriteAnimation(o + 0x258, D_0805F044[0], 0);
+    playSpriteAnimation(o + 0x1EC, D_0805F068[0], 0);
 }

@@ -1,10 +1,10 @@
-s32 sub_08F6D43C(s32, s32);
+s32 divideOv1(s32, s32);
 void sub_08F74EA0(s32 arg0) {
     s32 x, a, b;
     x = arg0 * 0x12;
-    a = sub_08F6D43C(0x1C200, x);
-    b = sub_08F6D43C(0x40000, a);
-    sub_08F6D43C((b + 0xA) * 0x78, 0x64);
+    a = divideOv1(0x1C200, x);
+    b = divideOv1(0x40000, a);
+    divideOv1((b + 0xA) * 0x78, 0x64);
 }
 
 extern u8 D_03002510[];

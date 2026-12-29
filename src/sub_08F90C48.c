@@ -16,9 +16,9 @@ void sub_08F90EF4(u8 *o) {
 }
 
 u8 sub_08F9758C(s32 *, s32 *);
-void sub_08F91A8C(u8 *, u32);
-void sub_08F91FBC(u8 *, s32 *, u32, s32);
-void sub_08F9AE60(u8 *, s32);
+void mpInitSprite(u8 *, u32);
+void mpDrawSprite(u8 *, s32 *, u32, s32);
+void mpDestroySprite(u8 *, s32);
 extern void *D_03000674[];
 void sub_08F90E94(u8 *o, s32 *p) {
     s32 zero = 0;
@@ -26,9 +26,9 @@ void sub_08F90E94(u8 *o, s32 *p) {
     s32 a = p[0];
     s32 b = p[1];
     if ((u8)sub_08F9758C(&a, &b) != 0) {
-        sub_08F91A8C(buf, (u32)D_03000674[*(u32 *)(o + 0xC4)]);
-        sub_08F91FBC(buf, &a, 0x030012EC, zero);
-        sub_08F9AE60(buf, 2);
+        mpInitSprite(buf, (u32)D_03000674[*(u32 *)(o + 0xC4)]);
+        mpDrawSprite(buf, &a, 0x030012EC, zero);
+        mpDestroySprite(buf, 2);
     }
 }
 

@@ -1,6 +1,6 @@
-extern s32 D_020071FC;
-void sub_080368EC(void);
-void sub_0801B494(void *);
+extern s32 gFrameCounter;
+void waitForVBlank(void);
+void updateChildObjects(void *);
 
 typedef struct {
     u8 pad[0x18];
@@ -16,7 +16,7 @@ void sub_0800C484(Obj *o) {
     if (o->f2C == 0) {
         if (o->f24 != 0) {
             for (i = o->f2C; i < o->f24; i++) {
-                sub_080368EC();
+                waitForVBlank();
             }
             if (o->f28 != 0) {
                 s32 a = o->f28;
@@ -31,7 +31,7 @@ void sub_0800C484(Obj *o) {
     } else {
         o->f2C--;
     }
-    sub_0801B494(o);
+    updateChildObjects(o);
     o->f18++;
-    D_020071FC++;
+    gFrameCounter++;
 }

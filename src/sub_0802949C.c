@@ -1,8 +1,8 @@
 extern u8 D_02006FC0[];
-void sub_0801B38C(void *, s32);
-void sub_080293F4(void) { sub_0801B38C(D_02006FC0, 2); }
-void sub_0801B3BC(void *, s32);
-void sub_080293E4(void) { sub_0801B3BC(D_02006FC0, 0x18); }
+void destroyObjectList(void *, s32);
+void sub_080293F4(void) { destroyObjectList(D_02006FC0, 2); }
+void initObjectList(void *, s32);
+void sub_080293E4(void) { initObjectList(D_02006FC0, 0x18); }
 
 extern s32 D_02006FD0;
 void sub_08036DA4(s32);

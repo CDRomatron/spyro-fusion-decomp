@@ -4,12 +4,12 @@ struct S3510 { u8 pad[0x258]; struct VObj *a; struct VObj *b; };
 extern u8 D_0829E670[];
 extern s32 D_02009FE0;
 void sub_0801E11C(void *);
-void sub_0802B0DC(void *, void *, s32);
-void sub_0802FC68(void *);
+void playSpriteAnimation(void *, void *, s32);
+void drawLevelObject(void *);
 
 void sub_080350C0(struct S3510 *o) {
     sub_0801E11C(o);
-    sub_0802B0DC(*(void **)((u8 *)o->b + 0x1C0), D_0829E670, 0);
+    playSpriteAnimation(*(void **)((u8 *)o->b + 0x1C0), D_0829E670, 0);
 }
 
 static inline void Update(struct VObj *v) {
@@ -20,7 +20,7 @@ static inline void Update(struct VObj *v) {
 }
 
 void sub_080351D8(struct S3510 *o) {
-    sub_0802FC68(o);
+    drawLevelObject(o);
     Update(o->a);
     Update(o->b);
 }

@@ -5,7 +5,7 @@ typedef struct {
     s32 d[160];
 } Obj;
 extern void sub_08000BE8(void);
-extern void sub_080368CC(void *);
+extern void addVBlankCallback(void *);
 
 Obj *sub_08000D54(Obj *o, s32 n, SlotPair *q) {
     s32 i;
@@ -21,6 +21,6 @@ Obj *sub_08000D54(Obj *o, s32 n, SlotPair *q) {
         o->d[i] = q->val;
         if (i == q->key) q++;
     }
-    sub_080368CC(fp);
+    addVBlankCallback(fp);
     return o;
 }

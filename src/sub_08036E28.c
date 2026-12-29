@@ -1,7 +1,7 @@
 #define F32(p, o) (*(s32 *)((u8 *)(p) + (o)))
 
-void sub_0803B2F8(s32 a, s32 b, s32 c);
-void sub_080386CC(s32, s32);
+void CpuSet(s32 a, s32 b, s32 c);
+void gaxError(s32, s32);
 
 s32 sub_08036E28(s32 arg0, s32 arg1)
 {
@@ -21,7 +21,7 @@ s32 sub_08036E28(s32 arg0, s32 arg1)
     }
     q = *(u8 **)0x0200AEBC;
     if (*(*(u8 **)(q + 4) + 0x3C) != 0 && (u32)r3 > (u32)F32(q, 0x84))
-        sub_080386CC(0x08FB3C84, 0x08FB3C90);
+        gaxError(0x08FB3C84, 0x08FB3C90);
     p = *(u8 **)0x0200AEBC;
     F32(p, 0x84) = F32(p, 0x84) - r3;
     r4 = F32(p, 0x80);
@@ -30,6 +30,6 @@ s32 sub_08036E28(s32 arg0, s32 arg1)
     if (t < 0) {
         t += 3;
     }
-    sub_0803B2F8(arg0, r4, (s32)(((u32)(t << 9) >> 11) | 0x04000000));
+    CpuSet(arg0, r4, (s32)(((u32)(t << 9) >> 11) | 0x04000000));
     return r4;
 }

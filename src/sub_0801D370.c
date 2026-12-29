@@ -1,9 +1,9 @@
 typedef struct { s32 x, y, z; } Vec3i_D;
 typedef struct { s32 id; s32 val; u8 data8[0xC]; u8 data[0x14]; } Entry28;
-void sub_080302B4(void *, void *, u8);
+void setObjectInterpPos(void *, void *, u8);
 void sub_0801E620(void *, s32);
 
-void sub_0801D400(u8 *o, s32 id, u8 a) {
+void applyObjectStateById(u8 *o, s32 id, u8 a) {
     Entry28 *e = NULL;
     Entry28 *p = *(Entry28 **)(o + 0x1F0);
     for (; p->id != 0x3E7; p++) {
@@ -12,7 +12,7 @@ void sub_0801D400(u8 *o, s32 id, u8 a) {
             break;
         }
     }
-    sub_080302B4(o, e->data8, a);
+    setObjectInterpPos(o, e->data8, a);
 }
 
 void sub_0801D438(u8 *o, s32 id) {

@@ -9,9 +9,9 @@ void sub_08000248(void) {
     ((fn_t)0x03000A6C)();
 }
 
-s64 sub_08F6D43C(s32, s32);
+s64 divideOv1(s32, s32);
 s32 sub_08F6D44A(s32 a, s32 b) {
-    return sub_08F6D43C(a, b) >> 32;
+    return divideOv1(a, b) >> 32;
 }
 
 struct Approach2 { s32 pad[3]; s32 val; s32 step; s32 target; };

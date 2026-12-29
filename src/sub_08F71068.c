@@ -1,7 +1,7 @@
 extern u32 D_03000630;
 extern u8 D_030011C4[];
 typedef struct { s32 x; u16 y; } Item34;
-void sub_08F6C05C(s32 a, s32 b) {
+void pushOamEntry(s32 a, s32 b) {
     u32 i = D_03000630;
     if (i <= 0x7F) {
         Item34 *p = &((Item34 *)D_030011C4)[i];

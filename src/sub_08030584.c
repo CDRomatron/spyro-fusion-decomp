@@ -1,5 +1,5 @@
 s32 sub_0800DC88(void *);
-void sub_0800DBAC(void *);
+void removeObject(void *);
 s32 sub_080309E4(u8 *arg0, u8 *arg1);
 void sub_08030584(u8 *arg0)
 {

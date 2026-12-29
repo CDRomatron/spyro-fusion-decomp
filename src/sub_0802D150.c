@@ -1,7 +1,7 @@
 extern u8 D_03000F84[];
 extern u8 D_0201041C[];
 void sub_08F748B4(void *o, s32 a, u8 b, s32 c, s32 d);
-void *sub_08F76138(s32);
+void *allocateMpObject(s32);
 void sub_08F6F660(void *, s32, s32, s32, void *);
 
 void sub_0802D150(u8 *o, u8 v)
@@ -23,5 +23,5 @@ void **sub_08F745BC(void **o, s32 a, u8 b, s32 c, s32 d)
 
 void sub_08F74C2C(s32 unused, s32 a, s32 b)
 {
-    sub_08F6F660(sub_08F76138(0x68), a, 0, b, D_0201041C);
+    sub_08F6F660(allocateMpObject(0x68), a, 0, b, D_0201041C);
 }

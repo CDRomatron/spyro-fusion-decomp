@@ -1,11 +1,11 @@
 void sub_0802A268(void);
 void sub_0802A284(void);
 void sub_0800BAB4(s32, void *, s32, u8);
-s32 sub_08014908(void);
-s32 sub_08014F20(void);
-void sub_0801CCC4(void);
-s32 sub_0801D3AC(u8 *);
-void sub_08014900(s32, s32);
+s32 isCurrentLevelType0(void);
+s32 getGameProgress(void);
+void applyPlayerDamage(void);
+s32 getPlayerHealth(u8 *);
+void setSavedHealth(s32, s32);
 
 void sub_0801FA34(void) { sub_0802A268(); }
 void sub_0801FA3C(void) { sub_0802A284(); }
@@ -15,10 +15,10 @@ void sub_0801FA5C(u8 *o) {
                  *(u8*)(*(void**)(o + 0x1C0) + 0x28));
 }
 void sub_0801FA08(u8 *o) {
-    sub_0801CCC4();
-    sub_08014F20();
-    if ((u8)sub_08014908() != 0) {
-        s32 a = sub_08014F20();
-        sub_08014900(a, sub_0801D3AC(o));
+    applyPlayerDamage();
+    getGameProgress();
+    if ((u8)isCurrentLevelType0() != 0) {
+        s32 a = getGameProgress();
+        setSavedHealth(a, getPlayerHealth(o));
     }
 }

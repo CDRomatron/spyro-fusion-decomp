@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #endif
 
 s32 sub_08F913F0();                                 /* extern */
-extern void sub_08F937A8(u8 *, s32, u8);                /* extern */
+extern void mpAddScreenChild(u8 *, s32, u8);                /* extern */
 M2C_UNK sub_08F93920(s32);                          /* extern */
 M2C_UNK sub_08F97654();                             /* extern */
-M2C_UNK sub_08F98180(s32);                          /* extern */
+M2C_UNK mpAllocateObject(s32);                          /* extern */
 
 void sub_08F9766C(void *arg0) {
     s32 temp_r0;
@@ -29,9 +29,9 @@ void sub_08F9766C(void *arg0) {
     sub_08F97654();
     M2C_FIELD(arg0, s32 *, 0) = 1;
     temp_r5 = M2C_FIELD(arg0, s32 *, 4);
-    sub_08F98180(0x20);
+    mpAllocateObject(0x20);
     temp_r0 = sub_08F913F0();
     M2C_FIELD(arg0, s32 *, 8) = temp_r0;
-    sub_08F937A8(temp_r5, temp_r0, 1);
+    mpAddScreenChild(temp_r5, temp_r0, 1);
     sub_08F93920(0x0200E6F0);
 }

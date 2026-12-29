@@ -1,5 +1,5 @@
-u8 *sub_0801E6C8(void);
-s32 sub_0801E790(void) { return (sub_0801E6C8()[8] >> 1) & 1; }
+u8 *getPlayerControlState(void);
+s32 sub_0801E790(void) { return (getPlayerControlState()[8] >> 1) & 1; }
 
 u32 sub_08000278(void *, s32);
 u32 sub_0801E810(void **arg0) {
@@ -8,20 +8,20 @@ u32 sub_0801E810(void **arg0) {
     return ((0 - t) | t) >> 31;
 }
 
-void *sub_0801D4DC(void);
+void *findObjectStateEntry(void);
 void sub_0801D9AC(void *arg0) {
-    s32 v = *(s32 *)((u8 *)sub_0801D4DC() + 0x24);
+    s32 v = *(s32 *)((u8 *)findObjectStateEntry() + 0x24);
     *(s32 *)((u8 *)arg0 + 0x254) = v;
     if (v == 0x080E8678) *(s32 *)((u8 *)arg0 + 0x254) = 0;
 }
 
-void sub_0802FB48(void);
+void updateLevelObject(void);
 s32 sub_0801E634(void *);
-s32 sub_08029C8C(void);
-void sub_08029B0C(s32, s32, s32);
+s32 getSoundPlayer(void);
+void playSound(s32, s32, s32);
 void sub_0801D97C(void *arg0) {
-    sub_0802FB48();
+    updateLevelObject();
     if ((sub_0801E634(arg0) << 0x18) != 0 && *(s32 *)((u8 *)arg0 + 0x254) != 0) {
-        sub_08029B0C(sub_08029C8C(), *(s32 *)((u8 *)arg0 + 0x254), 0x100);
+        playSound(getSoundPlayer(), *(s32 *)((u8 *)arg0 + 0x254), 0x100);
     }
 }

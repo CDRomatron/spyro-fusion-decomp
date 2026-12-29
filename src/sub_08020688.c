@@ -1,7 +1,7 @@
 typedef struct { s16 off; s16 pad; s32 fn; } Entry;
 typedef struct { Entry *vt; u8 pad4[0x284]; s32 f288; } O;
 extern u32 sub_08000278(void *, s32);
-extern void sub_0801D400(u8 *, s32, u8);
+extern void applyObjectStateById(u8 *, s32, u8);
 void sub_08020688(O *o) {
     Entry *vt;
     s32 a;
@@ -19,6 +19,6 @@ void sub_08020688(O *o) {
         }
     } else {
 call_d400:
-        sub_0801D400(o, 1, 0);
+        applyObjectStateById(o, 1, 0);
     }
 }

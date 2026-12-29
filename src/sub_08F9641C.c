@@ -1,6 +1,6 @@
 struct PtrList2 { s32 f0; void **data; s32 cap; s32 count; };
 
-void sub_08F935E0(struct PtrList2 *l, void *p) {
+void mpAppendToObjectList(struct PtrList2 *l, void *p) {
     s32 n = l->count;
     if (n < l->cap) {
         l->data[n] = p;

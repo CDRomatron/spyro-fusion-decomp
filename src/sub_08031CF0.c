@@ -42,7 +42,7 @@ void *sub_08031ABC(s32 size) {
 }
 
 u8 sub_0800DC88(void *, void *);
-void sub_0801B5F8(s32 *);
+void sendGameMessage(s32 *);
 void sub_0801FE98(void *, void *);
 
 u8 sub_08031048(u8 *arg0, u8 *arg1) {
@@ -53,7 +53,7 @@ u8 sub_08031048(u8 *arg0, u8 *arg1) {
             sp0 = 2;
             sp4 = 2;
             sp8 = (s32)(arg0 + 0x1DC);
-            sub_0801B5F8(&sp0);
+            sendGameMessage(&sp0);
         }
         r6 = sub_0800DC88(arg0, arg1);
         arg0[0x1F0] = 1;

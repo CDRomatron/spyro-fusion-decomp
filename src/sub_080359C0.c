@@ -8,12 +8,12 @@ struct Tmr0200A1C0
   s32 count;
 };
 extern struct Tmr0200A1C0 D_0200A1C0;
-void sub_080368CC(s32 x);
+void addVBlankCallback(s32 x);
 extern u8 D_020067B8[];
 void sub_080098D0(void *);
 void **sub_08035AEC(void **o);
 u8 sub_080096B0(void);
-void sub_0800DBAC(void *);
+void removeObject(void *);
 void sub_08009744(void *);
 void sub_08035AD0(void *o);
 void sub_08024B10(void *);

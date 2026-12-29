@@ -1,4 +1,4 @@
-void sub_08F6BE5C(s32, s32);
+void multibootSetInterruptHandler(s32, s32);
 void sub_08F75058(void) {
     vu16 *ime = (vu16 *)0x04000208;
     u16 imeSave, ieSave;
@@ -14,7 +14,7 @@ void sub_08F75058(void) {
         *ie = ieSave & -m;
         *ime = imeSave;
     }
-    sub_08F6BE5C(6, 0);
+    multibootSetInterruptHandler(6, 0);
     {
         vu16 *ie = (vu16 *)0x04000200;
         imeSave = *ime;
@@ -24,5 +24,5 @@ void sub_08F75058(void) {
         *ie = ieSave & -m;
         *ime = imeSave;
     }
-    sub_08F6BE5C(7, 0);
+    multibootSetInterruptHandler(7, 0);
 }

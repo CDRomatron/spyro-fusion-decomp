@@ -1,4 +1,4 @@
-extern u8 *D_0200AEBC;
+extern u8 *gGaxState;
 s32 sub_080388CC(void) {
-    return *(s32 *)(D_0200AEBC + 0x84);
+    return *(s32 *)(gGaxState + 0x84);
 }

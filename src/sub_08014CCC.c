@@ -3,7 +3,7 @@ s32 sub_08014CCC(s32 unused, s32 arg1, s32 arg2) {
     return *(s32 *)(p + 4) + arg2 * 36;
 }
 
-s32 sub_08014CE8(u8 *arg0, s32 arg1) {
+s32 getLevelInCurrentWorld(u8 *arg0, s32 arg1) {
     u8 *p;
     if (*(s32 *)(arg0 + 0x28) == 0)
         p = (u8 *)(0x08062884 + *(s32 *)(arg0 + 0x14) * 12);
@@ -12,7 +12,7 @@ s32 sub_08014CE8(u8 *arg0, s32 arg1) {
     return *(s32 *)(p + 4) + arg1 * 36;
 }
 
-s32 sub_08014D2C(u8 *arg0) {
+s32 getCurrentLevelData(u8 *arg0) {
     u8 *p;
     if (*(s32 *)(arg0 + 0x28) == 0)
         p = (u8 *)(0x08062884 + *(s32 *)(arg0 + 0x14) * 12);

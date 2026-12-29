@@ -14,7 +14,7 @@ typedef struct { s32 key; void *val; } KeyVal;
 extern u8 D_08060418[];
 extern KeyVal D_08060454[];
 
-void *sub_08031578(s32 key)
+void *getMessageById(s32 key)
 {
     void *r = D_08060418;
     s32 i;
@@ -33,12 +33,12 @@ void sub_08031730(void)
     D_02007108.b0_6 = 1;
 }
 
-void sub_0803175C(s32 m)
+void setBgMode(s32 m)
 {
     D_02007108.mode = m;
 }
 
-s32 sub_08031824(Vec2 *a, Vec2 *b, s32 r)
+s32 isPointWithinRadius(Vec2 *a, Vec2 *b, s32 r)
 {
     s32 dx = b->x - a->x;
     s32 dy = b->y - a->y;

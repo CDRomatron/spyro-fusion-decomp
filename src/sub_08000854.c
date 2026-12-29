@@ -8,9 +8,9 @@ s32 sub_080007A0(struct S7A0 *o) {
 }
 extern u8 D_02000F30[];
 struct S854 { void *vt; u8 pad[0x34]; s32 x38; s32 x3C; s32 x40; u8 pad2[0x28]; s32 x6C; u8 pad3[0x10]; u8 x80[2]; };
-void sub_080192B8(void *, s32, s32);
+void initMenu(void *, s32, s32);
 struct S854 *sub_08000854(struct S854 *o, s32 a1, s32 a2) {
-    sub_080192B8(o, a1, a2);
+    initMenu(o, a1, a2);
     o->vt = D_02000F30;
     o->x38 = a2;
     o->x6C = 0;

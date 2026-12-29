@@ -7,7 +7,7 @@ typedef struct {
     s32 counter;
 } Obj;
 typedef struct { u8 pad[0x16]; u8 flags; } G;
-extern G D_020000C8;
+extern G gMpBootParams;
 s32 sub_08F8D994(s32);
 void sub_08F8D958(s32, s32 *);
 
@@ -33,7 +33,7 @@ void sub_08F95404(Obj *o)
     {
       s32 off;
       sub_08F8D958(i, &v0);
-      { G *g = &D_020000C8; s32 t = v0; t |= g->flags; zero = 0; do { do { do { do { do { do { g->flags = t; } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); g = 0; }
+      { G *g = &gMpBootParams; s32 t = v0; t |= g->flags; zero = 0; do { do { do { do { do { do { g->flags = t; } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); g = 0; }
       off = i * 4;
       sub_08F8D958(i, pa);
       sub_08F8D958(i, pb);

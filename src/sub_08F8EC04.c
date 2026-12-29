@@ -1,4 +1,4 @@
-extern s32 *D_03001330[4];
+extern s32 *gMpLinkReceiveQueues[4];
 extern void D_08F8EBA4(void);
 extern void D_08F98198(void);
 extern void D_08F98188(s32 *);
@@ -6,12 +6,12 @@ void sub_08F8EC04(void) {
     s32 i;
     D_08F8EBA4();
     for (i = 0; i < 4; i++) {
-        s32 *p = D_03001330[i];
+        s32 *p = gMpLinkReceiveQueues[i];
         if (p != NULL) {
             if (*p != 0) D_08F98198();
             D_08F98188(p);
         }
-        D_03001330[i] = NULL;
+        gMpLinkReceiveQueues[i] = NULL;
     }
 }
 

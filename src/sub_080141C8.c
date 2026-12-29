@@ -8,9 +8,9 @@ s32 sub_08F913BC(S4 *arg0, u8 arg1, s32 arg2) {
 
 extern u8 *D_020069F8;
 void sub_0801B668(void *);
-void sub_08014F20(void);
-void sub_08014208(void);
-void sub_08036DBC(s32);
+void getGameProgress(void);
+void resetGameProgressDefaults(void);
+void allocateObject(s32);
 void sub_08009028(void);
 s32 sub_080141C8(u8 *o) {
     s32 z;
@@ -22,9 +22,9 @@ s32 sub_080141C8(u8 *o) {
     D_020069F8 = o;
     sub_0801B668(o);
     *(s32 *)(o + 0x18) = z;
-    sub_08014F20();
-    sub_08014208();
-    sub_08036DBC(0xC);
+    getGameProgress();
+    resetGameProgressDefaults();
+    allocateObject(0xC);
     sub_08009028();
     *(u8 *)(o + 0x20) = z;
     return o;

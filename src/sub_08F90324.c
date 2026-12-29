@@ -11,7 +11,7 @@ typedef struct {
 extern s32 D_03000684[];
 s32 sub_08F90C48(Obj *);
 void sub_08F90E94(Obj *, Vec2 *);
-void sub_08F91FBC(void *, Vec2 *, void *, void *, s32);
+void mpDrawSprite(void *, Vec2 *, void *, void *, s32);
 void sub_08F95698(Vec2 *, void *, void *);
 void sub_08F96CEC(Obj *);
 
@@ -20,11 +20,11 @@ void sub_08F90324(Obj *o) {
 
     if (sub_08F90C48(o) >= 0 && D_03000684[sub_08F90C48(o)] != 0) {
         sub_08F95698(&a, (void *)0x03002158, o->pos);
-        sub_08F91FBC(o->a8C, &a, (void *)0x030012EC, (void *)0x030012EC, o->v14);
+        mpDrawSprite(o->a8C, &a, (void *)0x030012EC, (void *)0x030012EC, o->v14);
     }
     { void *g = (void *)0x03002158; void *p = o->pos; Vec2 *pb = &b;
     sub_08F95698(pb, g, p); }
-    sub_08F91FBC(o->a54, &b, (void *)0x030012EC, (void *)0x030012EC, o->v14);
+    mpDrawSprite(o->a54, &b, (void *)0x030012EC, (void *)0x030012EC, o->v14);
     sub_08F96CEC(o);
     sub_08F95698(&c, (void *)0x03002158, o->pos);
     sub_08F90E94(o, &c);

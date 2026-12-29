@@ -1,9 +1,9 @@
-extern s32 sub_0800D94C(void *);
+extern s32 isOnGround(void *);
 extern void sub_08006EC4(s32, s32, s32);
-extern void sub_0801D400(u8 *, s32, u8);
+extern void applyObjectStateById(u8 *, s32, u8);
 extern void sub_0801D3C8(u8 *, s32, u8);
-extern s32 sub_08029C8C(void);
-extern void sub_08029B0C(s32, s32, s32);
+extern s32 getSoundPlayer(void);
+extern void playSound(s32, s32, s32);
 extern void sub_08000278(void *, s32);
 
 void sub_0801F584(void *arg0) {
@@ -20,12 +20,12 @@ void sub_0801F584(void *arg0) {
         v = *statep + 1;
         goto store;
     case 2:
-        if ((sub_0800D94C(arg0) << 24) == 0) break;
+        if ((isOnGround(arg0) << 24) == 0) break;
         sub_08006EC4(0x5DC, 0x64, 0x64);
-        sub_0801D400(arg0, 0x13, 0);
+        applyObjectStateById(arg0, 0x13, 0);
         sub_0801D3C8(arg0, 0x13, 0);
         *statep = *statep + 1;
-        sub_08029B0C(sub_08029C8C(), 0x080E878C, 0x100);
+        playSound(getSoundPlayer(), 0x080E878C, 0x100);
         break;
     case 3:
         if (*(*(u8 **)((u8 *)arg0 + 0x1C0)) == 0) break;

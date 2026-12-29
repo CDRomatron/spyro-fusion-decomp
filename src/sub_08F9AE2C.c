@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08F9AE60(s32, s32);                     /* extern */
+M2C_UNK mpDestroySprite(s32, s32);                     /* extern */
 M2C_UNK sub_08F9AF30(s32, s32);                     /* extern */
 
 void sub_08F9AE2C(s32 arg0, s32 arg1) {
-    sub_08F9AE60(arg0 + 0x8C, 2);
-    sub_08F9AE60(arg0 + 0x54, 2);
+    mpDestroySprite(arg0 + 0x8C, 2);
+    mpDestroySprite(arg0 + 0x54, 2);
     sub_08F9AF30(arg0, arg1);
 }

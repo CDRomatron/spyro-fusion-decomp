@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK sub_08005E28();                             /* extern */
 s32 sub_08009284(s32, s32, s32);                    /* extern */
-extern void sub_0801B4B8(u8 *, s32, u8);             /* extern */
-s32 sub_08036DBC(s32);                              /* extern */
+extern void addScreenObject(u8 *, s32, u8);             /* extern */
+s32 allocateObject(s32);                              /* extern */
 
 void sub_080222F0(void *arg0) {
     s32 temp_r0;
 
     sub_08005E28();
-    temp_r0 = sub_08009284(sub_08036DBC(0x18), 0x0805F7EC, 0x4B0);
+    temp_r0 = sub_08009284(allocateObject(0x18), 0x0805F7EC, 0x4B0);
     M2C_FIELD(arg0, s32 *, 0x5C) = temp_r0;
-    sub_0801B4B8(arg0, temp_r0, 1);
+    addScreenObject(arg0, temp_r0, 1);
 }

@@ -2,10 +2,10 @@
 typedef struct { u8 pad[0x1C0]; s32 h; } A0Inner;
 typedef struct { u8 pad[0x264]; A0Inner *c; } A0Outer;
 extern u8 D_082DC694[];
-void sub_0802B0DC(s32, s32, s32);
+void playSpriteAnimation(s32, s32, s32);
 void sub_0801D8F8(void *);
 void sub_0801C3A0(A0Outer *o) {
-    sub_0802B0DC(o->c->h, (s32)&D_082DC694, 0);
+    playSpriteAnimation(o->c->h, (s32)&D_082DC694, 0);
     sub_0801D8F8(o);
 }
 
@@ -17,14 +17,14 @@ extern u8 D_082C9B0C[];
 F0Tri *sub_0801D318(void *);
 void sub_0801D438(void *, s32);
 void sub_0801D9AC(void *, s32);
-extern void sub_0801D400(u8 *, s32, u8);
+extern void applyObjectStateById(u8 *, s32, u8);
 extern void sub_0801D3C8(u8 *, s32, u8);
 void sub_0801C3F0(F0Outer *o) {
-    sub_0802B0DC(o->c->h, (s32)&D_082C9B0C, 0);
+    playSpriteAnimation(o->c->h, (s32)&D_082C9B0C, 0);
     *(F0Tri *)((u8 *)o + 0x1A0) = *sub_0801D318(o);
     sub_0801D438(o, 1);
     sub_0801D9AC(o, 1);
-    sub_0801D400(o, 1, 0);
+    applyObjectStateById(o, 1, 0);
     sub_0801D3C8(o, 1, 0);
     *(s32 *)((u8 *)o + 0x1E4) = 0;
 }
@@ -33,12 +33,12 @@ void sub_0801C3F0(F0Outer *o) {
 extern u8 D_080E88E8[];
 u8 sub_0801C1AC(void);
 void sub_0801C32C(void *);
-u32 sub_08029C8C(void);
-void sub_08029B0C(u32, u32, u32);
+u32 getSoundPlayer(void);
+void playSound(u32, u32, u32);
 void sub_0801C3C8(void *arg0) {
     if (sub_0801C1AC()) {
         sub_0801C32C(arg0);
-        sub_08029B0C(sub_08029C8C(), (u32)&D_080E88E8, 0x100);
+        playSound(getSoundPlayer(), (u32)&D_080E88E8, 0x100);
     }
 }
 

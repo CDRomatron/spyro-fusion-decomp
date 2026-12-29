@@ -11,21 +11,21 @@ void sub_08005884(OE380 *o) {
 }
 
 extern u8 D_080E887C[];
-u32 sub_08029C8C(void);
-void sub_08029B0C(u32, u32, u32);
+u32 getSoundPlayer(void);
+void playSound(u32, u32, u32);
 void sub_0801D438(void *, s32);
 extern void sub_0801D3C8(u8 *, s32, u8);
 void sub_080058B4(u8 *o) {
     o[0x269] = 0;
     *(s32 *)(o + 0x27C) = -1;
-    sub_08029B0C(sub_08029C8C(), (u32)&D_080E887C, 0x100);
+    playSound(getSoundPlayer(), (u32)&D_080E887C, 0x100);
     sub_0801D438(o, 3);
     sub_0801D3C8(o, 3, 0);
     *(s32 *)(o + 0x1E4) = 2;
 }
 
-void *sub_0800E40C(void *, s32);
-void *sub_08011E44(s32);
+void *getObjectListItem(void *, s32);
+void *getObjectsOfType(s32);
 void *sub_08005900(u8 *o) {
     u8 *p = NULL;
     s32 i = 0;
@@ -35,7 +35,7 @@ body:
     i++;
 test:
     if (i > 0xF) return p;
-    p = sub_0800E40C(sub_08011E44(5), i);
+    p = getObjectListItem(getObjectsOfType(5), i);
     if (*(s32 *)(p + 0x1E0) == *(s32 *)(o + 0x274)) return p;
     goto body;
 }

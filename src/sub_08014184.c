@@ -1,7 +1,7 @@
 
 extern u8 D_02002B20[];
 extern void *D_020069F8;
-extern u8 D_02000F70[];
+extern u8 gBaseObjectVtable[];
 void sub_08014078(void *);
 void sub_08014098(void *);
 void sub_0801B634(void *);
@@ -15,7 +15,7 @@ void sub_08014184(Base09 *o, s32 flags) {
     sub_08014098(o);
     sub_0801B634(o);
     D_020069F8 = 0;
-    o->vt = D_02000F70;
+    o->vt = gBaseObjectVtable;
     if (flags & 1)
         sub_08036DB4(o);
 }

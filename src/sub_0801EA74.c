@@ -1,6 +1,6 @@
 void _call_via_r1(u8 *a, s32 b);
 void _call_via_r2(u8 *a, u8 b, s32 c);
-s32 sub_0801D3AC(void *);
+s32 getPlayerHealth(void *);
 void sub_0801D97C(void *);
 void sub_0802A224(void *, void *);
 void sub_0802A240(void *, s32);
@@ -26,8 +26,8 @@ void sub_0801EA74(u8 *arg0) {
   sub_0801D97C(arg0);
   new_var = 0x1C0;
   y = *((u8 **) (arg0 + new_var2));
-  sub_0802A240(y, sub_0801D3AC(arg0));
-  if (sub_0801D3AC(arg0) > 1)
+  sub_0802A240(y, getPlayerHealth(arg0));
+  if (getPlayerHealth(arg0) > 1)
   {
     v = *((u8 *) ((*((u8 **) (arg0 + new_var))) + 0x28));
     z = *((u8 **) ((*((u8 **) (arg0 + new_var2))) + new_var));

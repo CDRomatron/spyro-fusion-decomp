@@ -1,4 +1,4 @@
-/* Draft from identical target sub_08F956D0, retargeted and judged independently. */
+/* Draft from identical target mpHasRiskedItems, retargeted and judged independently. */
 typedef struct 
 {
   u8 pad[0x1C];

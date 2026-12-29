@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_08F76DE0();                             /* extern */
+M2C_UNK updateGaxDmaOverlay1();                             /* extern */
 
 void sub_08F73A64(void) {
     if (*(u8 *)0x030006E4 != 0) {
-        sub_08F76DE0();
+        updateGaxDmaOverlay1();
     }
 }

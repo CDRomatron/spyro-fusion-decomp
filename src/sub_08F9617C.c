@@ -34,7 +34,7 @@ ObjF2C2 *sub_08F9618C(ObjF2C2 *o, s32 a) {
     return o;
 }
 
-/* sub_08F961D0 */
-void sub_08F961D0(void *arg0, void *arg1) {
+/* mpSetSpritePalette */
+void mpSetSpritePalette(void *arg0, void *arg1) {
     *(s32 *)((u8 *)arg0 + 0x18) = *(s32 *)((u8 *)arg1 + 8);
 }

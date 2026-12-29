@@ -21,3 +21,34 @@ typedef int s32_bool;
 #define TRUE 1
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
+
+/* ---- Saved game progress ---- */
+
+enum {
+    WORLD_DRAGON_CASTLES,
+    WORLD_ARCTIC_CLIFFS,
+    WORLD_FIRE_MOUNTAINS,
+    WORLD_WUMPA_JUNGLE,
+    WORLD_TECH_PARK,
+    WORLD_COUNT
+};
+
+#define LEVELS_PER_WORLD 18
+
+/* Values of GameProgress.levelProgress; each win raises it further, up to 4. */
+#define LEVEL_LOCKED 0
+#define LEVEL_UNLOCKED 1
+
+/* Trading cards that unlock levels. */
+#define CARD_CASTLE_TALISMAN 28
+#define CARD_ARCTIC_TALISMAN 29
+#define CARD_FIRE_TALISMAN 30
+#define CARD_JUNGLE_TALISMAN 31
+#define CARD_TECH_TALISMAN 32
+#define CARD_SHEEP 99
+
+typedef struct {
+    u8 unk0[0x34];
+    s32 levelProgress[WORLD_COUNT][LEVELS_PER_WORLD];
+    u8 cards[1];                /* the card collection starts here */
+} GameProgress;

@@ -1,5 +1,5 @@
-void sub_0800DC50(void);
-void sub_080150BC(void) { sub_0800DC50(); }
+void handleDefaultMessage(void);
+void sub_080150BC(void) { handleDefaultMessage(); }
 
 typedef struct { u8 b[1]; u8 t[0]; } __attribute__((packed)) Byte1;
 typedef struct { s32 x, y; } Vec2i;
@@ -15,12 +15,12 @@ typedef struct {
     u8 pad3[0x1DC - 0x1A8];
     s32 a5;
 } Obj150;
-void sub_0802F9DC(void *, s32, Vec2i *, s32, Byte1);
+void initSpriteLevelObject(void *, s32, Vec2i *, s32, Byte1);
 extern u8 D_02002B50[];
 
 Obj150 *sub_080150C4(Obj150 *o, s32 a1, Vec2i pos, s32 a4, s32 a5)
 {
-    sub_0802F9DC(o, a1, &pos, 0, (Byte1){0});
+    initSpriteLevelObject(o, a1, &pos, 0, (Byte1){0});
     o->vt = D_02002B50;
     o->a5 = a5;
     o->a4 = a4;
@@ -29,11 +29,11 @@ Obj150 *sub_080150C4(Obj150 *o, s32 a1, Vec2i pos, s32 a4, s32 a5)
     return o;
 }
 
-void sub_0800DBAC(void *);
+void removeObject(void *);
 void sub_080150A0(u8 *o)
 {
     if (**(u8 **)(o + 0x1C0) != 0)
-        sub_0800DBAC(o);
+        removeObject(o);
 }
 
 void sub_08015114(void)

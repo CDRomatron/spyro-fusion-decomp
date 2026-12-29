@@ -2,7 +2,7 @@
 extern s32 sub_0800027C(u8 *, s32, u32);
 extern void sub_08036DB4(u8 *);
 extern u32 D_020050F8;
-extern u32 D_02000F70;
+extern u32 gBaseObjectVtable;
 void sub_0802B424(u8 *o, s32 v) {
     u8 *p, *q;
     s16 off;
@@ -13,7 +13,7 @@ void sub_0802B424(u8 *o, s32 v) {
         off = *(s16 *)(q + 8);
         sub_0800027C(p + off, 3, *(u32 *)(q + 0xC));
     }
-    *(u32 *)o = (u32)&D_02000F70;
+    *(u32 *)o = (u32)&gBaseObjectVtable;
     if (v & 1) sub_08036DB4(o);
 }
 

@@ -1,6 +1,6 @@
 typedef struct { s32 x, y; } V2;
-void *sub_08036DBC(s32);
-void sub_08024DB0(void *, s32);
+void *allocateObject(s32);
+void initCameraLayers(void *, s32);
 extern u8 D_02004B18[];
 extern void *D_02006F84;
 extern V2 D_0805E55C;
@@ -35,8 +35,8 @@ static inline void Obj44_Init(Obj44 *o) {
 
 void sub_08025370(s32 arg) {
     void **p = &D_02006F84;
-    Obj44 *o = sub_08036DBC(0x44);
+    Obj44 *o = allocateObject(0x44);
     Obj44_Init(o);
     *p = o;
-    sub_08024DB0(o, arg);
+    initCameraLayers(o, arg);
 }

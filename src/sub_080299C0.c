@@ -1,8 +1,8 @@
-s32 sub_08029C8C(void);
+s32 getSoundPlayer(void);
 void sub_08029848(s32);
 
 void sub_08029D54(void) {
-    sub_08029848(sub_08029C8C());
+    sub_08029848(getSoundPlayer());
 }
 
 void sub_080299C0(void *arg0) {
@@ -22,7 +22,7 @@ struct S296D0_Outer {
     void *p44;
 };
 void sub_08000278(void *, s32);
-void sub_0801B470(void *);
+void drawScreenObjects(void *);
 
 void sub_080296D0(struct S296D0_Outer *arg) {
     void *a;
@@ -39,12 +39,12 @@ void sub_080296D0(struct S296D0_Outer *arg) {
     a = arg->p40;
     b = *(struct S296D0_Inner **)a;
     sub_08000278((u8 *)a + b->f18, b->f1C);
-    sub_0801B470(arg);
+    drawScreenObjects(arg);
 }
 
 extern volatile s32 D_02006FD0;
 extern volatile s32 D_02006FD4;
-void sub_0802919C(void);
+void sortObjectEntriesByKey(void);
 void sub_08029300(void);
 struct S150 {
     u32 unk0;
@@ -66,6 +66,6 @@ void sub_08029150(void) {
             n++;
         } while (n < D_02006FD4);
     }
-    sub_0802919C();
+    sortObjectEntriesByKey();
     sub_08029300();
 }

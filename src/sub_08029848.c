@@ -1,5 +1,5 @@
 extern void sub_080299C0(void *);
-extern void sub_08038100();
+extern void updateGaxMixFrame();
 extern void sub_08038588(s32, s32);
 
 void sub_08029848(u8 *arg0) {
@@ -58,6 +58,6 @@ void sub_08029848(u8 *arg0) {
             }
             sub_08038588(-1, *(s32 *)(arg0 + 0x14));
         }
-        sub_08038100();
+        updateGaxMixFrame();
     }
 }

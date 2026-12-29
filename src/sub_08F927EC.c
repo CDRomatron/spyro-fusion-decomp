@@ -17,28 +17,28 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sub_08F92864(void *);                       /* extern */
-M2C_UNK sub_08F928B8(void *);                       /* extern */
+M2C_UNK spawnRandomObjectNearRectCenter(void *);                       /* extern */
 M2C_UNK sub_08F929C4(void *);                       /* extern */
-M2C_UNK sub_08F92AA4(void *);                       /* extern */
-M2C_UNK sub_08F94A24();                             /* extern */
+M2C_UNK aimObjectAtPowerupPlayer(void *);                       /* extern */
+M2C_UNK updateMultiplayerMatchFrame();                             /* extern */
 M2C_UNK sub_08F94FD4(void *);                       /* extern */
 M2C_UNK sub_08F950B0(void *, void *, s32);          /* extern */
 M2C_UNK sub_08F95524(s32, s32);                     /* extern */
 
 void sub_08F927EC(void *arg0) {
-    sub_08F94A24();
+    updateMultiplayerMatchFrame();
     if (M2C_FIELD(arg0, u8 *, 0xBC) != 0) {
         sub_08F92864(arg0);
         if (M2C_FIELD(arg0, s32 *, 0x70) != 0) {
             sub_08F929C4(arg0);
             sub_08F95524(0x03002158, M2C_FIELD(arg0, s32 *, 0x100));
         } else {
-            sub_08F928B8(arg0);
+            spawnRandomObjectNearRectCenter(arg0);
             sub_08F95524(0x03002158, -1);
         }
         sub_08F94FD4(arg0);
         sub_08F950B0(arg0, arg0 + 0x104, 2);
         sub_08F950B0(arg0, arg0 + 0x108, 6);
-        sub_08F92AA4(arg0);
+        aimObjectAtPowerupPlayer(arg0);
     }
 }

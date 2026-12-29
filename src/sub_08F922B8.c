@@ -5,13 +5,13 @@ typedef struct
   s32 pad2[1];
   s32 count;
 } Arr;
-extern u16 sub_08F8DED8(s32 *, s32);
-s32 sub_08F903AC(void *);
+extern u16 mpRandomBelow(s32 *, s32);
+s32 mpGetObjectPlayerId(void *);
 void sub_08F90BAC(void *, s32, s32);
-extern void sub_08F937A8(u8 *, s32, u8);
-s32 sub_08F954C8(s32);
+extern void mpAddScreenChild(u8 *, s32, u8);
+s32 mpGetSessionPlayerCount(s32);
 void *sub_08F96C98(s32, s32 *, s32);
-s32 sub_08F98180(s32);
+s32 mpAllocateObject(s32);
 void sub_08F922B8(u8 *o)
 {
   s32 sp[2];
@@ -27,7 +27,7 @@ void sub_08F922B8(u8 *o)
   *((s32 *) (o + 0x100)) = n;
   if (n <= 0)
   {
-    id = (u16) sub_08F8DED8(o + 0x18, sub_08F954C8((s32) 0x03002158));
+    id = (u16) mpRandomBelow(o + 0x18, mpGetSessionPlayerCount((s32) 0x03002158));
     found = NULL;
     i = 0;
     goto test;
@@ -42,7 +42,7 @@ void sub_08F922B8(u8 *o)
     }
 
     found = ((Arr *) (o + new_var))->items[i];
-    if (id != sub_08F903AC(found))
+    if (id != mpGetObjectPlayerId(found))
     {
       goto loop;
     }
@@ -53,8 +53,8 @@ void sub_08F922B8(u8 *o)
     sp[0] = a;
     sp[1] = b;
     slot = (s32 *) (o + 0x108);
-    *slot = (s32) sub_08F96C98(sub_08F98180(0x54), sp, (s32) 0x02010CB0);
-    sub_08F937A8(o, *slot, 1);
+    *slot = (s32) sub_08F96C98(mpAllocateObject(0x54), sp, (s32) 0x02010CB0);
+    mpAddScreenChild(o, *slot, 1);
     sub_08F90BAC(found, *slot, 2);
     *((s32 *) (o + 0x100)) = 0x258;
   }
